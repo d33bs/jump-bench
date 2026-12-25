@@ -131,6 +131,43 @@ def test_download_fetches_many_files_in_parallel_and_fails_on_a_missing_one(
     assert not list(raw.rglob("*.part-*"))
 
 
+def test_download_retries_a_transient_network_error(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = tmp_path / "bucket"
+    source.mkdir()
+    (source / "one.tiff").write_bytes(b"one")
+    real = cpr.urllib.request.urlopen
+    calls = []
+
+    def flaky(url: str, timeout: float) -> object:
+        calls.append(url)
+        if len(calls) == 1:
+            raise TimeoutError("handshake timed out")
+        return real(url, timeout=timeout)
+
+    monkeypatch.setattr(cpr.urllib.request, "urlopen", flaky)
+    monkeypatch.setattr(cpr.time, "sleep", lambda _s: None)
+    raw = tmp_path / "raw"
+    cpr.download_inputs(["one.tiff"], raw, base_url=f"file://{source}", workers=1)
+    assert (raw / "one.tiff").read_bytes() == b"one"
+    assert len(calls) == 2
+
+
+def test_download_gives_up_after_several_tries(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def always(url: str, timeout: float) -> object:
+        raise TimeoutError("down")
+
+    monkeypatch.setattr(cpr.urllib.request, "urlopen", always)
+    monkeypatch.setattr(cpr.time, "sleep", lambda _s: None)
+    with pytest.raises(TimeoutError):
+        cpr.download_inputs(
+            ["x.tiff"], tmp_path / "raw", base_url="file:///none", workers=1
+        )
+
+
 def test_pipeline_is_pointed_at_the_field_csv() -> None:
     text = cpr.patch_pipeline(PIPELINE, Path("/work/in"), "load_data.csv")
     assert "Input data file location:Elsewhere...|/work/in\n" in text

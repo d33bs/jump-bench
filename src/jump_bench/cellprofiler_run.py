@@ -112,6 +112,9 @@ def missing_inputs(frame: pd.DataFrame, prefix: str, raw_dir: Path) -> list[str]
     return list(missing)
 
 
+DOWNLOAD_TRIES = 5
+
+
 def download_inputs(
     keys: Iterable[str],
     raw_dir: Path,
@@ -121,7 +124,8 @@ def download_inputs(
     """Download keys from the public bucket into ``raw_dir``; keep existing files.
 
     Files are fetched ``workers`` at a time, because one file at a time takes about
-    two hours for a whole plate. The first failure is raised once all are done.
+    two hours for a whole plate. A failed file is tried again up to five times; the
+    first file that still fails is raised once all are done.
     """
 
     def fetch(key: str) -> None:
@@ -129,16 +133,24 @@ def download_inputs(
         if target.exists():
             return
         target.parent.mkdir(parents=True, exist_ok=True)
-        partial = target.with_name(f"{target.name}.part-{uuid.uuid4().hex}")
-        try:
-            with (
-                urllib.request.urlopen(f"{base_url}/{key}", timeout=120) as response,
-                partial.open("wb") as handle,
-            ):
-                shutil.copyfileobj(response, handle)
-            partial.replace(target)
-        finally:
-            partial.unlink(missing_ok=True)
+        for attempt in range(DOWNLOAD_TRIES):
+            partial = target.with_name(f"{target.name}.part-{uuid.uuid4().hex}")
+            try:
+                with (
+                    urllib.request.urlopen(
+                        f"{base_url}/{key}", timeout=120
+                    ) as response,
+                    partial.open("wb") as handle,
+                ):
+                    shutil.copyfileobj(response, handle)
+                partial.replace(target)
+                return
+            except OSError:
+                if attempt == DOWNLOAD_TRIES - 1:
+                    raise
+                time.sleep(2**attempt)
+            finally:
+                partial.unlink(missing_ok=True)
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
         for future in [pool.submit(fetch, key) for key in keys]:
