@@ -113,13 +113,21 @@ def missing_inputs(frame: pd.DataFrame, prefix: str, raw_dir: Path) -> list[str]
 
 
 def download_inputs(
-    keys: Iterable[str], raw_dir: Path, base_url: str = BASE_URL
+    keys: Iterable[str],
+    raw_dir: Path,
+    base_url: str = BASE_URL,
+    workers: int = 16,
 ) -> None:
-    """Download keys from the public bucket into ``raw_dir``; keep existing files."""
-    for key in keys:
+    """Download keys from the public bucket into ``raw_dir``; keep existing files.
+
+    Files are fetched ``workers`` at a time, because one file at a time takes about
+    two hours for a whole plate. The first failure is raised once all are done.
+    """
+
+    def fetch(key: str) -> None:
         target = raw_dir / key
         if target.exists():
-            continue
+            return
         target.parent.mkdir(parents=True, exist_ok=True)
         partial = target.with_name(f"{target.name}.part-{uuid.uuid4().hex}")
         try:
@@ -131,6 +139,10 @@ def download_inputs(
             partial.replace(target)
         finally:
             partial.unlink(missing_ok=True)
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for future in [pool.submit(fetch, key) for key in keys]:
+            future.result()
 
 
 def sha256_or_none(path: Path) -> str | None:

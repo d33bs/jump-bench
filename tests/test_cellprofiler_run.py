@@ -112,6 +112,25 @@ def test_download_writes_files_below_raw_and_skips_existing(tmp_path: Path) -> N
     assert (raw / "a" / "two.tiff").read_bytes() == b"kept"
 
 
+def test_download_fetches_many_files_in_parallel_and_fails_on_a_missing_one(
+    tmp_path: Path,
+) -> None:
+    source = tmp_path / "bucket"
+    source.mkdir()
+    keys = [f"d/{n}.tiff" for n in range(40)]
+    (source / "d").mkdir()
+    for key in keys:
+        (source / key).write_bytes(key.encode())
+    raw = tmp_path / "raw"
+    cpr.download_inputs(keys, raw, base_url=f"file://{source}", workers=8)
+    assert all((raw / key).read_bytes() == key.encode() for key in keys)
+    with pytest.raises(OSError, match="gone"):
+        cpr.download_inputs(
+            ["d/gone.tiff"], raw, base_url=f"file://{source}", workers=8
+        )
+    assert not list(raw.rglob("*.part-*"))
+
+
 def test_pipeline_is_pointed_at_the_field_csv() -> None:
     text = cpr.patch_pipeline(PIPELINE, Path("/work/in"), "load_data.csv")
     assert "Input data file location:Elsewhere...|/work/in\n" in text
