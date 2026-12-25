@@ -1,0 +1,17 @@
+Bootstrap: docker
+From: cellprofiler/cellprofiler:4.2.8
+
+# CellProfiler container for the traditional-CellProfiler timing run.
+# Only `cellprofiler` runs inside this image; nothing is installed on top of
+# the pinned upstream environment. Build with scripts/cellprofiler_env.sh.
+
+%environment
+    export LC_ALL=C
+    export MPLBACKEND=Agg
+    export NUMBA_CACHE_DIR=/tmp
+    export OMP_NUM_THREADS=1
+    export OPENBLAS_NUM_THREADS=1
+    export MKL_NUM_THREADS=1
+
+%runscript
+    exec cellprofiler "$@"

@@ -1,0 +1,117 @@
+---
+# yamllint disable rule:line-length
+# Second production plate from cpg0016-jump, same source, plate type and settings as
+# configs/cpg0016_plate.yaml (only the plate differs). Chosen before any result existed.
+# Use with JUMP_BENCH_CONFIG=configs/cpg0016_plate2.yaml and its own data root.
+experiment_id: cpg0016_source4_BR00127145
+dataset:
+  name: cpg0016-jump
+  bucket: cellpainting-gallery
+  prefix: cpg0016-jump
+  source: source_4
+  batch: 2021_08_30_Batch13
+  plate: BR00127145
+  measurement: BR00127145__2021-09-22T04_01_46-Measurement1
+  # JUMP-Target-2 compound plate. The JUMP-MOA plate is not part of the
+  # production plate metadata, so this is the closest production plate type:
+  # 302 compounds, 64 DMSO wells and replicate wells for a few compounds.
+  plate_type: TARGET2
+  pixel_size_um: 0.597976
+  image_size: [1080, 1080]
+  sites_per_well: 9
+  # JUMP file name channel numbers (load_data CSV: Mito=ch1 ... DNA=ch5).
+  channels:
+    Mito: 1
+    AGP: 2
+    RNA: 3
+    ER: 4
+    DNA: 5
+  negative_control_jcp: JCP2022_033924  # DMSO
+reference:
+  # Published CellProfiler profiles for this plate (well level, mean aggregated).
+  profile_parquet: source_4/workspace/profiles/2021_08_30_Batch13/BR00127145/BR00127145.parquet
+  backend_csv: source_4/workspace/backend/2021_08_30_Batch13/BR00127145/BR00127145.csv
+  load_data_csv: source_4/workspace/load_data_csv/2021_08_30_Batch13/BR00127145/load_data_with_illum.csv
+illumination:
+  # Published illumination functions for the plate (divide, as CellProfiler does).
+  directory: source_4/images/2021_08_30_Batch13/illum/BR00127145
+  mode: Divide
+segmentation:
+  nuclei_channel: DNA
+  cells_channel: AGP
+  tuning_fields: 48
+  trials: 16
+  seed: 42
+apr:
+  # CPA-APR tolerance is an absolute error bound in raw uint16 units.
+  configs:
+    - {id: apr_tol016, label: conservative, tolerance: 16}
+    - {id: apr_tol064, label: moderate, tolerance: 64}
+    - {id: apr_tol256, label: aggressive, tolerance: 256}
+    - {id: apr_tol1024, label: very_aggressive, tolerance: 1024}
+  lossless_tolerance: 0
+  # Features for conditions B and C (APR) run on a subset of fields: every well of a
+  # perturbation that has a replicate on the plate, plus some negative controls, at a
+  # fixed subset of sites. The baseline (A), quality, APR size and fidelity cover
+  # every field. Granularity at the JUMP setting is the slowest feature family.
+  feature_wells:
+    replicated_perturbations: true
+    negative_controls: 8
+    seed: 42
+    sites: [1, 3, 5, 7]
+features:
+  texture_scales: [3, 5, 10]
+  granularity_spectrum: 16
+  radial_bins: 4
+  neighbor_distance: 5
+profiles:
+  aggregate_method: median
+  normalize_method: mad_robustize
+  normalize_samples: negative_control
+  feature_select_ops: [variance_threshold, drop_na_columns, correlation_threshold, blocklist]
+umap:
+  n_neighbors: 15
+  min_dist: 0.1
+  seed: 42
+benchmarks:
+  subset_fields: 24        # storage access and representation costs
+  scaling_fields: 16       # worker-count scaling (baseline condition only)
+  worker_counts: [1, 2, 4, 8, 14]
+  image_size_fields: 6
+  image_sizes: [256, 512, 768, 1080]
+  repeats: 3
+decision:
+  # Fixed before any profile-level result was inspected. Storage ratios from a two-field
+  # smoke test had been seen. Thresholds compare an APR condition with the baseline (A)
+  # on the same wells and the same feature set.
+  min_median_feature_pearson: 0.95        # raw well-level features, excluding fixed-mask morphology
+  min_fraction_features_pearson_0_9: 0.90
+  max_drop_percent_replicating: 10.0      # percentage points
+  max_drop_median_replicate_correlation: 0.05
+  max_drop_replicate_map: 0.05
+  min_storage_ratio_vs_lossless_dense: 2.0  # lossless dense bytes / APR bytes
+morphem:
+  # A separate pass (needs a GPU). MorphEm is a ViT-Small trained with DINO on CHAMMI-75.
+  # It embeds one channel at a time, so a five-channel crop gives 5 x 384 numbers.
+  # Crops are centered on nuclei found by the baseline (A) segmentation. Condition B
+  # uses the same nuclei on APR-reconstructed images; condition C uses the nuclei found on
+  # the APR-reconstructed images.
+  model_id: CaicedoLab/MorphEm
+  revision: 0e8d58787421f83f975634d72420d85c5dfc9c2c
+  crop_size: 128        # pixels (76.5 um); resized to 224 for the model
+  batch_size: 128       # crops per forward pass, one channel at a time
+  seed: 42              # seeds the noise placed on saturated pixels
+  saturation_value: 65535
+  profile:
+    # Well profile = median over cells. Cells whose crop is more than this fraction outside
+    # the image are left out (set before any MorphEm result existed).
+    max_pad_fraction: 0.25
+    match_distance_px: 8   # A and C cells are matched by nearest center within this distance
+  decision:
+    # Fixed before any MorphEm result existed. Same style as the CellProfiler decision.
+    min_median_cell_cosine: 0.95          # matched cells, condition B vs A
+    min_median_well_profile_correlation: 0.95  # well profiles, APR vs A on the same fields
+    max_drop_percent_replicating: 10.0    # percentage points
+    max_drop_median_replicate_correlation: 0.05
+    max_drop_replicate_map: 0.05
+    min_storage_ratio_vs_lossless_dense: 2.0
