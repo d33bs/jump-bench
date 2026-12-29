@@ -513,9 +513,7 @@ class JumpBenchCLI:
         dataset = cfg["dataset"]
         table = pd.read_csv(paths.reference / cfg["reference"]["load_data_csv"])
         table = table[table["Metadata_Plate"] == dataset["plate"]]
-        fields = cellprofiler_run.choose_fields(
-            table, wells, n_wells, sites, dataset["sites_per_well"]
-        )
+        fields = cellprofiler_run.choose_fields(table, wells, n_wells, sites)
         prefix = dataset["prefix"]
         chosen_rows = cellprofiler_run.load_data_for_fields(
             table, fields, prefix, paths.raw

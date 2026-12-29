@@ -470,16 +470,26 @@ def test_image_hash_is_none_for_a_tag_and_a_digest_for_a_file(tmp_path: Path) ->
     assert cpr.sha256_or_none(path) == hashlib.sha256(b"abc").hexdigest()
 
 
+def _site_table(wells: int = 20, sites: int = 3) -> pd.DataFrame:
+    return pd.DataFrame(
+        [
+            {"Metadata_Well": f"A{n:02d}", "Metadata_Site": site}
+            for n in range(1, wells + 1)
+            for site in range(1, sites + 1)
+        ]
+    )
+
+
 def test_fields_come_from_wells_and_sites_in_any_form() -> None:
-    table = pd.DataFrame({"Metadata_Well": [f"A{n:02d}" for n in range(1, 21)]})
-    assert cpr.choose_fields(table, "A02,A01", 4, "1,3", 9) == [
+    table = _site_table()
+    assert cpr.choose_fields(table, "A02,A01", 4, "1,3") == [
         ("A02", 1),
         ("A02", 3),
         ("A01", 1),
         ("A01", 3),
     ]
-    assert cpr.choose_fields(table, ("A05",), 4, 2, 9) == [("A05", 2)]
-    spread = cpr.choose_fields(table, None, 2, None, 3)
+    assert cpr.choose_fields(table, ("A05",), 4, 2) == [("A05", 2)]
+    spread = cpr.choose_fields(table, None, 2, None)
     assert spread == [
         ("A06", 1),
         ("A06", 2),
@@ -488,6 +498,21 @@ def test_fields_come_from_wells_and_sites_in_any_form() -> None:
         ("A16", 2),
         ("A16", 3),
     ]
+
+
+def test_default_sites_are_the_ones_the_plate_has() -> None:
+    table = _site_table(wells=2).query(
+        "not (Metadata_Well == 'A02' and Metadata_Site == 3)"
+    )
+    assert cpr.choose_fields(table, None, 2, None) == [
+        ("A01", 1),
+        ("A01", 2),
+        ("A01", 3),
+        ("A02", 1),
+        ("A02", 2),
+    ]
+    # Sites that were asked for by name are kept, so a missing one fails later, loudly.
+    assert ("A02", 3) in cpr.choose_fields(table, "A02", 2, "3")
 
 
 def test_run_record_is_written_as_json(tmp_path: Path) -> None:

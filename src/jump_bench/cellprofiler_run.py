@@ -538,20 +538,24 @@ def choose_fields(
     wells: str | Sequence[str] | None,
     n_wells: int,
     sites: str | int | Sequence[int] | None,
-    sites_per_well: int,
 ) -> list[tuple[str, int]]:
     """Turn command line choices into ``(well, site)`` pairs.
 
     ``wells`` may be a comma-separated string or a list; without it, ``n_wells``
-    wells are spread over the plate. ``sites`` defaults to every site of a well.
+    wells are spread over the plate. Without ``sites``, every site the table has for
+    a well is used, so a field missing from the plate is left out. Sites given by
+    name are kept as they are, so a missing one fails when the table is read.
     """
     if wells:
         chosen = wells.split(",") if isinstance(wells, str) else list(wells)
     else:
         chosen = spread_wells(table["Metadata_Well"], n_wells)
     if sites is None:
-        site_list = list(range(1, sites_per_well + 1))
-    elif isinstance(sites, str):
+        present = table.groupby("Metadata_Well")["Metadata_Site"].apply(
+            lambda s: sorted(int(x) for x in s)
+        )
+        return [(w, s) for w in chosen for s in present.get(w, [])]
+    if isinstance(sites, str):
         site_list = [int(x) for x in sites.split(",")]
     elif isinstance(sites, int):
         site_list = [sites]
