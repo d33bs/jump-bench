@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>jump_bench.morphem &#8212; jump-bench  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=5e84cc63" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/jump_bench/morphem';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">jump-bench</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../experiment-plan.html">
+    JUMP: CP-Anywhere Profiling and APR Evaluation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../two-plates.html">
+    Plate 1 and plate 2 side by side
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../morphem.html">
+    MorphEm embeddings
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python-api.html">
+    Python API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/d33bs/jump-bench" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../experiment-plan.html">
+    JUMP: CP-Anywhere Profiling and APR Evaluation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../two-plates.html">
+    Plate 1 and plate 2 side by side
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../morphem.html">
+    MorphEm embeddings
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python-api.html">
+    Python API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/d33bs/jump-bench" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">jump_bench.morphem</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for jump_bench.morphem</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""MorphEm embeddings of nucleus-centered crops: a separate pass that needs a GPU.</span>
+
+<span class="sd">MorphEm is a ViT-Small trained with DINO on CHAMMI-75. It embeds one channel at a</span>
+<span class="sd">time (384 numbers), so a five-channel crop gives 5 x 384 numbers.</span>
+
+<span class="sd">Conditions (same names as the CellProfiler-style features):</span>
+
+<span class="sd">- ``A_dense``: crops of the original images at the baseline segmentation's nuclei.</span>
+<span class="sd">- ``B_&lt;apr&gt;``: crops of the APR-reconstructed images at the same nuclei.</span>
+<span class="sd">- ``C_&lt;apr&gt;``: crops of the APR-reconstructed images at the nuclei found there.</span>
+
+<span class="sd">Torch is imported inside the functions that use it, so the crop geometry and the</span>
+<span class="sd">analysis run without it.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">zlib</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">deque</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">concurrent.futures</span><span class="w"> </span><span class="kn">import</span> <span class="n">ThreadPoolExecutor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pyarrow</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pa</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pyarrow.parquet</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pq</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">ndimage</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">jump_bench</span><span class="w"> </span><span class="kn">import</span> <span class="n">apr</span> <span class="k">as</span> <span class="n">aprmod</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">jump_bench</span><span class="w"> </span><span class="kn">import</span> <span class="n">data</span><span class="p">,</span> <span class="n">segmentation</span><span class="p">,</span> <span class="n">workflow</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">jump_bench.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">Config</span><span class="p">,</span> <span class="n">DataPaths</span><span class="p">,</span> <span class="n">channel_names</span>
+
+<span class="n">EMBEDDING_DIM</span> <span class="o">=</span> <span class="mi">384</span>
+<span class="n">MODEL_SIZE</span> <span class="o">=</span> <span class="mi">224</span>
+<span class="n">SATURATED_VALUE</span> <span class="o">=</span> <span class="mi">255</span>
+<span class="n">NOISE_LOW</span> <span class="o">=</span> <span class="mf">200.0</span>
+<span class="n">NORM_EPS</span> <span class="o">=</span> <span class="mf">1e-7</span>
+<span class="n">FEATURE_PREFIX</span> <span class="o">=</span> <span class="s2">"MorphEm_Feature"</span>
+<span class="n">BASELINE</span> <span class="o">=</span> <span class="s2">"A_dense"</span>
+<span class="n">MAX_8BIT_BODY</span> <span class="o">=</span> <span class="mi">254</span>
+<span class="n">ID_COLUMNS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"image_id"</span><span class="p">,</span> <span class="s2">"well"</span><span class="p">,</span> <span class="s2">"site"</span><span class="p">,</span> <span class="s2">"condition"</span><span class="p">]</span>
+<span class="n">META_COLUMNS</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"object_id"</span><span class="p">,</span>
+    <span class="s2">"center_row"</span><span class="p">,</span>
+    <span class="s2">"center_col"</span><span class="p">,</span>
+    <span class="s2">"nucleus_area"</span><span class="p">,</span>
+    <span class="s2">"cell_area"</span><span class="p">,</span>
+    <span class="s2">"cell_contained"</span><span class="p">,</span>
+    <span class="s2">"pad_fraction"</span><span class="p">,</span>
+    <span class="s2">"saturated_fraction"</span><span class="p">,</span>
+<span class="p">]</span>
+
+
+<div class="viewcode-block" id="morphem_dir">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.morphem.morphem_dir">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">morphem_dir</span><span class="p">(</span><span class="n">paths</span><span class="p">:</span> <span class="n">DataPaths</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Folder for everything the MorphEm pass writes."""</span>
+    <span class="k">return</span> <span class="n">paths</span><span class="o">.</span><span class="n">warehouse</span> <span class="o">/</span> <span class="s2">"morphem"</span></div>
+
+
+
+<div class="viewcode-block" id="cells_path">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.morphem.cells_path">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">cells_path</span><span class="p">(</span><span class="n">paths</span><span class="p">:</span> <span class="n">DataPaths</span><span class="p">,</span> <span class="n">condition</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">image_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Parquet file with the embeddings of one field in one condition."""</span>
+    <span class="n">well</span> <span class="o">=</span> <span class="n">image_id</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"__"</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">morphem_dir</span><span class="p">(</span><span class="n">paths</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"cells"</span> <span class="o">/</span> <span class="n">condition</span> <span class="o">/</span> <span class="n">well</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">image_id</span><span class="si">}</span><span class="s2">.parquet"</span></div>
+
+
+
+<div class="viewcode-block" id="feature_names">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.morphem.feature_names">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">feature_names</span><span class="p">(</span><span class="n">channels</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Channel-last names ``MorphEm_Feature&lt;d&gt;_&lt;channel&gt;``, channel by channel."""</span>
+    <span class="k">return</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">FEATURE_PREFIX</span><span class="si">}{</span><span class="n">d</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">channels</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">EMBEDDING_DIM</span><span class="p">)]</span></div>
+
+
+
+<div class="viewcode-block" id="feature_columns">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.morphem.feature_columns">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">feature_columns</span><span class="p">(</span><span class="n">frame</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""The embedding columns of a table, in file order."""</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">frame</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">FEATURE_PREFIX</span><span class="p">)]</span></div>
+
+
+
+<div class="viewcode-block" id="conditions_for">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.morphem.conditions_for">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">conditions_for</span><span class="p">(</span><span class="n">config</span><span class="p">:</span> <span class="n">Config</span><span class="p">,</span> <span class="n">in_apr_subset</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Conditions a field gets: the baseline, plus B and C for the APR subset."""</span>
+    <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">BASELINE</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">in_apr_subset</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">setting</span> <span class="ow">in</span> <span class="n">aprmod</span><span class="o">.</span><span class="n">configs_from</span><span class="p">(</span><span class="n">config</span><span class="p">):</span>
+            <span class="n">names</span> <span class="o">+=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"B_</span><span class="si">{</span><span class="n">setting</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"C_</span><span class="si">{</span><span class="n">setting</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">names</span></div>
+
+
+
+<span class="c1"># --------------------------------------------------------------------- crops</span>
+
+
+<div class="viewcode-block" id="CropSet">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.morphem.CropSet">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">CropSet</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Crops of one field: object table and ``(n, channels, size, size)`` uint8."""</span>
+
+    <span class="n">meta</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+    <span class="n">pixels</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span></div>
+
+
+
+<div class="viewcode-block" id="cut">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.morphem.cut">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">cut</span><span class="p">(</span>
+    <span class="n">image</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">row</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">col</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">int</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Square window centered on (row, col); outside the image is zero and not valid."""</span>
+    <span class="n">top</span><span class="p">,</span> <span class="n">left</span> <span class="o">=</span> <span class="n">row</span> <span class="o">-</span> <span class="n">size</span> <span class="o">//</span> <span class="mi">2</span><span class="p">,</span> <span class="n">col</span> <span class="o">-</span> <span class="n">size</span> <span class="o">//</span> <span class="mi">2</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">size</span><span class="p">,</span> <span class="n">size</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">image</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+    <span class="n">valid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">size</span><span class="p">,</span> <span class="n">size</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="n">r0</span><span class="p">,</span> <span class="n">r1</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">top</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="nb">min</span><span class="p">(</span><span class="n">top</span> <span class="o">+</span> <span class="n">size</span><span class="p">,</span> <span class="n">image</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">c0</span><span class="p">,</span> <span class="n">c1</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="nb">min</span><span class="p">(</span><span class="n">left</span> <span class="o">+</span> <span class="n">size</span><span class="p">,</span> <span class="n">image</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">r1</span> <span class="o">&gt;</span> <span class="n">r0</span> <span class="ow">and</span> <span class="n">c1</span> <span class="o">&gt;</span> <span class="n">c0</span><span class="p">:</span>
+        <span class="n">out</span><span class="p">[</span><span class="n">r0</span> <span class="o">-</span> <span class="n">top</span> <span class="p">:</span> <span class="n">r1</span> <span class="o">-</span> <span class="n">top</span><span class="p">,</span> <span class="n">c0</span> <span class="o">-</span> <span class="n">left</span> <span class="p">:</span> <span class="n">c1</span> <span class="o">-</span> <span class="n">left</span><span class="p">]</span> <span class="o">=</span> <span class="n">image</span><span class="p">[</span><span class="n">r0</span><span class="p">:</span><span class="n">r1</span><span class="p">,</span> <span class="n">c0</span><span class="p">:</span><span class="n">c1</span><span class="p">]</span>
+        <span class="n">valid</span><span class="p">[</span><span class="n">r0</span> <span class="o">-</span> <span class="n">top</span> <span class="p">:</span> <span class="n">r1</span> <span class="o">-</span> <span class="n">top</span><span class="p">,</span> <span class="n">c0</span> <span class="o">-</span> <span class="n">left</span> <span class="p">:</span> <span class="n">c1</span> <span class="o">-</span> <span class="n">left</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">return</span> <span class="n">out</span><span class="p">,</span> <span class="n">valid</span></div>
+
+
+
+<div class="viewcode-block" id="to_uint8">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.morphem.to_uint8">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">to_uint8</span><span class="p">(</span><span class="n">crop</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">valid</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">saturated</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Rescale one channel of one crop to 8 bits.</span>
+
+<span class="sd">    Saturated camera pixels become 255 and every other valid pixel is scaled to 0-254</span>
+<span class="sd">    from the crop's own range. Padding stays 0. The model replaces 255 by noise, so</span>
+<span class="sd">    only saturated pixels may reach it.</span>
+<span class="sd">    """</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">crop</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+    <span class="n">body</span> <span class="o">=</span> <span class="n">valid</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">saturated</span>
+    <span class="k">if</span> <span class="n">body</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+        <span class="n">low</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">crop</span><span class="p">[</span><span class="n">body</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()),</span> <span class="nb">float</span><span class="p">(</span><span class="n">crop</span><span class="p">[</span><span class="n">body</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+        <span class="k">if</span> <span class="n">high</span> <span class="o">&gt;</span> <span class="n">low</span><span class="p">:</span>
+            <span class="n">scaled</span> <span class="o">=</span> <span class="p">(</span><span class="n">crop</span><span class="p">[</span><span class="n">body</span><span class="p">]</span> <span class="o">-</span> <span class="n">low</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">high</span> <span class="o">-</span> <span class="n">low</span><span class="p">)</span> <span class="o">*</span> <span class="n">MAX_8BIT_BODY</span>
+            <span class="n">out</span><span class="p">[</span><span class="n">body</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">rint</span><span class="p">(</span><span class="n">scaled</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+    <span class="n">out</span><span class="p">[</span><span class="n">saturated</span> <span class="o">&amp;</span> <span class="n">valid</span><span class="p">]</span> <span class="o">=</span> <span class="n">SATURATED_VALUE</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<div class="viewcode-block" id="build_crops">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.morphem.build_crops">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_crops</span><span class="p">(</span>
+    <span class="n">images</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span>
+    <span class="n">saturated</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span>
+    <span class="n">nuclei</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">cells</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">channels</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CropSet</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Cut a crop around every nucleus, one plane per channel.</span>
+
+<span class="sd">    ``cell_contained`` is True when the bounding box of the nucleus's cell (the cell</span>
+<span class="sd">    with the same label) lies fully inside the crop.</span>
+<span class="sd">    """</span>
+    <span class="n">ids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">nuclei</span><span class="p">)</span>
+    <span class="n">ids</span> <span class="o">=</span> <span class="n">ids</span><span class="p">[</span><span class="n">ids</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span>
+    <span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"object_id"</span><span class="p">,</span> <span class="o">*</span><span class="n">META_COLUMNS</span><span class="p">[</span><span class="mi">1</span><span class="p">:]]</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">empty</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">channels</span><span class="p">),</span> <span class="n">size</span><span class="p">,</span> <span class="n">size</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">CropSet</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="n">c</span><span class="p">:</span> <span class="p">[]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">columns</span><span class="p">}),</span> <span class="n">empty</span><span class="p">)</span>
+    <span class="n">centers</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span>
+        <span class="n">ndimage</span><span class="o">.</span><span class="n">center_of_mass</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">nuclei</span><span class="p">),</span> <span class="n">nuclei</span><span class="p">,</span> <span class="n">ids</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span>
+    <span class="p">)</span>
+    <span class="n">nucleus_area</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">nuclei</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">minlength</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">ids</span><span class="o">.</span><span class="n">max</span><span class="p">())</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">cell_area</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">cells</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">minlength</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">ids</span><span class="o">.</span><span class="n">max</span><span class="p">())</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">boxes</span> <span class="o">=</span> <span class="n">ndimage</span><span class="o">.</span><span class="n">find_objects</span><span class="p">(</span><span class="n">cells</span><span class="p">)</span>
+    <span class="n">pixels</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">ids</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">channels</span><span class="p">),</span> <span class="n">size</span><span class="p">,</span> <span class="n">size</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">object_id</span><span class="p">,</span> <span class="n">center</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">centers</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)):</span>
+        <span class="n">row</span><span class="p">,</span> <span class="n">col</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="n">center</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">round</span><span class="p">(</span><span class="n">center</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+        <span class="n">top</span><span class="p">,</span> <span class="n">left</span> <span class="o">=</span> <span class="n">row</span> <span class="o">-</span> <span class="n">size</span> <span class="o">//</span> <span class="mi">2</span><span class="p">,</span> <span class="n">col</span> <span class="o">-</span> <span class="n">size</span> <span class="o">//</span> <span class="mi">2</span>
+        <span class="n">valid_any</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">saturated_count</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">channels</span><span class="p">):</span>
+            <span class="n">crop</span><span class="p">,</span> <span class="n">valid</span> <span class="o">=</span> <span class="n">cut</span><span class="p">(</span><span class="n">images</span><span class="p">[</span><span class="n">name</span><span class="p">],</span> <span class="n">row</span><span class="p">,</span> <span class="n">col</span><span class="p">,</span> <span class="n">size</span><span class="p">)</span>
+            <span class="n">hot</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">cut</span><span class="p">(</span><span class="n">saturated</span><span class="p">[</span><span class="n">name</span><span class="p">],</span> <span class="n">row</span><span class="p">,</span> <span class="n">col</span><span class="p">,</span> <span class="n">size</span><span class="p">)</span>
+            <span class="n">pixels</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">to_uint8</span><span class="p">(</span><span class="n">crop</span><span class="p">,</span> <span class="n">valid</span><span class="p">,</span> <span class="n">hot</span> <span class="o">&amp;</span> <span class="n">valid</span><span class="p">)</span>
+            <span class="n">saturated_count</span> <span class="o">+=</span> <span class="nb">int</span><span class="p">((</span><span class="n">hot</span> <span class="o">&amp;</span> <span class="n">valid</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+            <span class="n">valid_any</span> <span class="o">=</span> <span class="n">valid</span>
+        <span class="n">valid_total</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">valid_any</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span> <span class="k">if</span> <span class="n">valid_any</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="mi">0</span>
+        <span class="n">box</span> <span class="o">=</span> <span class="n">boxes</span><span class="p">[</span><span class="n">object_id</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">object_id</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">boxes</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">contained</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span>
+            <span class="n">box</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">and</span> <span class="n">box</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">start</span> <span class="o">&gt;=</span> <span class="n">top</span>
+            <span class="ow">and</span> <span class="n">box</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">stop</span> <span class="o">&lt;=</span> <span class="n">top</span> <span class="o">+</span> <span class="n">size</span>
+            <span class="ow">and</span> <span class="n">box</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">start</span> <span class="o">&gt;=</span> <span class="n">left</span>
+            <span class="ow">and</span> <span class="n">box</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">stop</span> <span class="o">&lt;=</span> <span class="n">left</span> <span class="o">+</span> <span class="n">size</span>
+        <span class="p">)</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"object_id"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">object_id</span><span class="p">),</span>
+                <span class="s2">"center_row"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">center</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
+                <span class="s2">"center_col"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">center</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span>
+                <span class="s2">"nucleus_area"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">nucleus_area</span><span class="p">[</span><span class="n">object_id</span><span class="p">]),</span>
+                <span class="s2">"cell_area"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">cell_area</span><span class="p">[</span><span class="n">object_id</span><span class="p">]),</span>
+                <span class="s2">"cell_contained"</span><span class="p">:</span> <span class="n">contained</span><span class="p">,</span>
+                <span class="s2">"pad_fraction"</span><span class="p">:</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="n">valid_total</span> <span class="o">/</span> <span class="p">(</span><span class="n">size</span> <span class="o">*</span> <span class="n">size</span><span class="p">),</span>
+                <span class="s2">"saturated_fraction"</span><span class="p">:</span> <span class="n">saturated_count</span>
+                <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="n">valid_total</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">channels</span><span class="p">),</span> <span class="mi">1</span><span class="p">),</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">CropSet</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">),</span> <span class="n">pixels</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># ------------------------------------------------------------------ the model</span>
+
+
+<div class="viewcode-block" id="card_transform">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.morphem.card_transform">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">card_transform</span><span class="p">(</span><span class="n">batch</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">generator</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>  <span class="c1"># noqa: ANN401</span>
+<span class="w">    </span><span class="sd">"""The model card's transforms for single-channel crops, applied per crop.</span>
+
+<span class="sd">    Saturated (255) pixels get uniform noise in [200, 255), each crop is normalized</span>
+<span class="sd">    with its own mean and variance, then resized to 224 x 224 with antialiasing.</span>
+<span class="sd">    ``batch`` is ``(n, 1, size, size)`` float32 on the model's device.</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  <span class="c1"># ty: ignore[import-not-found]</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="kn">import</span> <span class="n">functional</span>  <span class="c1"># ty: ignore[import-not-found]</span>
+
+    <span class="n">noise</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">empty_like</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span><span class="o">.</span><span class="n">uniform_</span><span class="p">(</span>
+        <span class="n">NOISE_LOW</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">SATURATED_VALUE</span><span class="p">),</span> <span class="n">generator</span><span class="o">=</span><span class="n">generator</span>
+    <span class="p">)</span>
+    <span class="n">batch</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">batch</span> <span class="o">==</span> <span class="n">SATURATED_VALUE</span><span class="p">,</span> <span class="n">noise</span><span class="p">,</span> <span class="n">batch</span><span class="p">)</span>
+    <span class="n">mean</span> <span class="o">=</span> <span class="n">batch</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">keepdim</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">variance</span> <span class="o">=</span> <span class="n">batch</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">unbiased</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">keepdim</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">batch</span> <span class="o">=</span> <span class="p">(</span><span class="n">batch</span> <span class="o">-</span> <span class="n">mean</span><span class="p">)</span> <span class="o">/</span> <span class="n">torch</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">variance</span> <span class="o">+</span> <span class="n">NORM_EPS</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">batch</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="n">MODEL_SIZE</span><span class="p">:</span>
+        <span class="n">batch</span> <span class="o">=</span> <span class="n">functional</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span>
+            <span class="n">batch</span><span class="p">,</span>
+            <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">MODEL_SIZE</span><span class="p">,</span> <span class="n">MODEL_SIZE</span><span class="p">),</span>
+            <span class="n">mode</span><span class="o">=</span><span class="s2">"bilinear"</span><span class="p">,</span>
+            <span class="n">align_corners</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">antialias</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">batch</span></div>
+
+
+
+<div class="viewcode-block" id="noise_seed">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.morphem.noise_seed">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">noise_seed</span><span class="p">(</span><span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Stable 32-bit seed for the saturation noise of one field and condition."""</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">zlib</span><span class="o">.</span><span class="n">crc32</span><span class="p">(</span><span class="n">key</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span> <span class="o">^</span> <span class="nb">int</span><span class="p">(</span><span class="n">seed</span><span class="p">))</span> <span class="o">&amp;</span> <span class="mh">0xFFFFFFFF</span></div>
+
+
+
+<div class="viewcode-block" id="Embedder">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.morphem.Embedder">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Embedder</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Runs a MorphEm model over crops, one channel at a time."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">device</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">batch_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>  <span class="c1"># noqa: ANN401</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">device</span> <span class="o">=</span> <span class="n">device</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">batch_size</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">batch_size</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">seed</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+
+<div class="viewcode-block" id="Embedder.load">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.morphem.Embedder.load">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span>
+        <span class="bp">cls</span><span class="p">,</span> <span class="n">model_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">batch_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">device</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"cuda"</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Embedder</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Load the pinned model from a local folder.</span>
+
+<span class="sd">        Fails when ``device`` is ``cuda`` and no GPU is usable: a silent fall back to</span>
+<span class="sd">        the CPU would be about 100 times slower.</span>
+<span class="sd">        """</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  <span class="c1"># ty: ignore[import-not-found]</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoModel</span>  <span class="c1"># ty: ignore[import-not-found]</span>
+
+        <span class="k">if</span> <span class="n">device</span> <span class="o">==</span> <span class="s2">"cuda"</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"no CUDA device; pass device='cpu' to allow the CPU"</span><span class="p">)</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">AutoModel</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">model_dir</span><span class="p">),</span> <span class="n">trust_remote_code</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">device</span><span class="p">,</span> <span class="n">batch_size</span><span class="p">,</span> <span class="n">seed</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Embedder.embed">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.morphem.Embedder.embed">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">embed</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pixels</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Embeddings ``(n, channels * 384)``, channel after channel."""</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  <span class="c1"># ty: ignore[import-not-found]</span>
+
+        <span class="n">n</span><span class="p">,</span> <span class="n">n_channels</span> <span class="o">=</span> <span class="n">pixels</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">pixels</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">n_channels</span> <span class="o">*</span> <span class="n">EMBEDDING_DIM</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">out</span>
+        <span class="n">generator</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">Generator</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+        <span class="n">generator</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="n">noise_seed</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">seed</span><span class="p">))</span>
+        <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">inference_mode</span><span class="p">():</span>
+            <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_channels</span><span class="p">):</span>
+                <span class="k">for</span> <span class="n">start</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">batch_size</span><span class="p">):</span>
+                    <span class="n">chunk</span> <span class="o">=</span> <span class="n">pixels</span><span class="p">[</span><span class="n">start</span> <span class="p">:</span> <span class="n">start</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">batch_size</span><span class="p">,</span> <span class="n">c</span><span class="p">]</span>
+                    <span class="n">batch</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span><span class="n">chunk</span><span class="p">))</span>
+                    <span class="n">batch</span> <span class="o">=</span> <span class="n">batch</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">device</span><span class="p">)</span><span class="o">.</span><span class="n">float</span><span class="p">()</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+                    <span class="n">batch</span> <span class="o">=</span> <span class="n">card_transform</span><span class="p">(</span><span class="n">batch</span><span class="p">,</span> <span class="n">generator</span><span class="p">)</span>
+                    <span class="n">cls_token</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">forward_features</span><span class="p">(</span><span class="n">batch</span><span class="p">)[</span><span class="s2">"x_norm_clstoken"</span><span class="p">]</span>
+                    <span class="n">out</span><span class="p">[</span>
+                        <span class="n">start</span> <span class="p">:</span> <span class="n">start</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">chunk</span><span class="p">),</span>
+                        <span class="n">c</span> <span class="o">*</span> <span class="n">EMBEDDING_DIM</span> <span class="p">:</span> <span class="p">(</span><span class="n">c</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">EMBEDDING_DIM</span><span class="p">,</span>
+                    <span class="p">]</span> <span class="o">=</span> <span class="n">cls_token</span><span class="o">.</span><span class="n">float</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">out</span></div>
+
+
+<div class="viewcode-block" id="Embedder.describe">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.morphem.Embedder.describe">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Versions and device for the run record."""</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>  <span class="c1"># ty: ignore[import-not-found]</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">torchvision</span>  <span class="c1"># ty: ignore[import-not-found]</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">transformers</span>  <span class="c1"># ty: ignore[import-not-found]</span>
+
+        <span class="n">info</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"torch"</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">__version__</span><span class="p">,</span>
+            <span class="s2">"torchvision"</span><span class="p">:</span> <span class="n">torchvision</span><span class="o">.</span><span class="n">__version__</span><span class="p">,</span>
+            <span class="s2">"transformers"</span><span class="p">:</span> <span class="n">transformers</span><span class="o">.</span><span class="n">__version__</span><span class="p">,</span>
+            <span class="s2">"device"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">device</span><span class="p">,</span>
+            <span class="s2">"batch_size"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">batch_size</span><span class="p">,</span>
+            <span class="s2">"seed"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">seed</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">device</span> <span class="o">==</span> <span class="s2">"cuda"</span><span class="p">:</span>
+            <span class="n">info</span><span class="p">[</span><span class="s2">"gpu"</span><span class="p">]</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">get_device_name</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+            <span class="n">info</span><span class="p">[</span><span class="s2">"cuda"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">version</span><span class="o">.</span><span class="n">cuda</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">info</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="model_directory">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.morphem.model_directory">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">model_directory</span><span class="p">(</span><span class="n">paths</span><span class="p">:</span> <span class="n">DataPaths</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Where the pinned model files live (outside Git, with the other large data)."""</span>
+    <span class="k">return</span> <span class="n">paths</span><span class="o">.</span><span class="n">models</span> <span class="o">/</span> <span class="s2">"morphem"</span></div>
+
+
+
+<div class="viewcode-block" id="download_model">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.morphem.download_model">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">download_model</span><span class="p">(</span><span class="n">config</span><span class="p">:</span> <span class="n">Config</span><span class="p">,</span> <span class="n">paths</span><span class="p">:</span> <span class="n">DataPaths</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Download the pinned model revision once (never fetched while a pass runs)."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">huggingface_hub</span><span class="w"> </span><span class="kn">import</span> <span class="n">snapshot_download</span>  <span class="c1"># ty: ignore[import-not-found]</span>
+
+    <span class="n">settings</span> <span class="o">=</span> <span class="n">config</span><span class="p">[</span><span class="s2">"morphem"</span><span class="p">]</span>
+    <span class="n">target</span> <span class="o">=</span> <span class="n">model_directory</span><span class="p">(</span><span class="n">paths</span><span class="p">)</span>
+    <span class="n">snapshot_download</span><span class="p">(</span>
+        <span class="n">repo_id</span><span class="o">=</span><span class="n">settings</span><span class="p">[</span><span class="s2">"model_id"</span><span class="p">],</span>
+        <span class="n">revision</span><span class="o">=</span><span class="n">settings</span><span class="p">[</span><span class="s2">"revision"</span><span class="p">],</span>
+        <span class="n">local_dir</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">target</span><span class="p">),</span>
+        <span class="n">allow_patterns</span><span class="o">=</span><span class="p">[</span><span class="s2">"*.json"</span><span class="p">,</span> <span class="s2">"*.py"</span><span class="p">,</span> <span class="s2">"*.safetensors"</span><span class="p">,</span> <span class="s2">"*.md"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">target</span></div>
+
+
+
+<span class="c1"># ----------------------------------------------------------- the pass itself</span>
+
+
+<div class="viewcode-block" id="Prepared">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.morphem.Prepared">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Prepared</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Crops of one field and condition, ready for the GPU."""</span>
+
+    <span class="n">condition</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">crops</span><span class="p">:</span> <span class="n">CropSet</span>
+    <span class="n">seconds</span><span class="p">:</span> <span class="nb">float</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_mask_file</span><span class="p">(</span><span class="n">paths</span><span class="p">:</span> <span class="n">DataPaths</span><span class="p">,</span> <span class="n">segmentation_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">image_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+    <span class="n">well</span> <span class="o">=</span> <span class="n">image_id</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"__"</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">paths</span><span class="o">.</span><span class="n">warehouse</span> <span class="o">/</span> <span class="s2">"masks"</span> <span class="o">/</span> <span class="n">segmentation_id</span> <span class="o">/</span> <span class="n">well</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">image_id</span><span class="si">}</span><span class="s2">.npz"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_restored</span><span class="p">(</span>
+    <span class="n">paths</span><span class="p">:</span> <span class="n">DataPaths</span><span class="p">,</span> <span class="n">setting</span><span class="p">:</span> <span class="n">aprmod</span><span class="o">.</span><span class="n">AprConfig</span><span class="p">,</span> <span class="n">image_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">channels</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+    <span class="n">well</span> <span class="o">=</span> <span class="n">image_id</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"__"</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">channels</span><span class="p">:</span>
+        <span class="n">file</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">paths</span><span class="o">.</span><span class="n">warehouse</span> <span class="o">/</span> <span class="s2">"apr"</span> <span class="o">/</span> <span class="n">setting</span><span class="o">.</span><span class="n">id</span> <span class="o">/</span> <span class="n">well</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">image_id</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.cpa-apr"</span>
+        <span class="p">)</span>
+        <span class="n">out</span><span class="p">[</span><span class="n">name</span><span class="p">],</span> <span class="n">_</span> <span class="o">=</span> <span class="n">aprmod</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">file</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">())</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+
+<div class="viewcode-block" id="prepare_field">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.morphem.prepare_field">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">prepare_field</span><span class="p">(</span>
+    <span class="n">config</span><span class="p">:</span> <span class="n">Config</span><span class="p">,</span>
+    <span class="n">paths</span><span class="p">:</span> <span class="n">DataPaths</span><span class="p">,</span>
+    <span class="n">row</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+    <span class="n">wanted</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">illumination</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Prepared</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Read and correct one field, then cut the crops of every wanted condition."""</span>
+    <span class="n">settings</span> <span class="o">=</span> <span class="n">config</span><span class="p">[</span><span class="s2">"morphem"</span><span class="p">]</span>
+    <span class="n">size</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">settings</span><span class="p">[</span><span class="s2">"crop_size"</span><span class="p">])</span>
+    <span class="n">limit</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">settings</span><span class="p">[</span><span class="s2">"saturation_value"</span><span class="p">])</span>
+    <span class="n">channels</span> <span class="o">=</span> <span class="n">channel_names</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+    <span class="n">image_id</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"image_id"</span><span class="p">]</span>
+    <span class="n">labels_a</span> <span class="o">=</span> <span class="n">segmentation</span><span class="o">.</span><span class="n">load_masks</span><span class="p">(</span><span class="n">_mask_file</span><span class="p">(</span><span class="n">paths</span><span class="p">,</span> <span class="s2">"seg_dense"</span><span class="p">,</span> <span class="n">image_id</span><span class="p">))</span>
+    <span class="n">prepared</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Prepared</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">crops_for</span><span class="p">(</span>
+        <span class="n">planes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span> <span class="n">tolerance</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">labels</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CropSet</span><span class="p">:</span>
+        <span class="n">corrected</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="n">n</span><span class="p">:</span> <span class="n">data</span><span class="o">.</span><span class="n">illumination_correct</span><span class="p">(</span><span class="n">planes</span><span class="p">[</span><span class="n">n</span><span class="p">],</span> <span class="n">illumination</span><span class="p">[</span><span class="n">n</span><span class="p">])</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">channels</span>
+        <span class="p">}</span>
+        <span class="n">hot</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="n">planes</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">limit</span> <span class="o">-</span> <span class="n">tolerance</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">channels</span><span class="p">}</span>
+        <span class="k">return</span> <span class="n">build_crops</span><span class="p">(</span>
+            <span class="n">corrected</span><span class="p">,</span> <span class="n">hot</span><span class="p">,</span> <span class="n">labels</span><span class="p">[</span><span class="s2">"Nuclei"</span><span class="p">],</span> <span class="n">labels</span><span class="p">[</span><span class="s2">"Cells"</span><span class="p">],</span> <span class="n">channels</span><span class="p">,</span> <span class="n">size</span>
+        <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">BASELINE</span> <span class="ow">in</span> <span class="n">wanted</span><span class="p">:</span>
+        <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+        <span class="n">raw</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">read_field</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">channels</span><span class="p">)</span><span class="o">.</span><span class="n">images</span>
+        <span class="n">prepared</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="n">Prepared</span><span class="p">(</span><span class="n">BASELINE</span><span class="p">,</span> <span class="n">crops_for</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">labels_a</span><span class="p">),</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span><span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">for</span> <span class="n">setting</span> <span class="ow">in</span> <span class="n">aprmod</span><span class="o">.</span><span class="n">configs_from</span><span class="p">(</span><span class="n">config</span><span class="p">):</span>
+        <span class="n">names</span> <span class="o">=</span> <span class="p">{</span><span class="sa">f</span><span class="s2">"B_</span><span class="si">{</span><span class="n">setting</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"C_</span><span class="si">{</span><span class="n">setting</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span><span class="p">}</span> <span class="o">&amp;</span> <span class="nb">set</span><span class="p">(</span><span class="n">wanted</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">names</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+        <span class="n">restored</span> <span class="o">=</span> <span class="n">_restored</span><span class="p">(</span><span class="n">paths</span><span class="p">,</span> <span class="n">setting</span><span class="p">,</span> <span class="n">image_id</span><span class="p">,</span> <span class="n">channels</span><span class="p">)</span>
+        <span class="k">if</span> <span class="sa">f</span><span class="s2">"B_</span><span class="si">{</span><span class="n">setting</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
+            <span class="n">crops</span> <span class="o">=</span> <span class="n">crops_for</span><span class="p">(</span><span class="n">restored</span><span class="p">,</span> <span class="n">setting</span><span class="o">.</span><span class="n">tolerance</span><span class="p">,</span> <span class="n">labels_a</span><span class="p">)</span>
+            <span class="n">prepared</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">Prepared</span><span class="p">(</span><span class="sa">f</span><span class="s2">"B_</span><span class="si">{</span><span class="n">setting</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">crops</span><span class="p">,</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span><span class="p">)</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="sa">f</span><span class="s2">"C_</span><span class="si">{</span><span class="n">setting</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
+            <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+            <span class="n">labels_c</span> <span class="o">=</span> <span class="n">segmentation</span><span class="o">.</span><span class="n">load_masks</span><span class="p">(</span>
+                <span class="n">_mask_file</span><span class="p">(</span><span class="n">paths</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"seg_</span><span class="si">{</span><span class="n">setting</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">image_id</span><span class="p">)</span>
+            <span class="p">)</span>
+            <span class="n">crops</span> <span class="o">=</span> <span class="n">crops_for</span><span class="p">(</span><span class="n">restored</span><span class="p">,</span> <span class="n">setting</span><span class="o">.</span><span class="n">tolerance</span><span class="p">,</span> <span class="n">labels_c</span><span class="p">)</span>
+            <span class="n">prepared</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">Prepared</span><span class="p">(</span><span class="sa">f</span><span class="s2">"C_</span><span class="si">{</span><span class="n">setting</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">crops</span><span class="p">,</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span><span class="p">)</span>
+            <span class="p">)</span>
+    <span class="k">return</span> <span class="n">prepared</span></div>
+
+
+
+<div class="viewcode-block" id="write_cells">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.morphem.write_cells">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">write_cells</span><span class="p">(</span>
+    <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">row</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+    <span class="n">condition</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">crops</span><span class="p">:</span> <span class="n">CropSet</span><span class="p">,</span>
+    <span class="n">features</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">channels</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Write one field's embeddings to a Parquet file (temporary file, then rename)."""</span>
+    <span class="n">meta</span> <span class="o">=</span> <span class="n">crops</span><span class="o">.</span><span class="n">meta</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">meta</span><span class="p">)</span>
+    <span class="n">columns</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"image_id"</span><span class="p">:</span> <span class="p">[</span><span class="n">row</span><span class="p">[</span><span class="s2">"image_id"</span><span class="p">]]</span> <span class="o">*</span> <span class="n">n</span><span class="p">,</span>
+        <span class="s2">"well"</span><span class="p">:</span> <span class="p">[</span><span class="n">row</span><span class="p">[</span><span class="s2">"image_id"</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"__"</span><span class="p">)[</span><span class="mi">1</span><span class="p">]]</span> <span class="o">*</span> <span class="n">n</span><span class="p">,</span>
+        <span class="s2">"site"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"site"</span><span class="p">]),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">),</span>
+        <span class="s2">"condition"</span><span class="p">:</span> <span class="p">[</span><span class="n">condition</span><span class="p">]</span> <span class="o">*</span> <span class="n">n</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">META_COLUMNS</span><span class="p">:</span>
+        <span class="n">columns</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">meta</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">feature_names</span><span class="p">(</span><span class="n">channels</span><span class="p">)):</span>
+        <span class="n">columns</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">features</span><span class="p">[:,</span> <span class="n">i</span><span class="p">]</span>
+    <span class="n">path</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">temporary</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">with_name</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">name</span> <span class="o">+</span> <span class="s2">".tmp"</span><span class="p">)</span>
+    <span class="n">pq</span><span class="o">.</span><span class="n">write_table</span><span class="p">(</span><span class="n">pa</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="n">columns</span><span class="p">),</span> <span class="n">temporary</span><span class="p">,</span> <span class="n">compression</span><span class="o">=</span><span class="s2">"zstd"</span><span class="p">)</span>
+    <span class="n">temporary</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">path</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_size</span></div>
+
+
+
+<div class="viewcode-block" id="pending_work">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.morphem.pending_work">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">pending_work</span><span class="p">(</span>
+    <span class="n">config</span><span class="p">:</span> <span class="n">Config</span><span class="p">,</span>
+    <span class="n">paths</span><span class="p">:</span> <span class="n">DataPaths</span><span class="p">,</span>
+    <span class="n">table</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">apr_fields</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">wells</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">limit</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">include</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">),</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]]:</span>
+<span class="w">    </span><span class="sd">"""Fields with at least one missing output, and the conditions still missing."""</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"image_id"</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(</span><span class="s2">"records"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">wells</span><span class="p">:</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"well"</span><span class="p">]</span> <span class="ow">in</span> <span class="nb">set</span><span class="p">(</span><span class="n">wells</span><span class="p">)]</span>
+    <span class="n">work</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+        <span class="n">image_id</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"image_id"</span><span class="p">]</span>
+        <span class="n">wanted</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">c</span>
+            <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">conditions_for</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">image_id</span> <span class="ow">in</span> <span class="n">apr_fields</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">in</span> <span class="n">include</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">cells_path</span><span class="p">(</span><span class="n">paths</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">image_id</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span>
+        <span class="p">]</span>
+        <span class="k">if</span> <span class="n">wanted</span><span class="p">:</span>
+            <span class="n">work</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">row</span><span class="p">,</span> <span class="n">wanted</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">work</span><span class="p">[:</span><span class="n">limit</span><span class="p">]</span> <span class="k">if</span> <span class="n">limit</span> <span class="k">else</span> <span class="n">work</span></div>
+
+
+
+<div class="viewcode-block" id="run_pass">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.morphem.run_pass">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">run_pass</span><span class="p">(</span>
+    <span class="n">config</span><span class="p">:</span> <span class="n">Config</span><span class="p">,</span>
+    <span class="n">paths</span><span class="p">:</span> <span class="n">DataPaths</span><span class="p">,</span>
+    <span class="n">embedder</span><span class="p">:</span> <span class="n">Embedder</span><span class="p">,</span>
+    <span class="n">work</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]],</span>
+    <span class="n">prefetch</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
+    <span class="n">log</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="nb">print</span><span class="p">,</span>  <span class="c1"># noqa: ANN401</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Embed every field in ``work``. Crops are prepared by threads, the GPU stays busy.</span>
+
+<span class="sd">    Fields that fail are recorded under ``morphem/failures`` and skipped.</span>
+<span class="sd">    """</span>
+    <span class="n">folder</span> <span class="o">=</span> <span class="n">morphem_dir</span><span class="p">(</span><span class="n">paths</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">sub</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"timing"</span><span class="p">,</span> <span class="s2">"failures"</span><span class="p">):</span>
+        <span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="n">sub</span><span class="p">)</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">channels</span> <span class="o">=</span> <span class="n">channel_names</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+    <span class="n">illumination</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">load_illumination</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">paths</span><span class="p">)</span>
+    <span class="n">started</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+    <span class="n">done</span> <span class="o">=</span> <span class="n">failed</span> <span class="o">=</span> <span class="n">crops_total</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">queue</span><span class="p">:</span> <span class="n">deque</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="n">deque</span><span class="p">()</span>
+    <span class="n">items</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">work</span><span class="p">)</span>
+
+    <span class="k">with</span> <span class="n">ThreadPoolExecutor</span><span class="p">(</span><span class="n">max_workers</span><span class="o">=</span><span class="nb">max</span><span class="p">(</span><span class="n">prefetch</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span> <span class="k">as</span> <span class="n">pool</span><span class="p">:</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">submit</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">item</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">item</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">row</span><span class="p">,</span> <span class="n">wanted</span> <span class="o">=</span> <span class="n">item</span>
+                <span class="n">future</span> <span class="o">=</span> <span class="n">pool</span><span class="o">.</span><span class="n">submit</span><span class="p">(</span>
+                    <span class="n">prepare_field</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">paths</span><span class="p">,</span> <span class="n">row</span><span class="p">,</span> <span class="n">wanted</span><span class="p">,</span> <span class="n">illumination</span>
+                <span class="p">)</span>
+                <span class="n">queue</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">row</span><span class="p">,</span> <span class="n">future</span><span class="p">))</span>
+
+        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">prefetch</span> <span class="o">*</span> <span class="mi">2</span><span class="p">):</span>
+            <span class="n">submit</span><span class="p">()</span>
+        <span class="k">while</span> <span class="n">queue</span><span class="p">:</span>
+            <span class="n">row</span><span class="p">,</span> <span class="n">future</span> <span class="o">=</span> <span class="n">queue</span><span class="o">.</span><span class="n">popleft</span><span class="p">()</span>
+            <span class="n">submit</span><span class="p">()</span>
+            <span class="n">image_id</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"image_id"</span><span class="p">]</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">prepared</span> <span class="o">=</span> <span class="n">future</span><span class="o">.</span><span class="n">result</span><span class="p">()</span>
+                <span class="n">timing</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"image_id"</span><span class="p">:</span> <span class="n">image_id</span><span class="p">,</span> <span class="s2">"conditions"</span><span class="p">:</span> <span class="p">{}}</span>
+                <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">prepared</span><span class="p">:</span>
+                    <span class="n">begin</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+                    <span class="n">features</span> <span class="o">=</span> <span class="n">embedder</span><span class="o">.</span><span class="n">embed</span><span class="p">(</span>
+                        <span class="n">item</span><span class="o">.</span><span class="n">crops</span><span class="o">.</span><span class="n">pixels</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">image_id</span><span class="si">}</span><span class="s2">|</span><span class="si">{</span><span class="n">item</span><span class="o">.</span><span class="n">condition</span><span class="si">}</span><span class="s2">"</span>
+                    <span class="p">)</span>
+                    <span class="n">embed_seconds</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">begin</span>
+                    <span class="n">begin</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+                    <span class="n">size</span> <span class="o">=</span> <span class="n">write_cells</span><span class="p">(</span>
+                        <span class="n">cells_path</span><span class="p">(</span><span class="n">paths</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">condition</span><span class="p">,</span> <span class="n">image_id</span><span class="p">),</span>
+                        <span class="n">row</span><span class="p">,</span>
+                        <span class="n">item</span><span class="o">.</span><span class="n">condition</span><span class="p">,</span>
+                        <span class="n">item</span><span class="o">.</span><span class="n">crops</span><span class="p">,</span>
+                        <span class="n">features</span><span class="p">,</span>
+                        <span class="n">channels</span><span class="p">,</span>
+                    <span class="p">)</span>
+                    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">crops</span><span class="o">.</span><span class="n">meta</span><span class="p">)</span>
+                    <span class="n">crops_total</span> <span class="o">+=</span> <span class="n">n</span>
+                    <span class="n">timing</span><span class="p">[</span><span class="s2">"conditions"</span><span class="p">][</span><span class="n">item</span><span class="o">.</span><span class="n">condition</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+                        <span class="s2">"crops"</span><span class="p">:</span> <span class="n">n</span><span class="p">,</span>
+                        <span class="s2">"prepare_seconds"</span><span class="p">:</span> <span class="n">item</span><span class="o">.</span><span class="n">seconds</span><span class="p">,</span>
+                        <span class="s2">"embed_seconds"</span><span class="p">:</span> <span class="n">embed_seconds</span><span class="p">,</span>
+                        <span class="s2">"write_seconds"</span><span class="p">:</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">begin</span><span class="p">,</span>
+                        <span class="s2">"bytes"</span><span class="p">:</span> <span class="n">size</span><span class="p">,</span>
+                    <span class="p">}</span>
+                <span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="s2">"timing"</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">image_id</span><span class="si">}</span><span class="s2">.json"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
+                    <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">timing</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span>
+                <span class="p">)</span>
+                <span class="n">done</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+                <span class="n">failed</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="s2">"failures"</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">image_id</span><span class="si">}</span><span class="s2">.json"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
+                    <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="s2">"image_id"</span><span class="p">:</span> <span class="n">image_id</span><span class="p">,</span> <span class="s2">"error"</span><span class="p">:</span> <span class="nb">repr</span><span class="p">(</span><span class="n">error</span><span class="p">)}),</span>
+                    <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="n">elapsed</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">started</span>
+            <span class="n">handled</span> <span class="o">=</span> <span class="n">done</span> <span class="o">+</span> <span class="n">failed</span>
+            <span class="n">eta</span> <span class="o">=</span> <span class="n">elapsed</span> <span class="o">/</span> <span class="n">handled</span> <span class="o">*</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">work</span><span class="p">)</span> <span class="o">-</span> <span class="n">handled</span><span class="p">)</span>
+            <span class="n">log</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">'%H:%M:%S'</span><span class="p">)</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">handled</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">work</span><span class="p">)</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">image_id</span><span class="si">}</span><span class="s2"> "</span>
+                <span class="sa">f</span><span class="s2">"failed=</span><span class="si">{</span><span class="n">failed</span><span class="si">}</span><span class="s2"> crops=</span><span class="si">{</span><span class="n">crops_total</span><span class="si">}</span><span class="s2"> elapsed=</span><span class="si">{</span><span class="n">elapsed</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">s "</span>
+                <span class="sa">f</span><span class="s2">"eta=</span><span class="si">{</span><span class="n">eta</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">s"</span>
+            <span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"fields"</span><span class="p">:</span> <span class="n">done</span><span class="p">,</span>
+        <span class="s2">"failed"</span><span class="p">:</span> <span class="n">failed</span><span class="p">,</span>
+        <span class="s2">"crops"</span><span class="p">:</span> <span class="n">crops_total</span><span class="p">,</span>
+        <span class="s2">"seconds"</span><span class="p">:</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">started</span><span class="p">,</span>
+    <span class="p">}</span></div>
+
+
+
+<div class="viewcode-block" id="experiment_record">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.morphem.experiment_record">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">experiment_record</span><span class="p">(</span>
+    <span class="n">config</span><span class="p">:</span> <span class="n">Config</span><span class="p">,</span> <span class="n">embedder</span><span class="p">:</span> <span class="n">Embedder</span><span class="p">,</span> <span class="n">model_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">repo</span><span class="p">:</span> <span class="n">Path</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Everything needed to repeat the pass, written next to the embeddings."""</span>
+    <span class="n">weights</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">model_dir</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"*.safetensors"</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">digest</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="k">if</span> <span class="n">weights</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+
+        <span class="n">sha</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">()</span>
+        <span class="k">with</span> <span class="n">weights</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">handle</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">block</span> <span class="ow">in</span> <span class="nb">iter</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">handle</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">24</span><span class="p">),</span> <span class="sa">b</span><span class="s2">""</span><span class="p">):</span>
+                <span class="n">sha</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">block</span><span class="p">)</span>
+        <span class="n">digest</span> <span class="o">=</span> <span class="n">sha</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"settings"</span><span class="p">:</span> <span class="n">config</span><span class="p">[</span><span class="s2">"morphem"</span><span class="p">],</span>
+        <span class="s2">"model_sha256"</span><span class="p">:</span> <span class="n">digest</span><span class="p">,</span>
+        <span class="s2">"runtime"</span><span class="p">:</span> <span class="n">embedder</span><span class="o">.</span><span class="n">describe</span><span class="p">(),</span>
+        <span class="s2">"git"</span><span class="p">:</span> <span class="n">workflow</span><span class="o">.</span><span class="n">git_revision</span><span class="p">(</span><span class="n">repo</span><span class="p">),</span>
+        <span class="s2">"hardware"</span><span class="p">:</span> <span class="n">workflow</span><span class="o">.</span><span class="n">hardware_description</span><span class="p">(),</span>
+        <span class="s2">"started"</span><span class="p">:</span> <span class="n">time</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2">T%H:%M:%SZ"</span><span class="p">,</span> <span class="n">time</span><span class="o">.</span><span class="n">gmtime</span><span class="p">()),</span>
+    <span class="p">}</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2024, DBMI Community.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__center">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.0.4.
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

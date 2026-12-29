@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Plate 1 and plate 2 side by side &#8212; jump-bench  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=5e84cc63" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'two-plates';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="MorphEm embeddings" href="morphem.html" />
+    <link rel="prev" title="JUMP: CP-Anywhere Profiling and APR Evaluation" href="experiment-plan.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">jump-bench</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="experiment-plan.html">
+    JUMP: CP-Anywhere Profiling and APR Evaluation
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    Plate 1 and plate 2 side by side
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="morphem.html">
+    MorphEm embeddings
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="python-api.html">
+    Python API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/d33bs/jump-bench" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="experiment-plan.html">
+    JUMP: CP-Anywhere Profiling and APR Evaluation
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    Plate 1 and plate 2 side by side
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="morphem.html">
+    MorphEm embeddings
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="python-api.html">
+    Python API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/d33bs/jump-bench" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"></div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Plate 1 and plate 2 side by side</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="plate-1-and-plate-2-side-by-side">
+<h1>Plate 1 and plate 2 side by side<a class="headerlink" href="#plate-1-and-plate-2-side-by-side" title="Link to this heading">#</a></h1>
+<p>This page compares the two plates run with CP-Anywhere 0.0.10. The numbers come from <code class="docutils literal notranslate"><span class="pre">jump-bench</span> <span class="pre">compare_plates</span></code> and the stage timings of each run. The decision thresholds are the same for both plates. They were set before any profile result existed, and they were not changed.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Plate 1</p></th>
+<th class="head"><p>Plate 2</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Plate</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BR00126113</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BR00127145</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Batch</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2021_08_23_Batch12</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2021_08_30_Batch13</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Source</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">source_4</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">source_4</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Wells, fields</p></td>
+<td><p>384 wells, 3,456 fields</p></td>
+<td><p>384 wells, 3,455 fields</p></td>
+</tr>
+<tr class="row-even"><td><p>Fields that ran</p></td>
+<td><p>3,456, all ok</p></td>
+<td><p>3,455, all ok (the missing field was not investigated)</p></td>
+</tr>
+<tr class="row-odd"><td><p>APR subset</p></td>
+<td><p>46 wells</p></td>
+<td><p>46 wells</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Both plates are JUMP-Target compound plates from the same source. They are two plates, not two datasets. Nothing here says how the result holds on other sources, other plate types or 3D images.</p>
+<section id="the-short-answer">
+<h2>The short answer<a class="headerlink" href="#the-short-answer" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Both plates give the same answer for APR tolerances 16 to 448. Tolerances up to 256 keep the features but save too little space. Tolerances 320, 384 and 448 pass both the fidelity bar and the storage bar on both plates.</p></li>
+<li><p>Above 448 the plates disagree. Plate 2 passes both bars up to 1024. Plate 1 fails the fidelity bar from 512. The only bar that fails on plate 1 is the share of features with a Pearson correlation of at least 0.9, and it misses by a small amount (0.8955 against 0.90 at 512).</p></li>
+<li><p>Re-segmenting on the APR image (condition C) did not pass both bars at any tolerance on either plate. It was only run at four tolerances.</p></li>
+<li><p>The MorphEm embeddings were only run at tolerances 16, 64, 256 and 1024. They do not cover the 320 to 448 window, so “passes both” below rests on CellProfiler-style features only.</p></li>
+</ul>
+</section>
+<section id="apr-verdicts-by-tolerance-condition-b-images-rebuilt-from-apr">
+<h2>APR verdicts by tolerance (condition B, images rebuilt from APR)<a class="headerlink" href="#apr-verdicts-by-tolerance-condition-b-images-rebuilt-from-apr" title="Link to this heading">#</a></h2>
+<p>The fidelity bar needs all four of these to hold against the dense baseline on the same wells:</p>
+<ul class="simple">
+<li><p>median feature Pearson of at least 0.95</p></li>
+<li><p>at least 90% of features with Pearson of at least 0.9</p></li>
+<li><p>percent replicating drops by no more than 10 points</p></li>
+<li><p>replicate correlation and replicate mAP each drop by no more than 0.05</p></li>
+</ul>
+<p>The storage bar is a ratio of at least 2.0 (lossless dense bytes divided by APR bytes).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Tolerance</p></th>
+<th class="head"><p>Storage ratio (1 / 2)</p></th>
+<th class="head"><p>Median Pearson (1 / 2)</p></th>
+<th class="head"><p>Features with Pearson ≥ 0.9 (1 / 2)</p></th>
+<th class="head"><p>Verdict plate 1</p></th>
+<th class="head"><p>Verdict plate 2</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>16</p></td>
+<td><p>0.63 / 0.62</p></td>
+<td><p>1.0000 / 1.0000</p></td>
+<td><p>0.999 / 0.999</p></td>
+<td><p>fidelity only</p></td>
+<td><p>fidelity only</p></td>
+</tr>
+<tr class="row-odd"><td><p>64</p></td>
+<td><p>1.08 / 1.10</p></td>
+<td><p>1.0000 / 1.0000</p></td>
+<td><p>0.966 / 0.986</p></td>
+<td><p>fidelity only</p></td>
+<td><p>fidelity only</p></td>
+</tr>
+<tr class="row-even"><td><p>128</p></td>
+<td><p>1.40 / 1.42</p></td>
+<td><p>1.0000 / 1.0000</p></td>
+<td><p>0.947 / 0.979</p></td>
+<td><p>fidelity only</p></td>
+<td><p>fidelity only</p></td>
+</tr>
+<tr class="row-odd"><td><p>192</p></td>
+<td><p>1.69 / 1.69</p></td>
+<td><p>0.9999 / 1.0000</p></td>
+<td><p>0.932 / 0.974</p></td>
+<td><p>fidelity only</p></td>
+<td><p>fidelity only</p></td>
+</tr>
+<tr class="row-even"><td><p>256</p></td>
+<td><p>1.97 / 1.95</p></td>
+<td><p>0.9997 / 1.0000</p></td>
+<td><p>0.920 / 0.966</p></td>
+<td><p>fidelity only</p></td>
+<td><p>fidelity only</p></td>
+</tr>
+<tr class="row-odd"><td><p>320</p></td>
+<td><p>2.26 / 2.21</p></td>
+<td><p>0.9996 / 0.9999</p></td>
+<td><p>0.914 / 0.964</p></td>
+<td><p>passes both</p></td>
+<td><p>passes both</p></td>
+</tr>
+<tr class="row-even"><td><p>384</p></td>
+<td><p>2.55 / 2.48</p></td>
+<td><p>0.9993 / 0.9998</p></td>
+<td><p>0.904 / 0.959</p></td>
+<td><p>passes both</p></td>
+<td><p>passes both</p></td>
+</tr>
+<tr class="row-odd"><td><p>448</p></td>
+<td><p>2.86 / 2.77</p></td>
+<td><p>0.9992 / 0.9998</p></td>
+<td><p>0.901 / 0.954</p></td>
+<td><p>passes both</p></td>
+<td><p>passes both</p></td>
+</tr>
+<tr class="row-even"><td><p>512</p></td>
+<td><p>3.17 / 3.06</p></td>
+<td><p>0.9990 / 0.9997</p></td>
+<td><p>0.896 / 0.952</p></td>
+<td><p>storage only</p></td>
+<td><p>passes both</p></td>
+</tr>
+<tr class="row-odd"><td><p>640</p></td>
+<td><p>3.83 / 3.68</p></td>
+<td><p>0.9987 / 0.9994</p></td>
+<td><p>0.894 / 0.949</p></td>
+<td><p>storage only</p></td>
+<td><p>passes both</p></td>
+</tr>
+<tr class="row-even"><td><p>768</p></td>
+<td><p>4.52 / 4.34</p></td>
+<td><p>0.9983 / 0.9991</p></td>
+<td><p>0.889 / 0.946</p></td>
+<td><p>storage only</p></td>
+<td><p>passes both</p></td>
+</tr>
+<tr class="row-odd"><td><p>1024</p></td>
+<td><p>6.04 / 5.78</p></td>
+<td><p>0.9975 / 0.9984</p></td>
+<td><p>0.876 / 0.937</p></td>
+<td><p>storage only</p></td>
+<td><p>passes both</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Eight of the twelve tolerances give the same verdict on both plates. The four that differ (512 and up) differ for one reason, the share of features with Pearson at least 0.9. On plate 1, tolerance 448 passes by only 0.001 (0.9006 against 0.90), so the edge of the window on plate 1 is thin.</p>
+<p>The storage ratio is almost the same on both plates (within 0.3). This is the stable part of the result. Lossless APR is bigger than lossless dense compression (ratio about 0.5), and the saving only appears with a lossy tolerance.</p>
+<section id="replicate-metrics-rise-with-the-tolerance">
+<h3>Replicate metrics rise with the tolerance<a class="headerlink" href="#replicate-metrics-rise-with-the-tolerance" title="Link to this heading">#</a></h3>
+<p>On both plates, median replicate correlation goes up as the tolerance goes up. On plate 1 it goes from 0.737 (tolerance 16) to 0.816 (768). On plate 2 it goes from 0.820 to 0.872. The bars only check for drops, so this does not affect the verdicts. A likely cause is that APR smooths noise. This is a guess, and it was not tested. It does not show that APR gives better profiles. The percent replicating figures move in steps of 5.3 points here, which points to 19 perturbations in the 46-well subset (inferred from the step size, not counted). One perturbation changes the figure by that much.</p>
+</section>
+<section id="condition-c-re-segment-on-the-apr-image">
+<h3>Condition C (re-segment on the APR image)<a class="headerlink" href="#condition-c-re-segment-on-the-apr-image" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Tolerance</p></th>
+<th class="head"><p>Verdict plate 1</p></th>
+<th class="head"><p>Verdict plate 2</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>16</p></td>
+<td><p>fidelity only</p></td>
+<td><p>fidelity only</p></td>
+</tr>
+<tr class="row-odd"><td><p>64</p></td>
+<td><p>fidelity only</p></td>
+<td><p>fidelity only</p></td>
+</tr>
+<tr class="row-even"><td><p>256</p></td>
+<td><p>fidelity only</p></td>
+<td><p>fidelity only</p></td>
+</tr>
+<tr class="row-odd"><td><p>1024</p></td>
+<td><p>storage only</p></td>
+<td><p>storage only</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>No tolerance passes both bars. At 1024 the median feature Pearson is 0.933 on plate 1 and 0.976 on plate 2, and the share of features at or above 0.9 is 0.567 and 0.740.</p>
+</section>
+</section>
+<section id="morphem-embeddings-a-separate-pass">
+<h2>MorphEm (embeddings, a separate pass)<a class="headerlink" href="#morphem-embeddings-a-separate-pass" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Tolerance</p></th>
+<th class="head"><p>Condition B well-profile correlation (1 / 2)</p></th>
+<th class="head"><p>Condition B median cell cosine (1 / 2)</p></th>
+<th class="head"><p>Verdict (both plates)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>16</p></td>
+<td><p>1.000 / 1.000</p></td>
+<td><p>1.000 / 1.000</p></td>
+<td><p>fidelity only</p></td>
+</tr>
+<tr class="row-odd"><td><p>64</p></td>
+<td><p>1.000 / 1.000</p></td>
+<td><p>1.000 / 1.000</p></td>
+<td><p>fidelity only</p></td>
+</tr>
+<tr class="row-even"><td><p>256</p></td>
+<td><p>0.984 / 0.989</p></td>
+<td><p>0.999 / 0.999</p></td>
+<td><p>fidelity only</p></td>
+</tr>
+<tr class="row-odd"><td><p>1024</p></td>
+<td><p>0.546 / 0.626</p></td>
+<td><p>0.944 / 0.961</p></td>
+<td><p>storage only</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The verdicts are the same on both plates. The well-profile correlation falls far below the 0.95 bar between 256 and 1024. The embeddings were not run at 320, 384 or 448, so the edge is not located. The “passes both” verdict at 320 to 448 still needs this check.</p>
+</section>
+<section id="cell-counts-against-the-published-cellprofiler-profiles">
+<h2>Cell counts against the published CellProfiler profiles<a class="headerlink" href="#cell-counts-against-the-published-cellprofiler-profiles" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Plate 1</p></th>
+<th class="head"><p>Plate 2</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Nuclei found by CP-Anywhere</p></td>
+<td><p>452,731</p></td>
+<td><p>452,155</p></td>
+</tr>
+<tr class="row-odd"><td><p>Nuclei in the published profiles</p></td>
+<td><p>460,835</p></td>
+<td><p>453,149</p></td>
+</tr>
+<tr class="row-even"><td><p>Share of the published count</p></td>
+<td><p>98.2%</p></td>
+<td><p>99.8%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Per-well count Pearson</p></td>
+<td><p>0.993</p></td>
+<td><p>0.9998</p></td>
+</tr>
+<tr class="row-even"><td><p>Wells within 5% of the published count</p></td>
+<td><p>86%</p></td>
+<td><p>98%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Wells with a flagged field</p></td>
+<td><p>81</p></td>
+<td><p>65</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In plate 1 wells with a flagged field (for example saturated images), only 37% of wells are within 5%. In plate 2 the same figure is 89%. Wells without a flagged field are within 5% in 99.7% (plate 1) and 100% (plate 2) of cases.</p>
+<p>The published counts are also what real CellProfiler 4.2.8 gives in the container on every field of both plates (460,835 nuclei on plate 1 and 453,149 on plate 2, with no field differing). See “Time against traditional CellProfiler” in the README.</p>
+</section>
+<section id="agreement-with-the-published-profile-by-feature-family">
+<h2>Agreement with the published profile, by feature family<a class="headerlink" href="#agreement-with-the-published-profile-by-feature-family" title="Link to this heading">#</a></h2>
+<p>Median Pearson correlation between CP-Anywhere well profiles and the published profiles:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Family</p></th>
+<th class="head"><p>Features</p></th>
+<th class="head"><p>Plate 1</p></th>
+<th class="head"><p>Plate 2</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Texture</p></td>
+<td><p>3,120</p></td>
+<td><p>0.987</p></td>
+<td><p>0.966</p></td>
+</tr>
+<tr class="row-odd"><td><p>Granularity</p></td>
+<td><p>320</p></td>
+<td><p>0.978</p></td>
+<td><p>0.986</p></td>
+</tr>
+<tr class="row-even"><td><p>Intensity</p></td>
+<td><p>280</p></td>
+<td><p>0.973</p></td>
+<td><p>0.937</p></td>
+</tr>
+<tr class="row-odd"><td><p>Neighbors</p></td>
+<td><p>21</p></td>
+<td><p>0.966</p></td>
+<td><p>0.984</p></td>
+</tr>
+<tr class="row-even"><td><p>Location</p></td>
+<td><p>30</p></td>
+<td><p>0.958</p></td>
+<td><p>0.994</p></td>
+</tr>
+<tr class="row-odd"><td><p>Colocalization</p></td>
+<td><p>204</p></td>
+<td><p>0.911</p></td>
+<td><p>0.935</p></td>
+</tr>
+<tr class="row-even"><td><p>Radial distribution</p></td>
+<td><p>180</p></td>
+<td><p>0.801</p></td>
+<td><p>0.797</p></td>
+</tr>
+<tr class="row-odd"><td><p>Shape (AreaShape)</p></td>
+<td><p>162</p></td>
+<td><p>0.419</p></td>
+<td><p>0.732</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Shape is the weakest family on both plates and varies the most between them. Radial distribution is next. A comparison on real CellProfiler label images, not on separate segmentations, is needed to say how much of this is the segmentation and how much is the measurement code. That work is planned and has not been done.</p>
+</section>
+<section id="whole-plate-profile-metrics-dense-baseline">
+<h2>Whole-plate profile metrics (dense baseline)<a class="headerlink" href="#whole-plate-profile-metrics-dense-baseline" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Plate 1</p></th>
+<th class="head"><p>Plate 2</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Features after selection</p></td>
+<td><p>448</p></td>
+<td><p>599</p></td>
+</tr>
+<tr class="row-odd"><td><p>Percent replicating</p></td>
+<td><p>63.2%</p></td>
+<td><p>84.2%</p></td>
+</tr>
+<tr class="row-even"><td><p>Median replicate correlation</p></td>
+<td><p>0.840</p></td>
+<td><p>0.882</p></td>
+</tr>
+<tr class="row-odd"><td><p>Replicate mAP</p></td>
+<td><p>0.517</p></td>
+<td><p>0.699</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The selected feature sets differ (151 more features on plate 2), so these two columns are not a clean test of the method. They show that the plates differ in how well their replicates agree. They do not show that one plate was processed better.</p>
+</section>
+<section id="time">
+<h2>Time<a class="headerlink" href="#time" title="Link to this heading">#</a></h2>
+<p>CP-Anywhere, baseline condition (dense images), feature extraction stage per field:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Run</p></th>
+<th class="head"><p>Median per field</p></th>
+<th class="head"><p>CPU-hours per plate</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Plate 1, CP-Anywhere 0.0.9 (first run)</p></td>
+<td><p>255 s</p></td>
+<td><p>269</p></td>
+</tr>
+<tr class="row-odd"><td><p>Plate 1, CP-Anywhere 0.0.10</p></td>
+<td><p>29.2 s</p></td>
+<td><p>28.8</p></td>
+</tr>
+<tr class="row-even"><td><p>Plate 2, CP-Anywhere 0.0.10</p></td>
+<td><p>27.6 s</p></td>
+<td><p>25.7</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Plate 2 is slightly faster than plate 1 with the same code. The large drop from 0.0.9 to 0.0.10 comes from the granularity step.</p>
+<p>Traditional CellProfiler 4.2.8 (the published JUMP pipeline, in a container) was run on every field of both plates, on the same machine, with 14 workers. The CP-Anywhere side is the 0.0.10 run of each plate.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Plate 1</p></th>
+<th class="head"><p>Plate 2</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Fields, failures</p></td>
+<td><p>3,456, none</p></td>
+<td><p>3,455, none</p></td>
+</tr>
+<tr class="row-odd"><td><p>CellProfiler wall time</p></td>
+<td><p>20.2 h</p></td>
+<td><p>19.8 h</p></td>
+</tr>
+<tr class="row-even"><td><p>CellProfiler CPU time</p></td>
+<td><p>283.6 CPU-hours</p></td>
+<td><p>278.2 CPU-hours</p></td>
+</tr>
+<tr class="row-odd"><td><p>CP-Anywhere CPU time (same stages)</p></td>
+<td><p>33.8 CPU-hours</p></td>
+<td><p>30.5 CPU-hours</p></td>
+</tr>
+<tr class="row-even"><td><p>Ratio of summed CPU time</p></td>
+<td><p>8.4</p></td>
+<td><p>9.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>Median per field, CellProfiler / CP-Anywhere</p></td>
+<td><p>314 s / 34 s</p></td>
+<td><p>303 s / 33 s</p></td>
+</tr>
+<tr class="row-even"><td><p>Median of per-field ratios (5th to 95th percentile)</p></td>
+<td><p>9.2 (3.8 to 11.7)</p></td>
+<td><p>9.1 (7.6 to 11.4)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Peak memory, CellProfiler (mean / max)</p></td>
+<td><p>1.41 / 1.98 GB</p></td>
+<td><p>1.36 / 1.97 GB</p></td>
+</tr>
+<tr class="row-even"><td><p>Nuclei, cells, cytoplasm objects against published</p></td>
+<td><p>460,835 = 460,835</p></td>
+<td><p>453,149 = 453,149</p></td>
+</tr>
+<tr class="row-odd"><td><p>Columns identical to published, least in any field</p></td>
+<td><p>99.9%</p></td>
+<td><p>99.9%</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>CellProfiler’s own cost is almost the same on both plates (278 against 284 CPU-hours). The ratio differs by 0.7 mostly because CP-Anywhere was cheaper on plate 2. CellProfiler spends about 75% of its time in four modules on both plates: texture (26%), granularity (24%), colocalization (18 to 19%) and image quality (7%).</p>
+<p>CellProfiler also computes more (brightfield and about 2,000 columns per object table against about 1,170), so the ratio compares the full work of each tool. It is an upper bound on the speed gain for the same output. It will shrink as CP-Anywhere adds the missing features.</p>
+</section>
+<section id="what-is-not-settled">
+<h2>What is not settled<a class="headerlink" href="#what-is-not-settled" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Two plates from one source. The 512 to 1024 tolerances give different verdicts on them. A third plate would show which one is typical.</p></li>
+<li><p>The replicate figures rest on a 46-well subset and about 19 perturbations. One perturbation moves the percent replicating by 5.3 points.</p></li>
+<li><p>MorphEm was not run at the tolerances that pass both bars.</p></li>
+<li><p>The timing ratio is for one machine (8 cores, 14 workers). It ran twice, once per plate, and the two ratios agree within 1.</p></li>
+<li><p>The condition C (re-segmentation) results cover four tolerances.</p></li>
+<li><p>The shape and radial families disagree with the published profiles, and the cause is not separated yet.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="experiment-plan.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">JUMP: CP-Anywhere Profiling and APR Evaluation</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="morphem.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">MorphEm embeddings</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2024, DBMI Community.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__center">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.0.4.
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Index &#8212; jump-bench  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=5e84cc63" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'genindex';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="#" />
+    <link rel="search" title="Search" href="search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">jump-bench</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="experiment-plan.html">
+    JUMP: CP-Anywhere Profiling and APR Evaluation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="two-plates.html">
+    Plate 1 and plate 2 side by side
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="morphem.html">
+    MorphEm embeddings
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="python-api.html">
+    Python API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/d33bs/jump-bench" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="experiment-plan.html">
+    JUMP: CP-Anywhere Profiling and APR Evaluation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="two-plates.html">
+    Plate 1 and plate 2 side by side
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="morphem.html">
+    MorphEm embeddings
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="python-api.html">
+    Python API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/d33bs/jump-bench" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+
+<h1 id="index">Index</h1>
+
+<div class="genindex-jumpbox">
+ <a href="#A"><strong>A</strong></a>
+ | <a href="#B"><strong>B</strong></a>
+ | <a href="#C"><strong>C</strong></a>
+ | <a href="#D"><strong>D</strong></a>
+ | <a href="#E"><strong>E</strong></a>
+ | <a href="#F"><strong>F</strong></a>
+ | <a href="#G"><strong>G</strong></a>
+ | <a href="#H"><strong>H</strong></a>
+ | <a href="#I"><strong>I</strong></a>
+ | <a href="#J"><strong>J</strong></a>
+ | <a href="#L"><strong>L</strong></a>
+ | <a href="#M"><strong>M</strong></a>
+ | <a href="#N"><strong>N</strong></a>
+ | <a href="#O"><strong>O</strong></a>
+ | <a href="#P"><strong>P</strong></a>
+ | <a href="#Q"><strong>Q</strong></a>
+ | <a href="#R"><strong>R</strong></a>
+ | <a href="#S"><strong>S</strong></a>
+ | <a href="#T"><strong>T</strong></a>
+ | <a href="#U"><strong>U</strong></a>
+ | <a href="#W"><strong>W</strong></a>
+ 
+</div>
+<h2 id="A">A</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.pipeline.FieldRecord.add">add() (jump_bench.pipeline.FieldRecord method)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.profiles.aggregate_condition">aggregate_condition() (in module jump_bench.profiles)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem_analysis.aggregate_wells">aggregate_wells() (in module jump_bench.morphem_analysis)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.figures.agreement_heatmap">agreement_heatmap() (in module jump_bench.figures)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.analysis.agreement_tables">agreement_tables() (in module jump_bench.analysis)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.cli.JumpBenchCLI.analyze">analyze() (jump_bench.cli.JumpBenchCLI method)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.pipeline.RunContext.apr_configs">apr_configs (jump_bench.pipeline.RunContext attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.analysis.apr_decision">apr_decision() (in module jump_bench.analysis)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.pipeline.RunContext.apr_feature_fields">apr_feature_fields (jump_bench.pipeline.RunContext attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.workflow.apr_feature_fields">apr_feature_fields() (in module jump_bench.workflow)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.cli.JumpBenchCLI.apr_sweep_analyze">apr_sweep_analyze() (jump_bench.cli.JumpBenchCLI method)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.apr.AprConfig">AprConfig (class in jump_bench.apr)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.apr.AprEncoding">AprEncoding (class in jump_bench.apr)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.profiles.attach_metadata">attach_metadata() (in module jump_bench.profiles)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="B">B</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.cli.JumpBenchCLI.benchmark">benchmark() (jump_bench.cli.JumpBenchCLI method)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.config.DataPaths.benchmarks">benchmarks (jump_bench.config.DataPaths property)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.evaluation.bootstrap_interval">bootstrap_interval() (in module jump_bench.evaluation)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.segmentation.border_touching">border_touching() (in module jump_bench.segmentation)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.workflow.build_context">build_context() (in module jump_bench.workflow)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem.build_crops">build_crops() (in module jump_bench.morphem)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.warehouse.build_database">build_database() (in module jump_bench.warehouse)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.figures.build_figures">build_figures() (in module jump_bench.figures)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.analysis.build_raw_profiles">build_raw_profiles() (in module jump_bench.analysis)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.reporting.build_report">build_report() (in module jump_bench.reporting)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.data.build_source_manifest">build_source_manifest() (in module jump_bench.data)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.data.FieldRead.bytes_read">bytes_read (jump_bench.data.FieldRead attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="C">C</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.config.DataPaths.cache">cache (jump_bench.config.DataPaths property)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem.card_transform">card_transform() (in module jump_bench.morphem)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem_analysis.cell_cosines">cell_cosines() (in module jump_bench.morphem_analysis)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.cli.JumpBenchCLI.cellprofiler">cellprofiler() (jump_bench.cli.JumpBenchCLI method)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.cli.JumpBenchCLI.cellprofiler_compare">cellprofiler_compare() (jump_bench.cli.JumpBenchCLI method)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem.cells_path">cells_path() (in module jump_bench.morphem)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.config.channel_names">channel_names() (in module jump_bench.config)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.pipeline.RunContext.channels">channels (jump_bench.pipeline.RunContext attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.analysis.choose_operation">choose_operation() (in module jump_bench.analysis)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.summaries.collapsed_images">collapsed_images() (in module jump_bench.summaries)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.cli.JumpBenchCLI.compare_morphem_runs">compare_morphem_runs() (jump_bench.cli.JumpBenchCLI method)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.cli.JumpBenchCLI.compare_plates">compare_plates() (jump_bench.cli.JumpBenchCLI method)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.cli.JumpBenchCLI.compare_runs">compare_runs() (jump_bench.cli.JumpBenchCLI method)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem_analysis.compare_with_cellprofiler">compare_with_cellprofiler() (in module jump_bench.morphem_analysis)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.reporting.comparison_sections">comparison_sections() (in module jump_bench.reporting)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem.Prepared.condition">condition (jump_bench.morphem.Prepared attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.profiles.condition_ids">condition_ids() (in module jump_bench.profiles)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.morphem_analysis.condition_names">condition_names() (in module jump_bench.morphem_analysis)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem.conditions_for">conditions_for() (in module jump_bench.morphem)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.pipeline.RunContext.config">config (jump_bench.pipeline.RunContext attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.apr.configs_from">configs_from() (in module jump_bench.apr)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.warehouse.connect">connect() (in module jump_bench.warehouse)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.analysis.consolidate">consolidate() (in module jump_bench.analysis)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.evaluation.control_separation">control_separation() (in module jump_bench.evaluation)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.reporting.copy_previews">copy_previews() (in module jump_bench.reporting)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.evaluation.correlation_matrix">correlation_matrix() (in module jump_bench.evaluation)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem_analysis.cosine_rows">cosine_rows() (in module jump_bench.morphem_analysis)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.summaries.count_agreement">count_agreement() (in module jump_bench.summaries)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.figures.counts_figure">counts_figure() (in module jump_bench.figures)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem_analysis.coverage_table">coverage_table() (in module jump_bench.morphem_analysis)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.crops.crop_index">crop_index() (in module jump_bench.crops)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem.Prepared.crops">crops (jump_bench.morphem.Prepared attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.cli.JumpBenchCLI.crops">crops() (jump_bench.cli.JumpBenchCLI method)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem.CropSet">CropSet (class in jump_bench.morphem)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem.cut">cut() (in module jump_bench.morphem)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="D">D</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.apr.AprEncoding.data">data (jump_bench.apr.AprEncoding attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.config.DataPaths">DataPaths (class in jump_bench.config)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem_analysis.decision">decision() (in module jump_bench.morphem_analysis)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.reporting.decision_text">decision_text() (in module jump_bench.reporting)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.apr.decode">decode() (in module jump_bench.apr)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.profiles.degenerate_features">degenerate_features() (in module jump_bench.profiles)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem.Embedder.describe">describe() (jump_bench.morphem.Embedder method)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.segmentation.describe_run">describe_run() (in module jump_bench.segmentation)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem.download_model">download_model() (in module jump_bench.morphem)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.benchmarks.drop_page_cache">drop_page_cache() (in module jump_bench.benchmarks)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.profiles.drop_unusable">drop_unusable() (in module jump_bench.profiles)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="E">E</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.morphem.Embedder.embed">embed() (jump_bench.morphem.Embedder method)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem.Embedder">Embedder (class in jump_bench.morphem)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.apr.encode">encode() (in module jump_bench.apr)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.apr.AprEncoding.encode_seconds">encode_seconds (jump_bench.apr.AprEncoding attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.config.DataPaths.ensure">ensure() (jump_bench.config.DataPaths method)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.analysis.evaluate_frame">evaluate_frame() (in module jump_bench.analysis)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.analysis.evaluate_profiles">evaluate_profiles() (in module jump_bench.analysis)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.morphem.experiment_record">experiment_record() (in module jump_bench.morphem)</a>
+
+      <ul>
+        <li><a href="python-api.html#jump_bench.workflow.experiment_record">(in module jump_bench.workflow)</a>
+</li>
+      </ul></li>
+      <li><a href="python-api.html#jump_bench.analysis.exploratory_embeddings">exploratory_embeddings() (in module jump_bench.analysis)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.crops.export_crops">export_crops() (in module jump_bench.crops)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.crops.export_field_crops">export_field_crops() (in module jump_bench.crops)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.pipeline.FieldRecord.extend">extend() (jump_bench.pipeline.FieldRecord method)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.features.extract_features">extract_features() (in module jump_bench.features)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="F">F</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.features.FieldFeatures.failures">failures (jump_bench.features.FieldFeatures attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.evaluation.feature_agreement">feature_agreement() (in module jump_bench.evaluation)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem.feature_columns">feature_columns() (in module jump_bench.morphem)</a>
+
+      <ul>
+        <li><a href="python-api.html#jump_bench.profiles.feature_columns">(in module jump_bench.profiles)</a>
+</li>
+      </ul></li>
+      <li><a href="python-api.html#jump_bench.analysis.feature_coverage">feature_coverage() (in module jump_bench.analysis)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem.feature_names">feature_names() (in module jump_bench.morphem)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.reference.fetch_metadata">fetch_metadata() (in module jump_bench.reference)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.figures.fidelity_figure">fidelity_figure() (in module jump_bench.figures)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.summaries.fidelity_summary">fidelity_summary() (in module jump_bench.summaries)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.features.FieldFeatures">FieldFeatures (class in jump_bench.features)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.quality.FieldQuality">FieldQuality (class in jump_bench.quality)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.data.FieldRead">FieldRead (class in jump_bench.data)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.pipeline.FieldRecord">FieldRecord (class in jump_bench.pipeline)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.segmentation.TuneRecord.fields">fields (jump_bench.segmentation.TuneRecord attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.crops.format_label">format_label() (in module jump_bench.crops)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.config.DataPaths.from_env">from_env() (jump_bench.config.DataPaths class method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="G">G</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.quality.FieldQuality.gate_reasons">gate_reasons (jump_bench.quality.FieldQuality attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.quality.FieldQuality.gate_status">gate_status (jump_bench.quality.FieldQuality attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.workflow.git_revision">git_revision() (in module jump_bench.workflow)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="H">H</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.workflow.hardware_description">hardware_description() (in module jump_bench.workflow)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.data.hash_file">hash_file() (in module jump_bench.data)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.reporting.html_table">html_table() (in module jump_bench.reporting)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="I">I</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.apr.AprConfig.id">id (jump_bench.apr.AprConfig attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.pipeline.RunContext.illumination">illumination (jump_bench.pipeline.RunContext attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.data.illumination_correct">illumination_correct() (in module jump_bench.data)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.features.FieldFeatures.image">image (jump_bench.features.FieldFeatures attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.pipeline.FieldRecord.image_id">image_id (jump_bench.pipeline.FieldRecord attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.data.image_id_for">image_id_for() (in module jump_bench.data)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.figures.image_size_figure">image_size_figure() (in module jump_bench.figures)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.benchmarks.image_size_scaling">image_size_scaling() (in module jump_bench.benchmarks)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.data.FieldRead.images">images (jump_bench.data.FieldRead attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.warehouse.images_table">images_table() (in module jump_bench.warehouse)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.config.DataPaths.inputs">inputs (jump_bench.config.DataPaths property)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.benchmarks.instrumentation_overhead">instrumentation_overhead() (in module jump_bench.benchmarks)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="J">J</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li>
+    jump_bench.analysis
+
+      <ul>
+        <li><a href="python-api.html#module-jump_bench.analysis">module</a>
+</li>
+      </ul></li>
+      <li>
+    jump_bench.apr
+
+      <ul>
+        <li><a href="python-api.html#module-jump_bench.apr">module</a>
+</li>
+      </ul></li>
+      <li>
+    jump_bench.benchmarks
+
+      <ul>
+        <li><a href="python-api.html#module-jump_bench.benchmarks">module</a>
+</li>
+      </ul></li>
+      <li>
+    jump_bench.cli
+
+      <ul>
+        <li><a href="python-api.html#module-jump_bench.cli">module</a>
+</li>
+      </ul></li>
+      <li>
+    jump_bench.config
+
+      <ul>
+        <li><a href="python-api.html#module-jump_bench.config">module</a>
+</li>
+      </ul></li>
+      <li>
+    jump_bench.crops
+
+      <ul>
+        <li><a href="python-api.html#module-jump_bench.crops">module</a>
+</li>
+      </ul></li>
+      <li>
+    jump_bench.data
+
+      <ul>
+        <li><a href="python-api.html#module-jump_bench.data">module</a>
+</li>
+      </ul></li>
+      <li>
+    jump_bench.evaluation
+
+      <ul>
+        <li><a href="python-api.html#module-jump_bench.evaluation">module</a>
+</li>
+      </ul></li>
+      <li>
+    jump_bench.features
+
+      <ul>
+        <li><a href="python-api.html#module-jump_bench.features">module</a>
+</li>
+      </ul></li>
+      <li>
+    jump_bench.figures
+
+      <ul>
+        <li><a href="python-api.html#module-jump_bench.figures">module</a>
+</li>
+      </ul></li>
+      <li>
+    jump_bench.morphem
+
+      <ul>
+        <li><a href="python-api.html#module-jump_bench.morphem">module</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li>
+    jump_bench.morphem_analysis
+
+      <ul>
+        <li><a href="python-api.html#module-jump_bench.morphem_analysis">module</a>
+</li>
+      </ul></li>
+      <li>
+    jump_bench.pipeline
+
+      <ul>
+        <li><a href="python-api.html#module-jump_bench.pipeline">module</a>
+</li>
+      </ul></li>
+      <li>
+    jump_bench.profiles
+
+      <ul>
+        <li><a href="python-api.html#module-jump_bench.profiles">module</a>
+</li>
+      </ul></li>
+      <li>
+    jump_bench.quality
+
+      <ul>
+        <li><a href="python-api.html#module-jump_bench.quality">module</a>
+</li>
+      </ul></li>
+      <li>
+    jump_bench.reference
+
+      <ul>
+        <li><a href="python-api.html#module-jump_bench.reference">module</a>
+</li>
+      </ul></li>
+      <li>
+    jump_bench.reporting
+
+      <ul>
+        <li><a href="python-api.html#module-jump_bench.reporting">module</a>
+</li>
+      </ul></li>
+      <li>
+    jump_bench.segmentation
+
+      <ul>
+        <li><a href="python-api.html#module-jump_bench.segmentation">module</a>
+</li>
+      </ul></li>
+      <li>
+    jump_bench.summaries
+
+      <ul>
+        <li><a href="python-api.html#module-jump_bench.summaries">module</a>
+</li>
+      </ul></li>
+      <li>
+    jump_bench.warehouse
+
+      <ul>
+        <li><a href="python-api.html#module-jump_bench.warehouse">module</a>
+</li>
+      </ul></li>
+      <li>
+    jump_bench.workflow
+
+      <ul>
+        <li><a href="python-api.html#module-jump_bench.workflow">module</a>
+</li>
+      </ul></li>
+      <li><a href="python-api.html#jump_bench.cli.JumpBenchCLI">JumpBenchCLI (class in jump_bench.cli)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="L">L</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.apr.AprConfig.label">label (jump_bench.apr.AprConfig attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.benchmarks.latency_summary">latency_summary() (in module jump_bench.benchmarks)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.data.list_s3">list_s3() (in module jump_bench.data)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem.Embedder.load">load() (jump_bench.morphem.Embedder class method)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.config.load_config">load_config() (in module jump_bench.config)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.data.load_illumination">load_illumination() (in module jump_bench.data)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.data.load_image_table">load_image_table() (in module jump_bench.data)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.segmentation.load_masks">load_masks() (in module jump_bench.segmentation)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.analysis.load_published">load_published() (in module jump_bench.analysis)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.workflow.load_segmenters">load_segmenters() (in module jump_bench.workflow)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.workflow.load_tuning_images">load_tuning_images() (in module jump_bench.workflow)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.apr.lossless_dense_bytes">lossless_dense_bytes() (in module jump_bench.apr)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="M">M</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.cli.JumpBenchCLI.manifest">manifest() (jump_bench.cli.JumpBenchCLI method)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.config.DataPaths.manifests">manifests (jump_bench.config.DataPaths property)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem_analysis.match_cells">match_cells() (in module jump_bench.morphem_analysis)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.evaluation.mean_average_precision">mean_average_precision() (in module jump_bench.evaluation)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.quality.measure_quality">measure_quality() (in module jump_bench.quality)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.evaluation.ReplicateResult.median_replicate_correlation">median_replicate_correlation (jump_bench.evaluation.ReplicateResult attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem.CropSet.meta">meta (jump_bench.morphem.CropSet attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.cli.JumpBenchCLI.metadata">metadata() (jump_bench.cli.JumpBenchCLI method)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem.model_directory">model_directory() (in module jump_bench.morphem)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.config.DataPaths.models">models (jump_bench.config.DataPaths property)</a>
+</li>
+      <li>
+    module
+
+      <ul>
+        <li><a href="python-api.html#module-jump_bench.analysis">jump_bench.analysis</a>
+</li>
+        <li><a href="python-api.html#module-jump_bench.apr">jump_bench.apr</a>
+</li>
+        <li><a href="python-api.html#module-jump_bench.benchmarks">jump_bench.benchmarks</a>
+</li>
+        <li><a href="python-api.html#module-jump_bench.cli">jump_bench.cli</a>
+</li>
+        <li><a href="python-api.html#module-jump_bench.config">jump_bench.config</a>
+</li>
+        <li><a href="python-api.html#module-jump_bench.crops">jump_bench.crops</a>
+</li>
+        <li><a href="python-api.html#module-jump_bench.data">jump_bench.data</a>
+</li>
+        <li><a href="python-api.html#module-jump_bench.evaluation">jump_bench.evaluation</a>
+</li>
+        <li><a href="python-api.html#module-jump_bench.features">jump_bench.features</a>
+</li>
+        <li><a href="python-api.html#module-jump_bench.figures">jump_bench.figures</a>
+</li>
+        <li><a href="python-api.html#module-jump_bench.morphem">jump_bench.morphem</a>
+</li>
+        <li><a href="python-api.html#module-jump_bench.morphem_analysis">jump_bench.morphem_analysis</a>
+</li>
+        <li><a href="python-api.html#module-jump_bench.pipeline">jump_bench.pipeline</a>
+</li>
+        <li><a href="python-api.html#module-jump_bench.profiles">jump_bench.profiles</a>
+</li>
+        <li><a href="python-api.html#module-jump_bench.quality">jump_bench.quality</a>
+</li>
+        <li><a href="python-api.html#module-jump_bench.reference">jump_bench.reference</a>
+</li>
+        <li><a href="python-api.html#module-jump_bench.reporting">jump_bench.reporting</a>
+</li>
+        <li><a href="python-api.html#module-jump_bench.segmentation">jump_bench.segmentation</a>
+</li>
+        <li><a href="python-api.html#module-jump_bench.summaries">jump_bench.summaries</a>
+</li>
+        <li><a href="python-api.html#module-jump_bench.warehouse">jump_bench.warehouse</a>
+</li>
+        <li><a href="python-api.html#module-jump_bench.workflow">jump_bench.workflow</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.cli.JumpBenchCLI.morphem">morphem() (jump_bench.cli.JumpBenchCLI method)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.cli.JumpBenchCLI.morphem_analyze">morphem_analyze() (jump_bench.cli.JumpBenchCLI method)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.figures.morphem_cells_figure">morphem_cells_figure() (in module jump_bench.figures)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.reporting.morphem_decision_text">morphem_decision_text() (in module jump_bench.reporting)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem.morphem_dir">morphem_dir() (in module jump_bench.morphem)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.cli.JumpBenchCLI.morphem_download">morphem_download() (jump_bench.cli.JumpBenchCLI method)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.figures.morphem_replicate_figure">morphem_replicate_figure() (in module jump_bench.figures)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.reporting.morphem_sections">morphem_sections() (in module jump_bench.reporting)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="N">N</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.evaluation.ReplicateResult.n_perturbations">n_perturbations (jump_bench.evaluation.ReplicateResult attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem.noise_seed">noise_seed() (in module jump_bench.morphem)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.profiles.normalize_own">normalize_own() (in module jump_bench.profiles)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.profiles.normalize_to_baseline">normalize_to_baseline() (in module jump_bench.profiles)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.evaluation.ReplicateResult.null_threshold">null_threshold (jump_bench.evaluation.ReplicateResult attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="O">O</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.segmentation.object_table">object_table() (in module jump_bench.segmentation)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.features.FieldFeatures.objects">objects (jump_bench.features.FieldFeatures attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.pipeline.RunContext.output_root">output_root (jump_bench.pipeline.RunContext attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="P">P</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.evaluation.paired_drops">paired_drops() (in module jump_bench.evaluation)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.evaluation.parse_feature">parse_feature() (in module jump_bench.evaluation)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.figures.particle_figure">particle_figure() (in module jump_bench.figures)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.summaries.particle_level_summary">particle_level_summary() (in module jump_bench.summaries)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.pipeline.RunContext.particle_levels">particle_levels (jump_bench.pipeline.RunContext attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.apr.particle_levels">particle_levels() (in module jump_bench.apr)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.apr.AprEncoding.particles">particles (jump_bench.apr.AprEncoding attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.pipeline.RunContext.paths">paths (jump_bench.pipeline.RunContext attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.pipeline.pending_fields">pending_fields() (in module jump_bench.pipeline)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem.pending_work">pending_work() (in module jump_bench.morphem)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.evaluation.ReplicateResult.per_perturbation">per_perturbation (jump_bench.evaluation.ReplicateResult attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.evaluation.ReplicateResult.percent_replicating">percent_replicating (jump_bench.evaluation.ReplicateResult attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.morphem.CropSet.pixels">pixels (jump_bench.morphem.CropSet attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.reporting.plate_sections">plate_sections() (in module jump_bench.reporting)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.reference.plate_wells">plate_wells() (in module jump_bench.reference)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem.prepare_field">prepare_field() (in module jump_bench.morphem)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem.Prepared">Prepared (class in jump_bench.morphem)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.pipeline.process_field">process_field() (in module jump_bench.pipeline)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.analysis.process_profiles">process_profiles() (in module jump_bench.analysis)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.analysis.profile_dir">profile_dir() (in module jump_bench.analysis)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem_analysis.profile_settings">profile_settings() (in module jump_bench.morphem_analysis)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.reference.published_image_counts">published_image_counts() (in module jump_bench.reference)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.reference.published_profiles">published_profiles() (in module jump_bench.reference)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.workflow.python_command">python_command() (in module jump_bench.workflow)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="Q">Q</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.summaries.quality_flags">quality_flags() (in module jump_bench.summaries)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.summaries.quality_shift">quality_shift() (in module jump_bench.summaries)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.figures.quality_shift_figure">quality_shift_figure() (in module jump_bench.figures)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.summaries.quality_wide">quality_wide() (in module jump_bench.summaries)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="R">R</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.config.DataPaths.raw">raw (jump_bench.config.DataPaths property)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.reporting.read_csv">read_csv() (in module jump_bench.reporting)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.warehouse.read_done_records">read_done_records() (in module jump_bench.warehouse)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.data.read_field">read_field() (in module jump_bench.data)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.benchmarks.read_local">read_local() (in module jump_bench.benchmarks)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.benchmarks.read_s3">read_s3() (in module jump_bench.benchmarks)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.apr.reconstruction_metrics">reconstruction_metrics() (in module jump_bench.apr)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.config.DataPaths.reference">reference (jump_bench.config.DataPaths property)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.analysis.reference_for">reference_for() (in module jump_bench.analysis)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.reference.reference_path">reference_path() (in module jump_bench.reference)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.warehouse.refresh_database">refresh_database() (in module jump_bench.warehouse)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.evaluation.replicate_consistency">replicate_consistency() (in module jump_bench.evaluation)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.figures.replicate_figure">replicate_figure() (in module jump_bench.figures)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.evaluation.ReplicateResult">ReplicateResult (class in jump_bench.evaluation)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.cli.JumpBenchCLI.report">report() (jump_bench.cli.JumpBenchCLI method)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.config.DataPaths.reports">reports (jump_bench.config.DataPaths property)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.benchmarks.representation_costs">representation_costs() (in module jump_bench.benchmarks)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.segmentation.TuneRecord.result">result (jump_bench.segmentation.TuneRecord attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.config.DataPaths.root">root (jump_bench.config.DataPaths attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.quality.FieldQuality.rows">rows (jump_bench.quality.FieldQuality attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.cli.JumpBenchCLI.run">run() (jump_bench.cli.JumpBenchCLI method)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.analysis.run_analysis">run_analysis() (in module jump_bench.analysis)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem_analysis.run_environment">run_environment() (in module jump_bench.morphem_analysis)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.pipeline.run_fields">run_fields() (in module jump_bench.pipeline)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.pipeline.RunContext.run_id">run_id (jump_bench.pipeline.RunContext attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem_analysis.run_morphem_analysis">run_morphem_analysis() (in module jump_bench.morphem_analysis)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem.run_pass">run_pass() (in module jump_bench.morphem)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.pipeline.RunContext">RunContext (class in jump_bench.pipeline)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="S">S</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.evaluation.same_label_matrix">same_label_matrix() (in module jump_bench.evaluation)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.segmentation.save_masks">save_masks() (in module jump_bench.segmentation)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.figures.scaling_figure">scaling_figure() (in module jump_bench.figures)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.data.FieldRead.seconds">seconds (jump_bench.data.FieldRead attribute)</a>
+
+      <ul>
+        <li><a href="python-api.html#jump_bench.features.FieldFeatures.seconds">(jump_bench.features.FieldFeatures attribute)</a>
+</li>
+        <li><a href="python-api.html#jump_bench.morphem.Prepared.seconds">(jump_bench.morphem.Prepared attribute)</a>
+</li>
+        <li><a href="python-api.html#jump_bench.quality.FieldQuality.seconds">(jump_bench.quality.FieldQuality attribute)</a>
+</li>
+        <li><a href="python-api.html#jump_bench.segmentation.TuneRecord.seconds">(jump_bench.segmentation.TuneRecord attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="python-api.html#jump_bench.segmentation.segment_field">segment_field() (in module jump_bench.segmentation)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.summaries.segmentation_agreement">segmentation_agreement() (in module jump_bench.summaries)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.reporting.segmentation_label">segmentation_label() (in module jump_bench.reporting)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.summaries.segmentation_summary">segmentation_summary() (in module jump_bench.summaries)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.pipeline.RunContext.segmenters">segmenters (jump_bench.pipeline.RunContext attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.workflow.select_apr_feature_wells">select_apr_feature_wells() (in module jump_bench.workflow)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.profiles.select_features">select_features() (in module jump_bench.profiles)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.segmentation.select_tuning_fields">select_tuning_fields() (in module jump_bench.segmentation)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.pipeline.sha256_file">sha256_file() (in module jump_bench.pipeline)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.analysis.shared_columns">shared_columns() (in module jump_bench.analysis)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.config.DataPaths.shared_root">shared_root (jump_bench.config.DataPaths attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.evaluation.shared_target_matrix">shared_target_matrix() (in module jump_bench.evaluation)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.evaluation.similarity_matrix_agreement">similarity_matrix_agreement() (in module jump_bench.evaluation)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.pipeline.RunContext.skip_apr_features">skip_apr_features (jump_bench.pipeline.RunContext attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.pipeline.RunContext.skip_features">skip_features (jump_bench.pipeline.RunContext attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.pipeline.RunContext.skip_independent_segmentation">skip_independent_segmentation (jump_bench.pipeline.RunContext attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.workflow.software_versions">software_versions() (in module jump_bench.workflow)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.data.source_key_to_local">source_key_to_local() (in module jump_bench.data)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.evaluation.spatial_effects">spatial_effects() (in module jump_bench.evaluation)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.quality.split_metric">split_metric() (in module jump_bench.quality)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.pipeline.stage">stage() (in module jump_bench.pipeline)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.figures.stage_figure">stage_figure() (in module jump_bench.figures)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem_analysis.stage_summary">stage_summary() (in module jump_bench.morphem_analysis)</a>
+
+      <ul>
+        <li><a href="python-api.html#jump_bench.summaries.stage_summary">(in module jump_bench.summaries)</a>
+</li>
+      </ul></li>
+      <li><a href="python-api.html#jump_bench.benchmarks.storage_access">storage_access() (in module jump_bench.benchmarks)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.figures.storage_access_figure">storage_access_figure() (in module jump_bench.figures)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.figures.storage_by_channel_figure">storage_by_channel_figure() (in module jump_bench.figures)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.summaries.storage_by_density">storage_by_density() (in module jump_bench.summaries)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.figures.storage_figure">storage_figure() (in module jump_bench.figures)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.summaries.storage_summary">storage_summary() (in module jump_bench.summaries)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.benchmarks.subset_fields">subset_fields() (in module jump_bench.benchmarks)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.evaluation.summarize_agreement">summarize_agreement() (in module jump_bench.evaluation)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem_analysis.summarize_cells">summarize_cells() (in module jump_bench.morphem_analysis)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.data.summarize_manifest">summarize_manifest() (in module jump_bench.data)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.cli.JumpBenchCLI.summary">summary() (jump_bench.cli.JumpBenchCLI method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="T">T</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.pipeline.RunContext.table">table (jump_bench.pipeline.RunContext attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.pipeline.FieldRecord.tables">tables (jump_bench.pipeline.FieldRecord attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.features.to_parquet_frame">to_parquet_frame() (in module jump_bench.features)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem.to_uint8">to_uint8() (in module jump_bench.morphem)</a>
+
+      <ul>
+        <li><a href="python-api.html#jump_bench.pipeline.to_uint8">(in module jump_bench.pipeline)</a>
+</li>
+      </ul></li>
+      <li><a href="python-api.html#jump_bench.apr.AprConfig.tolerance">tolerance (jump_bench.apr.AprConfig attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.figures.tradeoff_figure">tradeoff_figure() (in module jump_bench.figures)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.cli.trigger">trigger() (in module jump_bench.cli)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.segmentation.tune">tune() (in module jump_bench.segmentation)</a>
+
+      <ul>
+        <li><a href="python-api.html#jump_bench.cli.JumpBenchCLI.tune">(jump_bench.cli.JumpBenchCLI method)</a>
+</li>
+      </ul></li>
+      <li><a href="python-api.html#jump_bench.workflow.tune_segmentation">tune_segmentation() (in module jump_bench.workflow)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.segmentation.TuneRecord">TuneRecord (class in jump_bench.segmentation)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="U">U</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.reporting.umap_block">umap_block() (in module jump_bench.reporting)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem_analysis.umap_embedding">umap_embedding() (in module jump_bench.morphem_analysis)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.analysis.umap_embeddings">umap_embeddings() (in module jump_bench.analysis)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.reporting.umap_payload">umap_payload() (in module jump_bench.reporting)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.figures.umap_static_figure">umap_static_figure() (in module jump_bench.figures)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="W">W</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.config.DataPaths.warehouse">warehouse (jump_bench.config.DataPaths property)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.cli.JumpBenchCLI.warehouse">warehouse() (jump_bench.cli.JumpBenchCLI method)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.warehouse.warehouse_manifest">warehouse_manifest() (in module jump_bench.warehouse)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem_analysis.well_agreement">well_agreement() (in module jump_bench.morphem_analysis)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.profiles.well_population">well_population() (in module jump_bench.profiles)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.analysis.well_summary">well_summary() (in module jump_bench.analysis)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.config.with_apr_tolerances">with_apr_tolerances() (in module jump_bench.config)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.benchmarks.worker_scaling">worker_scaling() (in module jump_bench.benchmarks)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="python-api.html#jump_bench.pipeline.RunContext.write_apr_files">write_apr_files (jump_bench.pipeline.RunContext attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem.write_cells">write_cells() (in module jump_bench.morphem)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.pipeline.write_jpeg">write_jpeg() (in module jump_bench.pipeline)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.analysis.write_json">write_json() (in module jump_bench.analysis)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.features.write_parquet">write_parquet() (in module jump_bench.features)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.pipeline.RunContext.write_previews">write_previews (jump_bench.pipeline.RunContext attribute)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.morphem_analysis.write_table">write_table() (in module jump_bench.morphem_analysis)</a>
+</li>
+      <li><a href="python-api.html#jump_bench.warehouse.write_tables">write_tables() (in module jump_bench.warehouse)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2024, DBMI Community.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__center">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.0.4.
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

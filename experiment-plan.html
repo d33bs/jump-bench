@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>JUMP: CP-Anywhere Profiling and APR Evaluation &#8212; jump-bench  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=5e84cc63" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'experiment-plan';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Plate 1 and plate 2 side by side" href="two-plates.html" />
+    <link rel="prev" title="jump-bench" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">jump-bench</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    JUMP: CP-Anywhere Profiling and APR Evaluation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="two-plates.html">
+    Plate 1 and plate 2 side by side
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="morphem.html">
+    MorphEm embeddings
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="python-api.html">
+    Python API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/d33bs/jump-bench" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    JUMP: CP-Anywhere Profiling and APR Evaluation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="two-plates.html">
+    Plate 1 and plate 2 side by side
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="morphem.html">
+    MorphEm embeddings
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="python-api.html">
+    Python API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/d33bs/jump-bench" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"></div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">JUMP: CP-Anywhere Profiling and APR Evaluation</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="jump-cp-anywhere-profiling-and-apr-evaluation">
+<h1>JUMP: CP-Anywhere Profiling and APR Evaluation<a class="headerlink" href="#jump-cp-anywhere-profiling-and-apr-evaluation" title="Link to this heading">#</a></h1>
+<section id="repository-setup-and-reproducibility">
+<h2>Repository setup and reproducibility<a class="headerlink" href="#repository-setup-and-reproducibility" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Repository name: <code class="docutils literal notranslate"><span class="pre">jump-bench</span></code>.</p></li>
+<li><p>Description: Benchmarking image quality, segmentation, morphology profiling, and APR representations with CP-Anywhere on JUMP Cell Painting data.</p></li>
+<li><p>Generate the repository using the <a class="reference external" href="https://github.com/CU-DBMI/template-uv-python-research-software">CU-DBMI Python research software template</a> through Copier, rather than forking the template.</p></li>
+<li><p>Select <code class="docutils literal notranslate"><span class="pre">use_rust=false</span></code> and <code class="docutils literal notranslate"><span class="pre">formal_verification=none</span></code> initially. Keep native algorithms in upstream libraries. Use <code class="docutils literal notranslate"><span class="pre">jump_bench</span></code> as the Python package name.</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uvx<span class="w"> </span>copier<span class="w"> </span>copy<span class="w"> </span>--vcs-ref<span class="o">=</span>HEAD<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://github.com/CU-DBMI/template-uv-python-research-software<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>jump-bench
+<span class="nb">cd</span><span class="w"> </span>jump-bench
+git<span class="w"> </span>init
+uv<span class="w"> </span>sync
+uv<span class="w"> </span>run<span class="w"> </span>pytest
+</pre></div>
+</div>
+<p>Record the exact template revision and retain Copier answers for reproducibility. Supply the actual repository URL, author metadata, and reviewer during generation. Check the generated configuration before committing it.</p>
+<section id="proposed-layout">
+<h3>Proposed layout<a class="headerlink" href="#proposed-layout" title="Link to this heading">#</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>jump-bench/
+├── src/jump_bench/
+│   ├── data.py
+│   ├── quality.py
+│   ├── segmentation.py
+│   ├── apr.py
+│   ├── features.py
+│   ├── warehouse.py
+│   ├── benchmarks.py
+│   └── reporting.py
+├── configs/cpg0016_plate.yaml
+├── notebooks/
+├── reports/
+├── tests/
+└── docs/experiment-plan.md
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">uv</span></code> and commit the dependency lockfile. Record exact upstream package versions or Git revisions for each run.</p></li>
+<li><p>Retain template linting, pre-commit checks, pytest, coverage, and GitHub Actions. Test with small fixtures in CI, not the full plate. Verify coverage targets the benchmark package.</p></li>
+<li><p>Test stable object identities, warehouse joins, APR round-trip comparisons, and restart behavior. Keep full-plate execution separate from CI.</p></li>
+<li><p>Disable PyPI publishing initially. Use the template documentation deployment to publish compact benchmark summaries, UMAP visualizations, and representative image previews through GitHub Pages, subject to data licensing and size limits.</p></li>
+<li><p>Keep large images, masks, APR objects, warehouse files, and full measurement tables outside Git. Commit manifests, configurations, code, and small test fixtures. Record artifact locations and checksums.</p></li>
+<li><p>Keep orchestration in this repository; contribute reusable scientific algorithms and fixes upstream to CP-Anywhere, Dogscope, and other relevant libraries.</p></li>
+</ul>
+</section>
+</section>
+<section id="objectives">
+<span id="1-objectives"></span><h2>1. Objectives<a class="headerlink" href="#objectives" title="Link to this heading">#</a></h2>
+<p>Use CP-Anywhere to process one production JUMP plate (<code class="docutils literal notranslate"><span class="pre">cpg0016-jump</span></code>) and establish a reproducible benchmark for microscopy profiling.</p>
+<ul class="simple">
+<li><p>Evaluate automatic segmentation and full engineered feature extraction.</p></li>
+<li><p>Gather whole-image quality metrics using Dogscope and available CP-Anywhere quality functions.</p></li>
+<li><p>Build a reusable warehouse of image objects, masks, measurements, profiles, and benchmarks.</p></li>
+<li><p>Determine whether Adaptive Particle Representation (APR) preserves biological information while reducing representation size.</p></li>
+<li><p>Compare CP-Anywhere profiles with published CellProfiler profiles where matching data are available.</p></li>
+<li><p>Determine whether further APR-native feature development is justified.</p></li>
+</ul>
+</section>
+<section id="dataset-and-execution">
+<span id="2-dataset-and-execution"></span><h2>2. Dataset and execution<a class="headerlink" href="#dataset-and-execution" title="Link to this heading">#</a></h2>
+<p>Select exactly one 384-well production plate from <code class="docutils literal notranslate"><span class="pre">cpg0016-jump</span></code>, preferably a JUMP-MOA plate with within-plate replicates, controls, and matching published CellProfiler profiles. Verify the plate identifier and source manifest before execution. Run a small subset of wells as a smoke test, then process every available well, field, and fluorescence channel on the selected plate. Do not expand to additional plates in this experiment. Reserve an initial target of 1 TB on Isilon, subject to quota and measured input and output sizes during the smoke test.</p>
+<p>Record dataset versions, image channels, plate and well identifiers, fields of view, perturbations, source checksums, software versions, hardware, and processing configuration. Verify the availability and identity of matching published CellProfiler profiles before running comparisons.</p>
+<p>Use CP-Anywhere as the primary processing engine. Use Dogscope for whole-image quality measurements and PyCytominer for downstream profile processing. Use DuckDB to query the warehouse and produce reporting tables.</p>
+<section id="isilon-storage-and-data-staging">
+<span id="21-isilon-storage-and-data-staging"></span><h3>2.1 Isilon storage and data staging<a class="headerlink" href="#isilon-storage-and-data-staging" title="Link to this heading">#</a></h3>
+<p>Use <code class="docutils literal notranslate"><span class="pre">/mnt/bandicoot/jump-bench</span></code> as the default persistent storage root. Allow an environment variable to override this path for other execution environments.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">JUMP_BENCH_DATA_DIR</span><span class="o">=</span>/mnt/bandicoot/jump-bench
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/mnt/bandicoot/jump-bench/
+├── raw/
+├── reference/
+├── warehouse/
+│   ├── jpeg/
+│   ├── apr/
+│   ├── masks/
+│   └── features/
+├── cache/
+├── manifests/
+├── benchmarks/
+└── reports/
+</pre></div>
+</div>
+<p>Verify the Isilon mount, write permissions, available quota, and plate size before downloading. Download the selected plate directly from JUMP S3 to Isilon once, using resumable transfers. Preserve the original files without modification. Record source object keys, sizes, available checksums, and locally computed checksums in the manifest. Validate completeness before processing.</p>
+<p>Keep all persistent scientific artifacts and benchmark outputs on Isilon. Keep the repository separate from the data root. Use run-specific output paths to avoid overwriting results. Local SSD scratch is optional for temporary processing and controlled performance comparisons; copy required outputs back to Isilon before cleanup.</p>
+</section>
+</section>
+<section id="processing-workflow">
+<span id="3-processing-workflow"></span><h2>3. Processing workflow<a class="headerlink" href="#processing-workflow" title="Link to this heading">#</a></h2>
+<div class="highlight-mermaid notranslate"><div class="highlight"><pre><span></span>flowchart TD
+    A[JUMP source images] --&gt; B[Whole-image quality metrics: Dogscope and CP-Anywhere]
+    A --&gt; C[CP-Anywhere automatic segmentation]
+    A --&gt; D[APR conversion at multiple settings]
+    A --&gt; E[JPEG image objects]
+    C --&gt; F[Segmentation masks and object identities]
+    F --&gt; G[Full engineered features on original images]
+    A --&gt; G
+    D --&gt; H[Dense APR reconstruction]
+    H --&gt; I[Full engineered features on reconstructed images]
+    F --&gt; I
+    H --&gt; J[Optional independent automatic segmentation]
+    B --&gt; K[Warehouse]
+    D --&gt; K
+    E --&gt; K
+    F --&gt; K
+    G --&gt; K
+    I --&gt; K
+    J --&gt; K
+    K --&gt; L[PyCytominer profiles]
+    M[Published CellProfiler profiles] --&gt; N[Comparative evaluation]
+    L --&gt; N
+    N --&gt; O[UMAP and benchmark report]
+</pre></div>
+</div>
+<section id="whole-image-quality-assessment">
+<span id="31-whole-image-quality-assessment"></span><h3>3.1 Whole-image quality assessment<a class="headerlink" href="#whole-image-quality-assessment" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Run all applicable Dogscope quality measurements on each source image and channel.</p></li>
+<li><p>Collect available CP-Anywhere image quality measurements, including intensity, saturation, focus, noise, and illumination statistics where supported.</p></li>
+<li><p>Record quality measurements on APR-reconstructed images using the same settings.</p></li>
+<li><p>Collect APR particle counts, resolution distributions, and represented area by resolution level where exposed by the existing integration.</p></li>
+<li><p>Retain raw quality measurements, quality flags, and any quality decision separately. Do not silently exclude images; report exclusions and their effects.</p></li>
+</ul>
+</section>
+<section id="automatic-segmentation">
+<span id="32-automatic-segmentation"></span><h3>3.2 Automatic segmentation<a class="headerlink" href="#automatic-segmentation" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Use CP-Anywhere automatic segmentation to select supported algorithms and parameters for nuclei, cells, and cytoplasm where applicable.</p></li>
+<li><p>Record selected algorithms, parameters, model versions, decision scores when available, runtime, and failures.</p></li>
+<li><p>Store masks and stable object identifiers.</p></li>
+<li><p>Record object counts, sizes, boundary contact, and other available segmentation quality measurements.</p></li>
+<li><p>Review a stratified sample of segmentation overlays. Do not treat agreement with another automated pipeline as ground truth.</p></li>
+</ul>
+</section>
+<section id="image-and-object-storage">
+<span id="33-image-and-object-storage"></span><h3>3.3 Image and object storage<a class="headerlink" href="#image-and-object-storage" title="Link to this heading">#</a></h3>
+<p>Store JPEG and APR objects in the warehouse or in associated object storage referenced by warehouse tables.</p>
+<ul class="simple">
+<li><p>Store full-field JPEG previews and object-level JPEG crops for inspection and reporting.</p></li>
+<li><p>Store full-field APR representations and, where supported, corresponding APR object crops. If native APR cropping is unavailable, record the cost of creating APR from dense crops separately.</p></li>
+<li><p>Store lossless masks and references to original scientific images.</p></li>
+<li><p>Preserve channel identity, crop coordinates, image dimensions, intensity scaling, JPEG quality, APR parameters, and checksums.</p></li>
+<li><p>Use JPEG only for visualization. Do not use lossy JPEG images as inputs to scientific feature extraction.</p></li>
+<li><p>Record full-field and crop storage costs separately, including duplicated data and metadata overhead.</p></li>
+</ul>
+</section>
+<section id="full-engineered-feature-extraction">
+<span id="34-full-engineered-feature-extraction"></span><h3>3.4 Full engineered feature extraction<a class="headerlink" href="#full-engineered-feature-extraction" title="Link to this heading">#</a></h3>
+<p>Run all applicable implemented CP-Anywhere engineered feature families, including intensity, morphology, texture, granularity, radial distribution, and spatial or neighborhood measurements where supported.</p>
+<p>Capture the feature inventory and compare it with the CellProfiler reference inventory. Report unsupported features, missing values, and failed measurements rather than assuming full CellProfiler parity.</p>
+<p>Use original scientific images and lossless segmentation masks. Preserve single-object measurements and image-level measurements before aggregation.</p>
+</section>
+</section>
+<section id="apr-experiment">
+<span id="4-apr-experiment"></span><h2>4. APR experiment<a class="headerlink" href="#apr-experiment" title="Link to this heading">#</a></h2>
+<p>Run the following paired conditions on matching images and channels.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Condition</p></th>
+<th class="head"><p>Image representation</p></th>
+<th class="head"><p>Segmentation</p></th>
+<th class="head"><p>Feature extraction</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A: Baseline</p></td>
+<td><p>Original dense image</p></td>
+<td><p>Automatic segmentation</p></td>
+<td><p>Dense CP-Anywhere</p></td>
+</tr>
+<tr class="row-odd"><td><p>B: APR fidelity</p></td>
+<td><p>APR-reconstructed dense image</p></td>
+<td><p>Reuse A masks</p></td>
+<td><p>Dense CP-Anywhere</p></td>
+</tr>
+<tr class="row-even"><td><p>C: APR workflow</p></td>
+<td><p>APR-reconstructed dense image</p></td>
+<td><p>Independent automatic segmentation</p></td>
+<td><p>Dense CP-Anywhere</p></td>
+</tr>
+<tr class="row-odd"><td><p>D: External reference</p></td>
+<td><p>Published JUMP data</p></td>
+<td><p>Published CellProfiler workflow</p></td>
+<td><p>Published CellProfiler features</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Test at least three APR configurations spanning conservative to aggressive representation settings. Record actual parameter values and reconstruction methods. Use identical downstream feature configurations for A, B, and C.</p>
+<p>A versus B isolates the effects of APR conversion on measurements. A versus C measures the effects on the complete profiling workflow. D provides an external biological reference, not a requirement for numerical identity.</p>
+<p>For storage comparisons, include original encoded files, APR files, and a lossless compressed dense baseline. Report JPEG size separately because JPEG is a visualization artifact, not an equivalent scientific representation.</p>
+<p>Compare reconstruction error, intensity distributions, structural similarity, feature agreement, missingness, and perturbation-level profile agreement. Compare morphology features from fixed masks separately because their agreement is expected by construction.</p>
+<p>The existing APR integration does not yet provide native segmentation or full native feature extraction. This experiment evaluates representation fidelity and cost; it does not establish native APR processing speedups.</p>
+</section>
+<section id="warehouse-design">
+<span id="5-warehouse-design"></span><h2>5. Warehouse design<a class="headerlink" href="#warehouse-design" title="Link to this heading">#</a></h2>
+<p>Use stable identifiers to connect all artifacts. A proposed implementation is DuckDB with Parquet measurement tables and referenced binary objects. Inline binary storage may also be evaluated if appropriate.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Table</p></th>
+<th class="head"><p>Contents</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>experiments</p></td>
+<td><p>Dataset versions, run configuration, software and hardware</p></td>
+</tr>
+<tr class="row-odd"><td><p>images</p></td>
+<td><p>Plate, well, field, channel, source location, dimensions</p></td>
+</tr>
+<tr class="row-even"><td><p>image_quality</p></td>
+<td><p>Whole-image and channel-level quality measurements</p></td>
+</tr>
+<tr class="row-odd"><td><p>image_artifacts</p></td>
+<td><p>JPEG, APR, reconstructed images if retained, and masks; locations, sizes, checksums</p></td>
+</tr>
+<tr class="row-even"><td><p>segmentation_runs</p></td>
+<td><p>Algorithms, parameters, quality, runtime, status</p></td>
+</tr>
+<tr class="row-odd"><td><p>objects</p></td>
+<td><p>Cell, nucleus, cytoplasm identities, coordinates, mask references</p></td>
+</tr>
+<tr class="row-even"><td><p>object_artifacts</p></td>
+<td><p>JPEG crops, APR crops, crop coordinates, representation settings</p></td>
+</tr>
+<tr class="row-odd"><td><p>engineered_features</p></td>
+<td><p>Full single-object measurements by condition and feature</p></td>
+</tr>
+<tr class="row-even"><td><p>profiles</p></td>
+<td><p>Image-, well-, and perturbation-level profiles</p></td>
+</tr>
+<tr class="row-odd"><td><p>reference_profiles</p></td>
+<td><p>Matching published CellProfiler profiles and provenance</p></td>
+</tr>
+<tr class="row-even"><td><p>benchmarks</p></td>
+<td><p>Stage-level and end-to-end resource measurements</p></td>
+</tr>
+<tr class="row-odd"><td><p>failures</p></td>
+<td><p>Errors, retries, unsupported operations, missing artifacts</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Include run identifiers, representation identifiers, segmentation identifiers, and provenance in derived records. Preserve raw measurements alongside processed profiles. Avoid requiring reconstructed dense images to be retained permanently unless needed for reproducibility or inspection.</p>
+</section>
+<section id="full-performance-benchmarking">
+<span id="6-full-performance-benchmarking"></span><h2>6. Full performance benchmarking<a class="headerlink" href="#full-performance-benchmarking" title="Link to this heading">#</a></h2>
+<p>Instrument every stage, including source reads, decoding, quality assessment, automatic segmentation, APR conversion, reconstruction, cropping, feature extraction, JPEG encoding, APR serialization, warehouse writes, profiling, and reporting.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Category</p></th>
+<th class="head"><p>Measurements</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Time</p></td>
+<td><p>Wall-clock time, CPU time, per-stage latency, end-to-end runtime</p></td>
+</tr>
+<tr class="row-odd"><td><p>Memory</p></td>
+<td><p>Peak process and job memory, GPU memory where applicable</p></td>
+</tr>
+<tr class="row-even"><td><p>Compute</p></td>
+<td><p>CPU utilization, thread counts, GPU utilization where applicable</p></td>
+</tr>
+<tr class="row-odd"><td><p>Throughput</p></td>
+<td><p>Images, pixels, cells, wells, and features processed per second</p></td>
+</tr>
+<tr class="row-even"><td><p>Storage</p></td>
+<td><p>Input bytes, APR bytes, JPEG bytes, masks, features, warehouse size</p></td>
+</tr>
+<tr class="row-odd"><td><p>I/O</p></td>
+<td><p>Bytes read and written, transfer time, read/write throughput</p></td>
+</tr>
+<tr class="row-even"><td><p>Scaling</p></td>
+<td><p>Performance across worker counts, image sizes, and batch sizes</p></td>
+</tr>
+<tr class="row-odd"><td><p>Reliability</p></td>
+<td><p>Failures, retries, missing measurements, completion rate</p></td>
+</tr>
+<tr class="row-even"><td><p>Cost</p></td>
+<td><p>Compute and storage costs where rates are available</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Record hardware, software versions, concurrency, cache state, and resource limits. Use repeated benchmark runs on a fixed subset; report medians, variation, and tail latency. Separate cold and warm cache runs. Compare conditions on equivalent hardware and workloads. Measure APR conversion and reuse costs independently. Report profiling overhead separately where measurable.</p>
+<p>Compare three storage access patterns on matched inputs: direct JUMP S3 access, Isilon as the normal research workflow, and local SSD as an optional compute baseline. Measure initial download and staging time separately from processing. Record storage backend, cache state, transfer bytes, and read/write throughput for each run. Report staging overhead for SSD runs and distinguish storage effects from APR compute effects. Avoid concurrent writes to the same DuckDB database from independent workers; consolidate worker outputs into the warehouse.</p>
+<p>Where feasible, benchmark against the original CellProfiler pipeline on the same hardware. Published profiles alone do not provide a fair runtime comparison.</p>
+</section>
+<section id="profile-generation-and-biological-evaluation">
+<span id="7-profile-generation-and-biological-evaluation"></span><h2>7. Profile generation and biological evaluation<a class="headerlink" href="#profile-generation-and-biological-evaluation" title="Link to this heading">#</a></h2>
+<p>Use PyCytominer to aggregate single-cell measurements into well-level profiles, normalize against appropriate controls, and apply consistent feature selection. Retain unfiltered and processed profiles.</p>
+<p>For direct comparisons, use a shared feature set and consistent transformations fitted on the baseline or designated training data. Also evaluate each pipeline’s full feature set separately. Match published CellProfiler profiles by plate, well, and perturbation metadata; document unmatched records and preprocessing differences.</p>
+<p>Measure:</p>
+<ul class="simple">
+<li><p>Feature agreement and relative error by feature family and channel.</p></li>
+<li><p>Replicate consistency and percent replicating against a matched null distribution.</p></li>
+<li><p>Perturbation retrieval and similarity rankings.</p></li>
+<li><p>Agreement of perturbation-to-perturbation similarity matrices.</p></li>
+<li><p>Control separation, within-plate spatial effects, and cell-count differences.</p></li>
+<li><p>Relationships between image quality, segmentation choices, APR statistics, and profile stability.</p></li>
+</ul>
+<p>Use held-out perturbations where feasible. Report uncertainty using well-level or perturbation-level resampling rather than treating individual cells as independent biological replicates. A single plate cannot establish cross-plate generalization. If the selected plate lacks treatment replicates, report replicate-based metrics as unavailable rather than treating fields or cells as independent treatment replicates.</p>
+</section>
+<section id="umap-and-final-reporting">
+<span id="8-umap-and-final-reporting"></span><h2>8. UMAP and final reporting<a class="headerlink" href="#umap-and-final-reporting" title="Link to this heading">#</a></h2>
+<p>Generate an HTML report with interactive UMAP plots and linked image previews. UMAP is a method for displaying high-dimensional profiles in two dimensions.</p>
+<ul class="simple">
+<li><p>Show original CP-Anywhere, APR-reconstructed, and published CellProfiler profiles in a shared embedding where compatible features and transformations permit.</p></li>
+<li><p>Fit UMAP on the baseline shared feature space and transform the comparison profiles using the same fitted model. Do not compare independently fitted coordinates as though they share a coordinate system.</p></li>
+<li><p>Color or filter by perturbation, control status, plate, representation, APR configuration, image quality, and segmentation algorithm.</p></li>
+<li><p>Connect matched well profiles to visualize displacement after APR conversion.</p></li>
+<li><p>Link representative points to JPEG images, segmentation overlays, APR artifact metadata, and quality measurements.</p></li>
+<li><p>Include separate exploratory UMAPs for APR statistics and full feature sets where useful.</p></li>
+<li><p>Record random seeds and UMAP parameters. Use quantitative biological metrics, not UMAP appearance alone, to judge fidelity.</p></li>
+</ul>
+<p>Include benchmark tables and plots for runtime, memory, throughput, storage, feature agreement, replicate consistency, and compression-versus-biological-fidelity tradeoffs. Include failure summaries and a feature coverage report.</p>
+</section>
+<section id="decision-criteria-and-next-steps">
+<span id="9-decision-criteria-and-next-steps"></span><h2>9. Decision criteria and next steps<a class="headerlink" href="#decision-criteria-and-next-steps" title="Link to this heading">#</a></h2>
+<p>Before inspecting results, define acceptable changes in replicate consistency, perturbation retrieval, and feature agreement, along with a minimum worthwhile storage or resource benefit. Set thresholds using baseline variability and scientific requirements.</p>
+<ul class="simple">
+<li><p>If APR preserves biological profiles and offers meaningful representation savings, prototype native APR intensity and gradient measurements using LibAPR or the existing APR backend. Weight particle contributions by represented area and validate against dense measurements.</p></li>
+<li><p>If APR preserves profiles but offers limited savings, evaluate larger images, 3D datasets, and repeated reuse before expanding native support.</p></li>
+<li><p>If APR substantially degrades profiles, identify sensitive channels and feature families and test less aggressive settings.</p></li>
+</ul>
+<p>Treat native APR feature extraction, native segmentation, and learned embeddings as follow-up experiments. Their benefits must be measured independently.</p>
+</section>
+<section id="deliverables">
+<span id="10-deliverables"></span><h2>10. Deliverables<a class="headerlink" href="#deliverables" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Reproducible CP-Anywhere single-plate <code class="docutils literal notranslate"><span class="pre">cpg0016-jump</span></code> processing workflow and configuration.</p></li>
+<li><p>Queryable warehouse with image quality metrics, JPEG and APR artifacts, masks, full engineered features, profiles, and benchmarks.</p></li>
+<li><p>Interactive UMAP and performance report with linked image inspection.</p></li>
+<li><p>Comparison with available published CellProfiler profiles.</p></li>
+<li><p>APR representation fidelity and efficiency report, including a decision on native feature development.</p></li>
+</ul>
+</section>
+<section id="references-and-project-resources">
+<h2>References and project resources<a class="headerlink" href="#references-and-project-resources" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://registry.opendata.aws/cellpainting-gallery/">Cell Painting Gallery</a></p></li>
+<li><p><a class="reference external" href="https://github.com/AdaptiveParticles/LibAPR">LibAPR</a></p></li>
+<li><p><a class="reference external" href="https://github.com/cytomining/pycytominer">PyCytominer</a></p></li>
+</ul>
+</section>
+<section id="assumptions-to-verify">
+<h2>Assumptions to verify<a class="headerlink" href="#assumptions-to-verify" title="Link to this heading">#</a></h2>
+<p>The exact CP-Anywhere and Dogscope feature inventories, automatic segmentation capabilities, APR crop support, and published JUMP reference profile locations have not been verified against current source code or dataset manifests for this plan. The warehouse schema, benchmark repetition strategy, and single-plate scope and smoke-test strategy are proposed design choices. Confirm them before execution. The Isilon mount, permissions, available quota, and exact selected plate size also remain to be verified.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">jump-bench</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="two-plates.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Plate 1 and plate 2 side by side</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2024, DBMI Community.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__center">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.0.4.
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

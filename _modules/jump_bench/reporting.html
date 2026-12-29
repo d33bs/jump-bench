@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>jump_bench.reporting &#8212; jump-bench  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=5e84cc63" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/jump_bench/reporting';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">jump-bench</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../experiment-plan.html">
+    JUMP: CP-Anywhere Profiling and APR Evaluation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../two-plates.html">
+    Plate 1 and plate 2 side by side
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../morphem.html">
+    MorphEm embeddings
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python-api.html">
+    Python API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/d33bs/jump-bench" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../experiment-plan.html">
+    JUMP: CP-Anywhere Profiling and APR Evaluation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../two-plates.html">
+    Plate 1 and plate 2 side by side
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../morphem.html">
+    MorphEm embeddings
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python-api.html">
+    Python API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/d33bs/jump-bench" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">jump_bench.reporting</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for jump_bench.reporting</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Build the static HTML report (GitHub Pages ready) from analysis results."""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">html</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">jump_bench</span><span class="w"> </span><span class="kn">import</span> <span class="n">figures</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">jump_bench.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">Config</span><span class="p">,</span> <span class="n">DataPaths</span>
+
+<span class="n">PREVIEW_SIDE</span> <span class="o">=</span> <span class="mi">360</span>
+<span class="n">PREVIEW_SITE</span> <span class="o">=</span> <span class="mi">5</span>
+<span class="n">PREVIEW_KINDS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"composite"</span><span class="p">,</span> <span class="s2">"overlay_Nuclei"</span><span class="p">,</span> <span class="s2">"overlay_Cells"</span><span class="p">)</span>
+<span class="n">SEGMENTATION_LABELS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"A_dense"</span><span class="p">:</span> <span class="s2">"dense image, automatic segmentation (A)"</span><span class="p">,</span>
+    <span class="s2">"D_published"</span><span class="p">:</span> <span class="s2">"published CellProfiler segmentation"</span><span class="p">,</span>
+<span class="p">}</span>
+
+
+<div class="viewcode-block" id="segmentation_label">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.reporting.segmentation_label">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">segmentation_label</span><span class="p">(</span><span class="n">pipeline</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Which segmentation produced a profile."""</span>
+    <span class="k">if</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"B_"</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"A's masks applied to the APR-reconstructed image (B)"</span>
+    <span class="k">if</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"C_"</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"automatic segmentation of the APR-reconstructed image (C)"</span>
+    <span class="k">return</span> <span class="n">SEGMENTATION_LABELS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">pipeline</span><span class="p">,</span> <span class="n">pipeline</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="copy_previews">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.reporting.copy_previews">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">copy_previews</span><span class="p">(</span>
+    <span class="n">paths</span><span class="p">:</span> <span class="n">DataPaths</span><span class="p">,</span> <span class="n">wells</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">out_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">plate</span><span class="p">:</span> <span class="nb">str</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Copy one downscaled JPEG set per well and return relative file names.</span>
+
+<span class="sd">    Each well uses one representative field (site 5, else the first stored).</span>
+<span class="sd">    """</span>
+    <span class="n">found</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">target</span> <span class="o">=</span> <span class="n">out_dir</span> <span class="o">/</span> <span class="s2">"previews"</span>
+    <span class="n">target</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">well</span> <span class="ow">in</span> <span class="n">wells</span><span class="p">:</span>
+        <span class="n">folder</span> <span class="o">=</span> <span class="n">paths</span><span class="o">.</span><span class="n">warehouse</span> <span class="o">/</span> <span class="s2">"jpeg"</span> <span class="o">/</span> <span class="n">well</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">folder</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+            <span class="k">continue</span>
+        <span class="n">wanted</span> <span class="o">=</span> <span class="n">folder</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">plate</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="n">well</span><span class="si">}</span><span class="s2">__s</span><span class="si">{</span><span class="n">PREVIEW_SITE</span><span class="si">:</span><span class="s2">02d</span><span class="si">}</span><span class="s2">__composite.jpg"</span>
+        <span class="n">stems</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="p">[</span><span class="n">wanted</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">removesuffix</span><span class="p">(</span><span class="s2">"__composite.jpg"</span><span class="p">)]</span>
+            <span class="k">if</span> <span class="n">wanted</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span>
+            <span class="k">else</span> <span class="nb">sorted</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="n">p</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"__composite"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+                    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">folder</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"*__composite.jpg"</span><span class="p">)</span>
+                <span class="p">}</span>
+            <span class="p">)[:</span><span class="mi">1</span><span class="p">]</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">stems</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">stem</span> <span class="o">=</span> <span class="n">stems</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">found</span><span class="p">[</span><span class="n">well</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"image_id"</span><span class="p">:</span> <span class="n">stem</span><span class="p">}</span>
+        <span class="k">for</span> <span class="n">kind</span> <span class="ow">in</span> <span class="n">PREVIEW_KINDS</span><span class="p">:</span>
+            <span class="n">source</span> <span class="o">=</span> <span class="n">folder</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">stem</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s2">.jpg"</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">source</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+                <span class="k">continue</span>
+            <span class="n">name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">well</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s2">.jpg"</span>
+            <span class="k">with</span> <span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">source</span><span class="p">)</span> <span class="k">as</span> <span class="n">image</span><span class="p">:</span>
+                <span class="n">image</span><span class="o">.</span><span class="n">thumbnail</span><span class="p">((</span><span class="n">PREVIEW_SIDE</span><span class="p">,</span> <span class="n">PREVIEW_SIDE</span><span class="p">))</span>
+                <span class="n">image</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">target</span> <span class="o">/</span> <span class="n">name</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"JPEG"</span><span class="p">,</span> <span class="n">quality</span><span class="o">=</span><span class="mi">70</span><span class="p">)</span>
+            <span class="n">found</span><span class="p">[</span><span class="n">well</span><span class="p">][</span><span class="n">kind</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"previews/</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">return</span> <span class="n">found</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_clean</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>  <span class="c1"># noqa: ANN401</span>
+<span class="w">    </span><span class="sd">"""JSON-safe scalar."""</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">,</span> <span class="nb">float</span><span class="p">)):</span>
+        <span class="k">return</span> <span class="kc">None</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">else</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">),</span> <span class="mi">5</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">,</span> <span class="nb">int</span><span class="p">))</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">value</span><span class="p">)):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">str</span><span class="p">))</span> <span class="k">else</span> <span class="n">value</span>
+
+
+<div class="viewcode-block" id="umap_payload">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.reporting.umap_payload">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">umap_payload</span><span class="p">(</span>
+    <span class="n">embedding</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">wells</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">previews</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]],</span>
+    <span class="n">plate</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Data for the interactive plot: points plus one record per well."""</span>
+    <span class="n">info</span> <span class="o">=</span> <span class="n">wells</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"Metadata_Well"</span><span class="p">)</span>
+    <span class="n">numeric</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">c</span>
+        <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">info</span><span class="o">.</span><span class="n">columns</span>
+        <span class="k">if</span> <span class="n">pd</span><span class="o">.</span><span class="n">api</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">is_numeric_dtype</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="n">c</span><span class="p">])</span> <span class="ow">and</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"replicates"</span><span class="p">}</span>
+    <span class="p">]</span>
+    <span class="n">well_records</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">well</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">info</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
+        <span class="n">record</span> <span class="o">=</span> <span class="p">{</span><span class="n">c</span><span class="p">:</span> <span class="n">_clean</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="n">c</span><span class="p">])</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">info</span><span class="o">.</span><span class="n">columns</span><span class="p">}</span>
+        <span class="n">record</span><span class="p">[</span><span class="s2">"previews"</span><span class="p">]</span> <span class="o">=</span> <span class="n">previews</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">well</span><span class="p">))</span>
+        <span class="n">well_records</span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">well</span><span class="p">)]</span> <span class="o">=</span> <span class="n">record</span>
+    <span class="n">points</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">embedding</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(</span><span class="s2">"records"</span><span class="p">):</span>
+        <span class="n">points</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">[</span>
+                <span class="n">row</span><span class="p">[</span><span class="s2">"Metadata_Well"</span><span class="p">],</span>
+                <span class="n">row</span><span class="p">[</span><span class="s2">"pipeline"</span><span class="p">],</span>
+                <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"umap1"</span><span class="p">]),</span> <span class="mi">4</span><span class="p">),</span>
+                <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"umap2"</span><span class="p">]),</span> <span class="mi">4</span><span class="p">),</span>
+                <span class="n">_clean</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"feature_displacement_from_A"</span><span class="p">)),</span>
+            <span class="p">]</span>
+        <span class="p">)</span>
+    <span class="n">pipelines</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">embedding</span><span class="p">[</span><span class="s2">"pipeline"</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"plate"</span><span class="p">:</span> <span class="n">plate</span><span class="p">,</span>
+        <span class="s2">"points"</span><span class="p">:</span> <span class="n">points</span><span class="p">,</span>
+        <span class="s2">"wells"</span><span class="p">:</span> <span class="n">well_records</span><span class="p">,</span>
+        <span class="s2">"pipelines"</span><span class="p">:</span> <span class="p">{</span><span class="n">p</span><span class="p">:</span> <span class="n">segmentation_label</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">pipelines</span><span class="p">},</span>
+        <span class="s2">"numeric_attributes"</span><span class="p">:</span> <span class="n">numeric</span><span class="p">,</span>
+        <span class="s2">"parameters"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="n">k</span><span class="p">:</span> <span class="n">_clean</span><span class="p">(</span><span class="n">embedding</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+            <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"umap_seed"</span><span class="p">,</span> <span class="s2">"umap_n_neighbors"</span><span class="p">,</span> <span class="s2">"umap_min_dist"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">embedding</span>
+        <span class="p">},</span>
+    <span class="p">}</span></div>
+
+
+
+<div class="viewcode-block" id="html_table">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.reporting.html_table">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">html_table</span><span class="p">(</span><span class="n">frame</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">digits</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span> <span class="n">max_rows</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">400</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A compact HTML table."""</span>
+    <span class="k">if</span> <span class="n">frame</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">frame</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"&lt;p&gt;&lt;em&gt;No rows.&lt;/em&gt;&lt;/p&gt;"</span>
+    <span class="n">shown</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="n">max_rows</span><span class="p">)</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">shown</span><span class="o">.</span><span class="n">to_html</span><span class="p">(</span>
+        <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">classes</span><span class="o">=</span><span class="s2">"data"</span><span class="p">,</span>
+        <span class="n">border</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+        <span class="n">float_format</span><span class="o">=</span><span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">.</span><span class="si">{</span><span class="n">digits</span><span class="si">}</span><span class="s2">g</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="n">na_rep</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+        <span class="n">escape</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">note</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"&lt;p&gt;&lt;em&gt;Showing </span><span class="si">{</span><span class="n">max_rows</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span><span class="si">}</span><span class="s2"> rows.&lt;/em&gt;&lt;/p&gt;"</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">max_rows</span>
+        <span class="k">else</span> <span class="s2">""</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s1">'&lt;div class="scroll"&gt;</span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s1">&lt;/div&gt;</span><span class="si">{</span><span class="n">note</span><span class="si">}</span><span class="s1">'</span></div>
+
+
+
+<div class="viewcode-block" id="read_csv">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.reporting.read_csv">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">read_csv</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Read a CSV if it exists."""</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="k">else</span> <span class="kc">None</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_failed_checks</span><span class="p">(</span><span class="n">row</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Names of the failed ``pass_*`` checks of one decision row."""</span>
+    <span class="n">failed</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">c</span><span class="o">.</span><span class="n">removeprefix</span><span class="p">(</span><span class="s2">"pass_"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"_"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">row</span><span class="o">.</span><span class="n">index</span>
+        <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"pass_"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"pass_fidelity"</span><span class="p">}</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">bool</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="n">c</span><span class="p">])</span>
+    <span class="p">]</span>
+    <span class="k">return</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">failed</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"none"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_no_winner_text</span><span class="p">(</span><span class="n">decision</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">fidelity_only</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Outcome when no condition passed both fidelity and storage."""</span>
+    <span class="n">parts</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">fidelity_only</span><span class="p">):</span>
+        <span class="n">best</span> <span class="o">=</span> <span class="n">fidelity_only</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"storage_ratio_vs_lossless_dense"</span><span class="p">)</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"The largest size ratio among conditions that kept the profiles is "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">best</span><span class="p">[</span><span class="s1">'storage_ratio_vs_lossless_dense'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&amp;times; (</span><span class="si">{</span><span class="n">html</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">best</span><span class="p">[</span><span class="s1">'condition'</span><span class="p">]))</span><span class="si">}</span><span class="s2">)."</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"No condition passed the fidelity thresholds."</span><span class="p">)</span>
+    <span class="n">saving</span> <span class="o">=</span> <span class="n">decision</span><span class="p">[</span><span class="n">decision</span><span class="p">[</span><span class="s2">"pass_storage"</span><span class="p">]]</span>
+    <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">saving</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
+        <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">html</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s1">'condition'</span><span class="p">]))</span><span class="si">}</span><span class="s2"> reaches the storage threshold "</span>
+            <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'storage_ratio_vs_lossless_dense'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&amp;times;) but fails: "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">html</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">_failed_checks</span><span class="p">(</span><span class="n">row</span><span class="p">))</span><span class="si">}</span><span class="s2">."</span>
+        <span class="p">)</span>
+    <span class="n">near</span> <span class="o">=</span> <span class="n">decision</span><span class="p">[</span><span class="o">~</span><span class="n">decision</span><span class="p">[</span><span class="s2">"pass_storage"</span><span class="p">]</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">decision</span><span class="p">[</span><span class="s2">"pass_fidelity"</span><span class="p">]]</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">near</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">len</span><span class="p">(</span><span class="n">saving</span><span class="p">):</span>
+        <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"No condition passed fidelity and storage together."</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="s2">"&lt;p&gt;&lt;strong&gt;No condition met both thresholds.&lt;/strong&gt; "</span>
+        <span class="o">+</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span>
+        <span class="o">+</span> <span class="s2">"&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Decision:&lt;/strong&gt; on this plate APR does not clear both bars at "</span>
+        <span class="s2">"any tested tolerance, so native APR feature work is not supported by this result alone. "</span>
+        <span class="s2">"Larger images, 3D data and repeated reuse of the same representation are untested.&lt;/p&gt;"</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_degenerate_note</span><span class="p">(</span><span class="n">frame</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Say which features were left out for having no usable control scale."""</span>
+    <span class="k">if</span> <span class="n">frame</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">frame</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">""</span>
+    <span class="n">names</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">html</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">f</span><span class="p">))</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">frame</span><span class="p">[</span><span class="s2">"feature"</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">12</span><span class="p">))</span>
+    <span class="n">more</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">" and </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">12</span><span class="si">}</span><span class="s2"> more"</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">12</span> <span class="k">else</span> <span class="s2">""</span>  <span class="c1"># noqa: PLR2004</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="s2">"&lt;h3&gt;Features left out of every profile&lt;/h3&gt;"</span>
+        <span class="s1">'&lt;p class="muted"&gt;The negative controls have no spread in these features (median absolute '</span>
+        <span class="s2">"deviation of zero, or under one millionth of the median). Dividing by that spread turns "</span>
+        <span class="s2">"tiny differences into values around 1e15, which dominate every correlation and distance. "</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span><span class="si">}</span><span class="s2"> features: </span><span class="si">{</span><span class="n">names</span><span class="si">}{</span><span class="n">more</span><span class="si">}</span><span class="s2">.&lt;/p&gt;"</span>
+    <span class="p">)</span>
+
+
+<div class="viewcode-block" id="comparison_sections">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.reporting.comparison_sections">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">comparison_sections</span><span class="p">(</span><span class="n">tables</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Report section that compares this run with an earlier one (when available)."""</span>
+    <span class="n">info</span> <span class="o">=</span> <span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"run_comparison_info"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">info</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">info</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[]</span>
+    <span class="n">label</span> <span class="o">=</span> <span class="n">html</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+    <span class="n">fields</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">"fields_compared"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">stages</span> <span class="o">=</span> <span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"run_comparison_stage_times"</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">())</span>
+    <span class="n">shown</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">stages</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">12</span><span class="p">)[</span>
+            <span class="p">[</span>
+                <span class="s2">"stage"</span><span class="p">,</span>
+                <span class="s2">"calls_prev"</span><span class="p">,</span>
+                <span class="s2">"calls_cur"</span><span class="p">,</span>
+                <span class="s2">"wall_per_call_prev"</span><span class="p">,</span>
+                <span class="s2">"wall_per_call_cur"</span><span class="p">,</span>
+                <span class="s2">"wall_speedup"</span><span class="p">,</span>
+                <span class="s2">"cpu_speedup"</span><span class="p">,</span>
+            <span class="p">]</span>
+        <span class="p">]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">stages</span><span class="o">.</span><span class="n">empty</span>
+        <span class="k">else</span> <span class="n">stages</span>
+    <span class="p">)</span>
+    <span class="n">body</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"&lt;p&gt;This run is compared with &lt;strong&gt;</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">&lt;/strong&gt;: the same plate, images, segmentation "</span>
+        <span class="s2">"settings and thresholds. Feature files of "</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">fields</span><span class="si">}</span><span class="s2"> fields chosen at random were compared value by value.&lt;/p&gt;"</span>
+        <span class="s2">"&lt;h3&gt;Features&lt;/h3&gt;"</span>
+        <span class="o">+</span> <span class="n">html_table</span><span class="p">(</span><span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"run_comparison_features"</span><span class="p">))</span>
+        <span class="o">+</span> <span class="s2">"&lt;h3&gt;Features that changed&lt;/h3&gt;"</span>
+        <span class="o">+</span> <span class="n">html_table</span><span class="p">(</span><span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"run_comparison_feature_differences"</span><span class="p">),</span> <span class="n">max_rows</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
+        <span class="o">+</span> <span class="s2">"&lt;h3&gt;Time per call by stage&lt;/h3&gt;"</span>
+        <span class="s1">'&lt;p class="muted"&gt;Wall time depends on how busy the machine was; CPU time is steadier. '</span>
+        <span class="s2">"Both runs used 14 workers on the same host.&lt;/p&gt;"</span>
+        <span class="o">+</span> <span class="n">html_table</span><span class="p">(</span><span class="n">shown</span><span class="p">)</span>
+        <span class="o">+</span> <span class="p">(</span>
+            <span class="s2">"&lt;h3&gt;MorphEm embeddings&lt;/h3&gt;"</span>
+            <span class="o">+</span> <span class="n">html_table</span><span class="p">(</span><span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"run_comparison_morphem"</span><span class="p">))</span>
+            <span class="k">if</span> <span class="s2">"run_comparison_morphem"</span> <span class="ow">in</span> <span class="n">tables</span>
+            <span class="k">else</span> <span class="s2">""</span>
+        <span class="p">)</span>
+        <span class="o">+</span> <span class="s2">"&lt;h3&gt;Profile metrics&lt;/h3&gt;"</span>
+        <span class="o">+</span> <span class="n">html_table</span><span class="p">(</span><span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"run_comparison_metrics"</span><span class="p">))</span>
+        <span class="o">+</span> <span class="s2">"&lt;h3&gt;APR verdicts&lt;/h3&gt;"</span>
+        <span class="o">+</span> <span class="n">html_table</span><span class="p">(</span><span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"run_comparison_decisions"</span><span class="p">))</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="p">[(</span><span class="sa">f</span><span class="s2">"Comparison with the </span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> run"</span><span class="p">,</span> <span class="n">body</span><span class="p">,</span> <span class="s2">"comparison"</span><span class="p">)]</span></div>
+
+
+
+<div class="viewcode-block" id="plate_sections">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.reporting.plate_sections">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">plate_sections</span><span class="p">(</span><span class="n">tables</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Report section that sets this plate beside another plate (when available)."""</span>
+    <span class="n">info</span> <span class="o">=</span> <span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"plate_comparison_info"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">info</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">info</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[]</span>
+    <span class="n">first</span> <span class="o">=</span> <span class="n">html</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">"plate_plate1"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+    <span class="n">second</span> <span class="o">=</span> <span class="n">html</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">"plate_plate2"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+    <span class="n">decisions</span> <span class="o">=</span> <span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"plate_comparison_decisions"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">decisions</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="s2">"same_verdict"</span> <span class="ow">in</span> <span class="n">decisions</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+        <span class="n">same</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">decisions</span><span class="p">[</span><span class="s2">"same_verdict"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+        <span class="n">verdict</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"&lt;p&gt;The two plates give the same APR verdict for </span><span class="si">{</span><span class="n">same</span><span class="si">}</span><span class="s2"> of "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">decisions</span><span class="p">)</span><span class="si">}</span><span class="s2"> conditions.&lt;/p&gt;"</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">verdict</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="n">body</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"&lt;p&gt;Plate &lt;strong&gt;</span><span class="si">{</span><span class="n">second</span><span class="si">}</span><span class="s2">&lt;/strong&gt; (this report) is set beside plate "</span>
+        <span class="sa">f</span><span class="s2">"&lt;strong&gt;</span><span class="si">{</span><span class="n">first</span><span class="si">}</span><span class="s2">&lt;/strong&gt;. Both ran with the same settings, tuned "</span>
+        <span class="s2">"segmentation procedure and preset thresholds, and the plates share the "</span>
+        <span class="s2">"layout (JUMP-Target-2). Columns ending &lt;code&gt;_plate1&lt;/code&gt; belong to "</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">first</span><span class="si">}</span><span class="s2"> and &lt;code&gt;_plate2&lt;/code&gt; to </span><span class="si">{</span><span class="n">second</span><span class="si">}</span><span class="s2">.&lt;/p&gt;"</span>
+        <span class="o">+</span> <span class="n">verdict</span>
+        <span class="o">+</span> <span class="s2">"&lt;h3&gt;APR verdicts&lt;/h3&gt;"</span>
+        <span class="o">+</span> <span class="n">html_table</span><span class="p">(</span><span class="n">decisions</span><span class="p">)</span>
+        <span class="o">+</span> <span class="p">(</span>
+            <span class="s2">"&lt;h3&gt;APR tolerances, main and exploratory&lt;/h3&gt;"</span>
+            <span class="o">+</span> <span class="n">html_table</span><span class="p">(</span><span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"plate_comparison_tradeoff"</span><span class="p">))</span>
+            <span class="k">if</span> <span class="s2">"plate_comparison_tradeoff"</span> <span class="ow">in</span> <span class="n">tables</span>
+            <span class="k">else</span> <span class="s2">""</span>
+        <span class="p">)</span>
+        <span class="o">+</span> <span class="s2">"&lt;h3&gt;Profile metrics&lt;/h3&gt;"</span>
+        <span class="o">+</span> <span class="n">html_table</span><span class="p">(</span><span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"plate_comparison_metrics"</span><span class="p">))</span>
+        <span class="o">+</span> <span class="s2">"&lt;h3&gt;Cell counts against the published counts&lt;/h3&gt;"</span>
+        <span class="o">+</span> <span class="n">html_table</span><span class="p">(</span><span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"plate_comparison_counts"</span><span class="p">))</span>
+        <span class="o">+</span> <span class="s2">"&lt;h3&gt;Agreement with the published profiles, by feature family&lt;/h3&gt;"</span>
+        <span class="o">+</span> <span class="n">html_table</span><span class="p">(</span><span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"plate_comparison_published"</span><span class="p">))</span>
+        <span class="o">+</span> <span class="p">(</span>
+            <span class="s2">"&lt;h3&gt;MorphEm embeddings&lt;/h3&gt;"</span>
+            <span class="o">+</span> <span class="n">html_table</span><span class="p">(</span><span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"plate_comparison_morphem"</span><span class="p">))</span>
+            <span class="k">if</span> <span class="s2">"plate_comparison_morphem"</span> <span class="ow">in</span> <span class="n">tables</span>
+            <span class="k">else</span> <span class="s2">""</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="p">[(</span><span class="sa">f</span><span class="s2">"Second plate: </span><span class="si">{</span><span class="n">first</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="n">second</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">body</span><span class="p">,</span> <span class="s2">"plates"</span><span class="p">)]</span></div>
+
+
+
+<div class="viewcode-block" id="decision_text">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.reporting.decision_text">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">decision_text</span><span class="p">(</span><span class="n">decision</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">Config</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Plain statement of the outcome, built from the preset thresholds only."""</span>
+    <span class="k">if</span> <span class="n">decision</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">decision</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"&lt;p&gt;No APR decision table was produced.&lt;/p&gt;"</span>
+    <span class="n">limits</span> <span class="o">=</span> <span class="n">config</span><span class="p">[</span><span class="s2">"decision"</span><span class="p">]</span>
+    <span class="n">both</span> <span class="o">=</span> <span class="n">decision</span><span class="p">[</span><span class="n">decision</span><span class="p">[</span><span class="s2">"pass_fidelity"</span><span class="p">]</span> <span class="o">&amp;</span> <span class="n">decision</span><span class="p">[</span><span class="s2">"pass_storage"</span><span class="p">]]</span>
+    <span class="n">fidelity_only</span> <span class="o">=</span> <span class="n">decision</span><span class="p">[</span><span class="n">decision</span><span class="p">[</span><span class="s2">"pass_fidelity"</span><span class="p">]</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">decision</span><span class="p">[</span><span class="s2">"pass_storage"</span><span class="p">]]</span>
+    <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="s2">"&lt;p&gt;Thresholds were fixed in &lt;code&gt;configs/cpg0016_plate.yaml&lt;/code&gt; before profile-level results were inspected: "</span>
+        <span class="sa">f</span><span class="s2">"median feature Pearson &amp;ge; </span><span class="si">{</span><span class="n">limits</span><span class="p">[</span><span class="s1">'min_median_feature_pearson'</span><span class="p">]</span><span class="si">}</span><span class="s2">, at least </span><span class="si">{</span><span class="n">limits</span><span class="p">[</span><span class="s1">'min_fraction_features_pearson_0_9'</span><span class="p">]</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2"> of features with Pearson &amp;gt; 0.9, "</span>
+        <span class="sa">f</span><span class="s2">"percent replicating may drop by at most </span><span class="si">{</span><span class="n">limits</span><span class="p">[</span><span class="s1">'max_drop_percent_replicating'</span><span class="p">]</span><span class="si">}</span><span class="s2"> points, median replicate correlation by at most </span><span class="si">{</span><span class="n">limits</span><span class="p">[</span><span class="s1">'max_drop_median_replicate_correlation'</span><span class="p">]</span><span class="si">}</span><span class="s2">, "</span>
+        <span class="sa">f</span><span class="s2">"replicate mAP by at most </span><span class="si">{</span><span class="n">limits</span><span class="p">[</span><span class="s1">'max_drop_replicate_map'</span><span class="p">]</span><span class="si">}</span><span class="s2">, and a size ratio of at least </span><span class="si">{</span><span class="n">limits</span><span class="p">[</span><span class="s1">'min_storage_ratio_vs_lossless_dense'</span><span class="p">]</span><span class="si">}</span><span class="s2">&amp;times; against lossless dense compression.&lt;/p&gt;"</span><span class="p">,</span>
+    <span class="p">]</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">both</span><span class="p">):</span>
+        <span class="n">names</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">both</span><span class="p">[</span><span class="s2">"condition"</span><span class="p">]))</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"&lt;p&gt;&lt;strong&gt;Conditions meeting both the fidelity and the storage thresholds:&lt;/strong&gt; </span><span class="si">{</span><span class="n">html</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">names</span><span class="p">)</span><span class="si">}</span><span class="s2">.&lt;/p&gt;"</span>
+        <span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="s2">"&lt;p&gt;&lt;strong&gt;Decision:&lt;/strong&gt; APR preserved the profiles and saved enough space under these settings, so prototyping native APR intensity and gradient measurements is justified.&lt;/p&gt;"</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_no_winner_text</span><span class="p">(</span><span class="n">decision</span><span class="p">,</span> <span class="n">fidelity_only</span><span class="p">))</span>
+    <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span></div>
+
+
+
+<span class="n">STYLE</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="s2">body{font-family:system-ui,sans-serif;max-width:1200px;margin:1.5rem auto;padding:0 1rem;color:#222;line-height:1.45}</span>
+<span class="s2">h1,h2,h3{line-height:1.2} h2{margin-top:2.2rem;border-bottom:1px solid #ddd;padding-bottom:.2rem}</span>
+<span class="s2">table.data{border-collapse:collapse;font-size:.8rem} table.data th,table.data td{border:1px solid #ddd;padding:2px 6px;text-align:right}</span>
+<span class="s2">table.data th{background:#f4f4f4;position:sticky;top:0} .scroll{max-height:420px;overflow:auto;border:1px solid #eee;margin:.5rem 0}</span>
+<span class="s2">img.fig{max-width:100%;height:auto;margin:.4rem 0} code{background:#f4f4f4;padding:0 3px}</span>
+<span class="s2">[id^=umap-wrap]{display:flex;gap:1rem;flex-wrap:wrap} [id^=umap-side]{flex:1;min-width:300px} canvas{border:1px solid #ccc;background:#fff;cursor:crosshair}</span>
+<span class="s2">.controls{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin:.5rem 0;font-size:.85rem} .legend span{display:inline-block;margin-right:.8rem;font-size:.8rem}</span>
+<span class="s2">.legend i{display:inline-block;width:10px;height:10px;margin-right:3px;border-radius:50%}</span>
+<span class="s2">[id^=panel] img{width:48%;border:1px solid #ccc} [id^=panel] table{font-size:.78rem} .muted{color:#666;font-size:.85rem}</span>
+<span class="s2">"""</span>
+
+<span class="n">SCRIPT</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"""</span>
+<span class="s2">const D = JSON.parse(document.getElementById('umap-data').textContent);</span>
+<span class="s2">const cv = document.getElementById('cv'), cx = cv.getContext('2d');</span>
+<span class="s2">const palette = ['#1f77b4','#ff7f0e','#2ca02c','#d62728','#9467bd','#8c564b','#e377c2','#7f7f7f','#bcbd22','#17becf','#aec7e8','#ffbb78'];</span>
+<span class="s2">const pad = 30; let pts = D.points.map(p =&gt; ({well:p[0], pipe:p[1], x:p[2], y:p[3], disp:p[4]}));</span>
+<span class="s2">const xs = pts.map(p=&gt;p.x), ys = pts.map(p=&gt;p.y);</span>
+<span class="s2">const x0=Math.min(...xs), x1=Math.max(...xs), y0=Math.min(...ys), y1=Math.max(...ys);</span>
+<span class="s2">const sx = x =&gt; pad + (x-x0)/(x1-x0||1)*(cv.width-2*pad), sy = y =&gt; cv.height-pad-(y-y0)/(y1-y0||1)*(cv.height-2*pad);</span>
+<span class="s2">const pipeNames = Object.keys(D.pipelines);</span>
+<span class="s2">const colorSel = document.getElementById('colorby'), pipeBox = document.getElementById('pipes'), lineBox = document.getElementById('lines');</span>
+<span class="s2">const options = ['pipeline','segmentation algorithm','perturbation','control type','plate', ...D.numeric_attributes];</span>
+<span class="s2">options.forEach(o =&gt; { const e=document.createElement('option'); e.value=o; e.textContent=o; colorSel.appendChild(e); });</span>
+<span class="s2">pipeNames.forEach((p,i) =&gt; { const l=document.createElement('label'); l.innerHTML=`&lt;input type=checkbox value="$</span><span class="si">{p}</span><span class="s2">" checked&gt; $</span><span class="si">{p}</span><span class="s2"> `; pipeBox.appendChild(l); });</span>
+<span class="s2">let selected=null, hover=null;</span>
+<span class="s2">function wellAttr(p, key){</span>
+<span class="s2">  const w = D.wells[p.well] || </span><span class="si">{}</span><span class="s2">;</span>
+<span class="s2">  if(key==='pipeline') return p.pipe;</span>
+<span class="s2">  if(key==='segmentation algorithm') return D.pipelines[p.pipe];</span>
+<span class="s2">  if(key==='perturbation') return w.pert_iname || w.Metadata_pert_iname || w.Metadata_JCP2022 || 'unknown';</span>
+<span class="s2">  if(key==='control type') return w.Metadata_control_type || 'treatment';</span>
+<span class="s2">  if(key==='plate') return D.plate;</span>
+<span class="s2">  return w[key];</span>
+<span class="s2">}</span>
+<span class="s2">function colors(){</span>
+<span class="s2">  const key = colorSel.value; const vals = pts.map(p=&gt;wellAttr(p,key));</span>
+<span class="s2">  const numeric = D.numeric_attributes.includes(key);</span>
+<span class="s2">  if(numeric){ const v=vals.filter(x=&gt;x!=null); const lo=Math.min(...v), hi=Math.max(...v);</span>
+<span class="s2">    return {fn:(x)=&gt; x==null?'#ccc':`hsl(${240-240*((x-lo)/((hi-lo)||1))},75%,45%)`, vals, legend:`&lt;span&gt;${lo.toPrecision(3)} (blue) to ${hi.toPrecision(3)} (red)&lt;/span&gt;`}; }</span>
+<span class="s2">  const cats=[...new Set(vals)].sort(); const top=cats.slice(0,12);</span>
+<span class="s2">  const map=</span><span class="si">{}</span><span class="s2">; top.forEach((c,i)=&gt;map[c]=palette[i]);</span>
+<span class="s2">  return {fn:x=&gt;map[x]||'#ccc', vals, legend: top.map(c=&gt;`&lt;span&gt;&lt;i style="background:$</span><span class="si">{map[c]}</span><span class="s2">"&gt;&lt;/i&gt;${String(c).slice(0,50)}&lt;/span&gt;`).join('') + (cats.length&gt;12?`&lt;span&gt;+${cats.length-12} more (gray)&lt;/span&gt;`:'')};</span>
+<span class="s2">}</span>
+<span class="s2">function active(){ const on=[...pipeBox.querySelectorAll('input:checked')].map(i=&gt;i.value); return pts.filter(p=&gt;on.includes(p.pipe)); }</span>
+<span class="s2">function draw(){</span>
+<span class="s2">  cx.clearRect(0,0,cv.width,cv.height); const c=colors(); document.getElementById('legend').innerHTML=c.legend;</span>
+<span class="s2">  const act=new Set(active());</span>
+<span class="s2">  if(lineBox.checked){ const base=</span><span class="si">{}</span><span class="s2">; pts.filter(p=&gt;p.pipe==='A_dense').forEach(p=&gt;base[p.well]=p);</span>
+<span class="s2">    cx.strokeStyle='rgba(0,0,0,.25)'; cx.lineWidth=1;</span>
+<span class="s2">    pts.forEach(p=&gt;{ if(act.has(p) &amp;&amp; p.pipe!=='A_dense' &amp;&amp; base[p.well]){ cx.beginPath(); cx.moveTo(sx(base[p.well].x),sy(base[p.well].y)); cx.lineTo(sx(p.x),sy(p.y)); cx.stroke(); }}); }</span>
+<span class="s2">  pts.forEach((p,i)=&gt;{ if(!act.has(p)) return; cx.beginPath(); const r=(p===hover||(selected&amp;&amp;p.well===selected))?7:4;</span>
+<span class="s2">    cx.fillStyle=c.fn(c.vals[i]); cx.globalAlpha=.85; if(p.pipe==='D_published'){ cx.rect(sx(p.x)-r,sy(p.y)-r,2*r,2*r);} else cx.arc(sx(p.x),sy(p.y),r,0,6.3); cx.fill();</span>
+<span class="s2">    cx.globalAlpha=1; if(selected&amp;&amp;p.well===selected){cx.strokeStyle='#000';cx.lineWidth=2;cx.stroke();} });</span>
+<span class="s2">}</span>
+<span class="s2">function nearest(ev){ const r=cv.getBoundingClientRect(), mx=(ev.clientX-r.left)*cv.width/r.width, my=(ev.clientY-r.top)*cv.height/r.height;</span>
+<span class="s2">  let best=null,bd=100; active().forEach(p=&gt;{const d=(sx(p.x)-mx)**2+(sy(p.y)-my)**2; if(d&lt;bd){bd=d;best=p;}}); return best; }</span>
+<span class="s2">cv.addEventListener('mousemove',ev=&gt;{hover=nearest(ev); draw(); document.getElementById('tip').textContent=hover?`$</span><span class="si">{hover.well}</span><span class="s2"> | $</span><span class="si">{hover.pipe}</span><span class="s2">`:'';});</span>
+<span class="s2">cv.addEventListener('click',ev=&gt;{const p=nearest(ev); if(p){selected=p.well; show(p.well); draw();}});</span>
+<span class="s2">function show(well){</span>
+<span class="s2">  const w=D.wells[well]||</span><span class="si">{}</span><span class="s2">, pv=w.previews||</span><span class="si">{}</span><span class="s2">; let h=`&lt;h3&gt;Well $</span><span class="si">{well}</span><span class="s2">&lt;/h3&gt;`;</span>
+<span class="s2">  ['composite','overlay_Nuclei','overlay_Cells'].forEach(k=&gt;{ if(pv[k]) h+=`&lt;a href="$</span><span class="si">{pv[k]}</span><span class="s2">" target="_blank"&gt;&lt;img src="$</span><span class="si">{pv[k]}</span><span class="s2">" alt="$</span><span class="si">{k}</span><span class="s2">" title="$</span><span class="si">{k}</span><span class="s2">"&gt;&lt;/a&gt;`; });</span>
+<span class="s2">  if(pv.image_id) h+=`&lt;p class="muted"&gt;Field $</span><span class="si">{pv.image_id}</span><span class="s2">. Left to right: composite, nuclei outlines, cell outlines.&lt;/p&gt;`; else h+='&lt;p class="muted"&gt;No preview stored for this well.&lt;/p&gt;';</span>
+<span class="s2">  const rows=Object.entries(w).filter(([k,v])=&gt;k!=='previews'&amp;&amp;v!==null).map(([k,v])=&gt;`&lt;tr&gt;&lt;td&gt;$</span><span class="si">{k}</span><span class="s2">&lt;/td&gt;&lt;td&gt;${typeof v==='number'?+v.toPrecision(4):v}&lt;/td&gt;&lt;/tr&gt;`).join('');</span>
+<span class="s2">  const here=pts.filter(p=&gt;p.well===well).map(p=&gt;`&lt;tr&gt;&lt;td&gt;$</span><span class="si">{p.pipe}</span><span class="s2">&lt;/td&gt;&lt;td&gt;${p.x.toFixed(2)}, ${p.y.toFixed(2)}&lt;/td&gt;&lt;td&gt;${p.disp==null?'':p.disp.toPrecision(3)}&lt;/td&gt;&lt;/tr&gt;`).join('');</span>
+<span class="s2">  document.getElementById('panel').innerHTML=h+`&lt;table&gt;&lt;tr&gt;&lt;th&gt;pipeline&lt;/th&gt;&lt;th&gt;UMAP&lt;/th&gt;&lt;th&gt;feature displacement from A&lt;/th&gt;&lt;/tr&gt;$</span><span class="si">{here}</span><span class="s2">&lt;/table&gt;&lt;table&gt;$</span><span class="si">{rows}</span><span class="s2">&lt;/table&gt;`;</span>
+<span class="s2">}</span>
+<span class="s2">[colorSel,pipeBox,lineBox].forEach(e=&gt;e.addEventListener('change',draw)); draw();</span>
+<span class="s2">"""</span>
+
+
+<div class="viewcode-block" id="umap_block">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.reporting.umap_block">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">umap_block</span><span class="p">(</span><span class="n">payload</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">note</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">suffix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""HTML and script of one interactive UMAP; ``suffix`` keeps several on one page."""</span>
+    <span class="n">ids</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"getElementById\('([\w-]+)'\)"</span><span class="p">)</span>
+    <span class="n">script</span> <span class="o">=</span> <span class="n">ids</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="k">lambda</span> <span class="n">m</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"getElementById('</span><span class="si">{</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="si">}{</span><span class="n">suffix</span><span class="si">}</span><span class="s2">')"</span><span class="p">,</span> <span class="n">SCRIPT</span><span class="p">)</span>
+    <span class="n">safe</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"&lt;/"</span><span class="p">,</span> <span class="s2">"&lt;</span><span class="se">\\</span><span class="s2">/"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="sa">f</span><span class="s1">'&lt;p class="muted"&gt;</span><span class="si">{</span><span class="n">note</span><span class="si">}</span><span class="s1">&lt;/p&gt;'</span>
+        <span class="sa">f</span><span class="s1">'&lt;div class="controls"&gt;&lt;label&gt;Color by &lt;select id="colorby</span><span class="si">{</span><span class="n">suffix</span><span class="si">}</span><span class="s1">"&gt;&lt;/select&gt;&lt;/label&gt;'</span>
+        <span class="sa">f</span><span class="s1">'&lt;span id="pipes</span><span class="si">{</span><span class="n">suffix</span><span class="si">}</span><span class="s1">"&gt;&lt;/span&gt;'</span>
+        <span class="sa">f</span><span class="s1">'&lt;label&gt;&lt;input type="checkbox" id="lines</span><span class="si">{</span><span class="n">suffix</span><span class="si">}</span><span class="s1">"&gt; connect matched wells to A&lt;/label&gt;'</span>
+        <span class="sa">f</span><span class="s1">'&lt;span id="tip</span><span class="si">{</span><span class="n">suffix</span><span class="si">}</span><span class="s1">" class="muted"&gt;&lt;/span&gt;&lt;/div&gt;'</span>
+        <span class="sa">f</span><span class="s1">'&lt;div class="legend" id="legend</span><span class="si">{</span><span class="n">suffix</span><span class="si">}</span><span class="s1">"&gt;&lt;/div&gt;'</span>
+        <span class="sa">f</span><span class="s1">'&lt;div id="umap-wrap</span><span class="si">{</span><span class="n">suffix</span><span class="si">}</span><span class="s1">"&gt;&lt;canvas id="cv</span><span class="si">{</span><span class="n">suffix</span><span class="si">}</span><span class="s1">" width="760" height="560"&gt;&lt;/canvas&gt;'</span>
+        <span class="sa">f</span><span class="s1">'&lt;div id="umap-side</span><span class="si">{</span><span class="n">suffix</span><span class="si">}</span><span class="s1">"&gt;&lt;div id="panel</span><span class="si">{</span><span class="n">suffix</span><span class="si">}</span><span class="s1">"&gt;&lt;p class="muted"&gt;Click a point to inspect the well.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;'</span>
+        <span class="sa">f</span><span class="s1">'&lt;script id="umap-data</span><span class="si">{</span><span class="n">suffix</span><span class="si">}</span><span class="s1">" type="application/json"&gt;</span><span class="si">{</span><span class="n">safe</span><span class="si">}</span><span class="s1">&lt;/script&gt;'</span>
+        <span class="sa">f</span><span class="s2">"&lt;script&gt;(()=&gt;</span><span class="se">{{</span><span class="si">{</span><span class="n">script</span><span class="si">}</span><span class="se">}}</span><span class="s2">)();&lt;/script&gt;"</span>
+    <span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_figure</span><span class="p">(</span><span class="n">figs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">],</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">caption</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""An image tag with a caption when the figure exists."""</span>
+    <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">figs</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">""</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s1">'&lt;figure&gt;&lt;img class="fig" src="figures/</span><span class="si">{</span><span class="n">figs</span><span class="p">[</span><span class="n">key</span><span class="p">]</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">" alt="</span><span class="si">{</span><span class="n">html</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">caption</span><span class="p">)</span><span class="si">}</span><span class="s1">"&gt;&lt;figcaption class="muted"&gt;</span><span class="si">{</span><span class="n">html</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">caption</span><span class="p">)</span><span class="si">}</span><span class="s1">&lt;/figcaption&gt;&lt;/figure&gt;'</span>
+
+
+<div class="viewcode-block" id="morphem_decision_text">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.reporting.morphem_decision_text">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">morphem_decision_text</span><span class="p">(</span><span class="n">decision</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">Config</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Plain statement of the MorphEm outcome, from the preset thresholds only."""</span>
+    <span class="k">if</span> <span class="n">decision</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">decision</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"&lt;p&gt;No MorphEm decision table was produced.&lt;/p&gt;"</span>
+    <span class="n">limits</span> <span class="o">=</span> <span class="n">config</span><span class="p">[</span><span class="s2">"morphem"</span><span class="p">][</span><span class="s2">"decision"</span><span class="p">]</span>
+    <span class="n">fine</span> <span class="o">=</span> <span class="n">decision</span><span class="p">[</span><span class="n">decision</span><span class="p">[</span><span class="s2">"pass_fidelity"</span><span class="p">]]</span>
+    <span class="n">both</span> <span class="o">=</span> <span class="n">fine</span><span class="p">[</span><span class="n">fine</span><span class="p">[</span><span class="s2">"pass_storage"</span><span class="p">]]</span>
+    <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="s2">"&lt;p&gt;Thresholds were fixed in &lt;code&gt;configs/cpg0016_plate.yaml&lt;/code&gt; before any MorphEm result existed: "</span>
+        <span class="sa">f</span><span class="s2">"median cosine of matched cells &amp;ge; </span><span class="si">{</span><span class="n">limits</span><span class="p">[</span><span class="s1">'min_median_cell_cosine'</span><span class="p">]</span><span class="si">}</span><span class="s2"> (condition B), "</span>
+        <span class="sa">f</span><span class="s2">"median Pearson correlation of well profiles &amp;ge; </span><span class="si">{</span><span class="n">limits</span><span class="p">[</span><span class="s1">'min_median_well_profile_correlation'</span><span class="p">]</span><span class="si">}</span><span class="s2">, "</span>
+        <span class="sa">f</span><span class="s2">"percent replicating may drop by at most </span><span class="si">{</span><span class="n">limits</span><span class="p">[</span><span class="s1">'max_drop_percent_replicating'</span><span class="p">]</span><span class="si">}</span><span class="s2"> points, "</span>
+        <span class="sa">f</span><span class="s2">"median replicate correlation by at most </span><span class="si">{</span><span class="n">limits</span><span class="p">[</span><span class="s1">'max_drop_median_replicate_correlation'</span><span class="p">]</span><span class="si">}</span><span class="s2">, "</span>
+        <span class="sa">f</span><span class="s2">"replicate mAP by at most </span><span class="si">{</span><span class="n">limits</span><span class="p">[</span><span class="s1">'max_drop_replicate_map'</span><span class="p">]</span><span class="si">}</span><span class="s2">, and a size ratio of at least "</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">limits</span><span class="p">[</span><span class="s1">'min_storage_ratio_vs_lossless_dense'</span><span class="p">]</span><span class="si">}</span><span class="s2">&amp;times; against lossless dense compression. "</span>
+        <span class="s2">"Every APR condition is compared with the baseline on the same fields.&lt;/p&gt;"</span>
+    <span class="p">]</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">both</span><span class="p">):</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="s2">"&lt;p&gt;&lt;strong&gt;Conditions meeting both the fidelity and the storage thresholds:&lt;/strong&gt; "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">html</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">both</span><span class="p">[</span><span class="s1">'condition'</span><span class="p">])))</span><span class="si">}</span><span class="s2">.&lt;/p&gt;"</span>
+        <span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">fine</span><span class="p">):</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="s2">"&lt;p&gt;&lt;strong&gt;Conditions that kept the embeddings but missed the storage threshold:&lt;/strong&gt; "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">html</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">fine</span><span class="p">[</span><span class="s1">'condition'</span><span class="p">])))</span><span class="si">}</span><span class="s2">.&lt;/p&gt;"</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="s2">"&lt;p&gt;&lt;strong&gt;No condition passed the MorphEm fidelity thresholds.&lt;/strong&gt;&lt;/p&gt;"</span>
+        <span class="p">)</span>
+    <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+        <span class="s1">'&lt;p class="muted"&gt;This is a separate pass. It does not change the decision on native APR feature '</span>
+        <span class="s2">"development above, which rests on the CellProfiler-style features.&lt;/p&gt;"</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="morphem_sections">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.reporting.morphem_sections">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">morphem_sections</span><span class="p">(</span>
+    <span class="n">config</span><span class="p">:</span> <span class="n">Config</span><span class="p">,</span>
+    <span class="n">tables</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">],</span>
+    <span class="n">figs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">],</span>
+    <span class="n">wells</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">previews</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]],</span>
+    <span class="n">plate</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Report sections for the MorphEm pass (empty when it has not been analyzed)."""</span>
+    <span class="n">decision</span> <span class="o">=</span> <span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"morphem_decision"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">decision</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">decision</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[]</span>
+    <span class="n">settings</span> <span class="o">=</span> <span class="n">config</span><span class="p">[</span><span class="s2">"morphem"</span><span class="p">]</span>
+    <span class="n">method</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"&lt;p&gt;Model &lt;code&gt;</span><span class="si">{</span><span class="n">html</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">settings</span><span class="p">[</span><span class="s1">'model_id'</span><span class="p">]))</span><span class="si">}</span><span class="s2">&lt;/code&gt; at revision "</span>
+        <span class="sa">f</span><span class="s2">"&lt;code&gt;</span><span class="si">{</span><span class="n">html</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">settings</span><span class="p">[</span><span class="s1">'revision'</span><span class="p">]))</span><span class="si">}</span><span class="s2">&lt;/code&gt; (ViT-Small, DINO, trained on CHAMMI-75). "</span>
+        <span class="s2">"Each channel is embedded on its own (384 numbers), so a five-channel crop gives 1,920. "</span>
+        <span class="sa">f</span><span class="s2">"Crops are </span><span class="si">{</span><span class="n">settings</span><span class="p">[</span><span class="s1">'crop_size'</span><span class="p">]</span><span class="si">}</span><span class="s2"> pixels wide, centered on each nucleus of the baseline "</span>
+        <span class="s2">"segmentation, illumination-corrected, scaled to 8 bits per crop and resized to 224 pixels; "</span>
+        <span class="s2">"pixels at the camera maximum are replaced with seeded noise, as the model card says. "</span>
+        <span class="s2">"Condition B embeds the APR-reconstructed image at the baseline's nuclei, so cells match one to one. "</span>
+        <span class="s2">"Condition C embeds it at the nuclei found again on the reconstructed image; cells are matched to the "</span>
+        <span class="s2">"baseline by nearest center. A well profile is the median over cells whose crop lies mostly inside the "</span>
+        <span class="sa">f</span><span class="s2">"image (at most </span><span class="si">{</span><span class="n">settings</span><span class="p">[</span><span class="s1">'profile'</span><span class="p">][</span><span class="s1">'max_pad_fraction'</span><span class="p">]</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2"> padding). Profiles are normalized to the "</span>
+        <span class="s2">"baseline's negative controls (MAD robustize), like the CellProfiler-style profiles, and use all 1,920 features.&lt;/p&gt;"</span>
+    <span class="p">)</span>
+    <span class="n">body</span> <span class="o">=</span> <span class="n">morphem_decision_text</span><span class="p">(</span><span class="n">decision</span><span class="p">,</span> <span class="n">config</span><span class="p">)</span> <span class="o">+</span> <span class="n">html_table</span><span class="p">(</span><span class="n">decision</span><span class="p">)</span> <span class="o">+</span> <span class="n">method</span>
+    <span class="n">body</span> <span class="o">+=</span> <span class="p">(</span>
+        <span class="n">_figure</span><span class="p">(</span><span class="n">figs</span><span class="p">,</span> <span class="s2">"morphem_cells"</span><span class="p">,</span> <span class="s2">"Cosine between matched cell embeddings"</span><span class="p">)</span>
+        <span class="o">+</span> <span class="n">_figure</span><span class="p">(</span>
+            <span class="n">figs</span><span class="p">,</span> <span class="s2">"morphem_replicates"</span><span class="p">,</span> <span class="s2">"Replicate metrics of MorphEm well profiles"</span>
+        <span class="p">)</span>
+        <span class="o">+</span> <span class="s2">"&lt;h3&gt;Matched cells&lt;/h3&gt;"</span>
+        <span class="o">+</span> <span class="n">html_table</span><span class="p">(</span><span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"morphem_cell_agreement"</span><span class="p">))</span>
+        <span class="o">+</span> <span class="s2">"&lt;h3&gt;Replicate and retrieval metrics&lt;/h3&gt;"</span>
+        <span class="o">+</span> <span class="n">html_table</span><span class="p">(</span><span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"morphem_metrics"</span><span class="p">))</span>
+        <span class="o">+</span> <span class="s2">"&lt;h3&gt;Agreement with CellProfiler-style features&lt;/h3&gt;"</span>
+        <span class="o">+</span> <span class="n">html_table</span><span class="p">(</span><span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"morphem_vs_cellprofiler"</span><span class="p">))</span>
+        <span class="o">+</span> <span class="s2">"&lt;h3&gt;Coverage&lt;/h3&gt;"</span>
+        <span class="o">+</span> <span class="n">html_table</span><span class="p">(</span><span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"morphem_coverage"</span><span class="p">))</span>
+        <span class="o">+</span> <span class="s2">"&lt;h3&gt;Compute&lt;/h3&gt;"</span>
+        <span class="o">+</span> <span class="n">html_table</span><span class="p">(</span><span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"morphem_stage_summary"</span><span class="p">))</span>
+        <span class="o">+</span> <span class="n">html_table</span><span class="p">(</span><span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"morphem_runs"</span><span class="p">))</span>
+    <span class="p">)</span>
+    <span class="n">sections</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"MorphEm embeddings (separate pass)"</span><span class="p">,</span> <span class="n">body</span><span class="p">,</span> <span class="s2">"morphem"</span><span class="p">)]</span>
+    <span class="n">embedding</span> <span class="o">=</span> <span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"morphem_umap_embedding"</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">())</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">embedding</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+        <span class="n">info</span> <span class="o">=</span> <span class="n">wells</span>
+        <span class="k">if</span> <span class="n">info</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+            <span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">embedding</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"Metadata_"</span><span class="p">)]</span>
+            <span class="n">info</span> <span class="o">=</span> <span class="n">embedding</span><span class="p">[</span><span class="n">columns</span><span class="p">]</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="s2">"Metadata_Well"</span><span class="p">)</span>
+        <span class="n">payload</span> <span class="o">=</span> <span class="n">umap_payload</span><span class="p">(</span><span class="n">embedding</span><span class="p">,</span> <span class="n">info</span><span class="p">,</span> <span class="n">previews</span><span class="p">,</span> <span class="n">plate</span><span class="p">)</span>
+        <span class="n">umap</span> <span class="o">=</span> <span class="n">umap_block</span><span class="p">(</span>
+            <span class="n">payload</span><span class="p">,</span>
+            <span class="s2">"UMAP is fitted on the baseline (A) MorphEm well profiles and applied to the same-field baseline "</span>
+            <span class="s2">"(A_dense_subset) and to B and C. Judge fidelity with the metrics above, not the picture."</span><span class="p">,</span>
+            <span class="n">suffix</span><span class="o">=</span><span class="s2">"-morphem"</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">sections</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">(</span>
+                <span class="s2">"MorphEm interactive UMAP"</span><span class="p">,</span>
+                <span class="n">_figure</span><span class="p">(</span><span class="n">figs</span><span class="p">,</span> <span class="s2">"morphem_umap"</span><span class="p">,</span> <span class="s2">"Static UMAP (same data)"</span><span class="p">)</span> <span class="o">+</span> <span class="n">umap</span><span class="p">,</span>
+                <span class="s2">"morphem-umap"</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">sections</span></div>
+
+
+
+<div class="viewcode-block" id="build_report">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.reporting.build_report">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_report</span><span class="p">(</span>
+    <span class="n">config</span><span class="p">:</span> <span class="n">Config</span><span class="p">,</span>
+    <span class="n">paths</span><span class="p">:</span> <span class="n">DataPaths</span><span class="p">,</span>
+    <span class="n">results_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">benchmarks_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">out_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">run_ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Write ``index.html`` plus figures, previews and CSV downloads.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        config: Experiment configuration.</span>
+<span class="sd">        paths: Data layout (previews are read from the warehouse).</span>
+<span class="sd">        results_dir: Folder written by ``analysis.run_analysis``.</span>
+<span class="sd">        benchmarks_dir: Folder written by ``jump-bench benchmark``.</span>
+<span class="sd">        out_dir: Output folder (served as a static site).</span>
+<span class="sd">        run_ids: Run ids to cite in the report.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Path of the generated ``index.html``.</span>
+<span class="sd">    """</span>
+    <span class="n">out_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">figs</span> <span class="o">=</span> <span class="n">figures</span><span class="o">.</span><span class="n">build_figures</span><span class="p">(</span><span class="n">results_dir</span><span class="p">,</span> <span class="n">benchmarks_dir</span><span class="p">,</span> <span class="n">out_dir</span> <span class="o">/</span> <span class="s2">"figures"</span><span class="p">)</span>
+    <span class="n">data_dir</span> <span class="o">=</span> <span class="n">out_dir</span> <span class="o">/</span> <span class="s2">"data"</span>
+    <span class="n">data_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">tables</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">csv</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">results_dir</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"*.csv"</span><span class="p">))</span> <span class="o">+</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">benchmarks_dir</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"*.csv"</span><span class="p">)):</span>
+        <span class="n">tables</span><span class="p">[</span><span class="n">csv</span><span class="o">.</span><span class="n">stem</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">csv</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">csv</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_size</span> <span class="o">&lt;</span> <span class="mi">5_000_000</span><span class="p">:</span>  <span class="c1"># noqa: PLR2004</span>
+            <span class="n">shutil</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">csv</span><span class="p">,</span> <span class="n">data_dir</span> <span class="o">/</span> <span class="n">csv</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">plate</span> <span class="o">=</span> <span class="n">config</span><span class="p">[</span><span class="s2">"dataset"</span><span class="p">][</span><span class="s2">"plate"</span><span class="p">]</span>
+    <span class="n">wells</span> <span class="o">=</span> <span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"well_summary"</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">())</span>
+    <span class="n">embedding</span> <span class="o">=</span> <span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"umap_embedding"</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">())</span>
+    <span class="n">previews</span> <span class="o">=</span> <span class="n">copy_previews</span><span class="p">(</span>
+        <span class="n">paths</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">wells</span><span class="p">[</span><span class="s2">"Metadata_Well"</span><span class="p">])</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">wells</span><span class="o">.</span><span class="n">empty</span> <span class="k">else</span> <span class="p">[],</span> <span class="n">out_dir</span><span class="p">,</span> <span class="n">plate</span>
+    <span class="p">)</span>
+    <span class="n">payload</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">umap_payload</span><span class="p">(</span><span class="n">embedding</span><span class="p">,</span> <span class="n">wells</span><span class="p">,</span> <span class="n">previews</span><span class="p">,</span> <span class="n">plate</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">embedding</span><span class="o">.</span><span class="n">empty</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">wells</span><span class="o">.</span><span class="n">empty</span>
+        <span class="k">else</span> <span class="kc">None</span>
+    <span class="p">)</span>
+    <span class="n">decision</span> <span class="o">=</span> <span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"apr_decision"</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">())</span>
+    <span class="n">sections</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="n">title</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">body</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">anchor</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">sections</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s1">'&lt;h2 id="</span><span class="si">{</span><span class="n">anchor</span><span class="si">}</span><span class="s1">"&gt;</span><span class="si">{</span><span class="n">html</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">title</span><span class="p">)</span><span class="si">}</span><span class="s1">&lt;/h2&gt;</span><span class="se">\n</span><span class="si">{</span><span class="n">body</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+
+    <span class="n">status</span> <span class="o">=</span> <span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"field_status"</span><span class="p">)</span>
+    <span class="n">add</span><span class="p">(</span>
+        <span class="s2">"Decision on native APR feature development"</span><span class="p">,</span>
+        <span class="n">decision_text</span><span class="p">(</span><span class="n">decision</span><span class="p">,</span> <span class="n">config</span><span class="p">)</span> <span class="o">+</span> <span class="n">html_table</span><span class="p">(</span><span class="n">decision</span><span class="p">),</span>
+        <span class="s2">"decision"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">add</span><span class="p">(</span>
+        <span class="s2">"Dataset and method"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"&lt;p&gt;Plate &lt;code&gt;</span><span class="si">{</span><span class="n">html</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">plate</span><span class="p">)</span><span class="si">}</span><span class="s2">&lt;/code&gt; from &lt;code&gt;cpg0016-jump&lt;/code&gt; (JUMP-Target compound plate, 384 wells, 9 fields per well, 5 channels). "</span>
+        <span class="sa">f</span><span class="s2">"Runs: </span><span class="si">{</span><span class="n">html</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">run_ids</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="p">[]))</span><span class="si">}</span><span class="s2">. UMAP parameters: </span><span class="si">{</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">payload</span><span class="p">[</span><span class="s1">'parameters'</span><span class="p">])</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">payload</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'n/a'</span><span class="si">}</span><span class="s2">. "</span>
+        <span class="s2">"Conditions: &lt;b&gt;A&lt;/b&gt; dense image with automatic segmentation (baseline); &lt;b&gt;B&lt;/b&gt; APR-reconstructed image measured with A's masks; "</span>
+        <span class="s2">"&lt;b&gt;C&lt;/b&gt; APR-reconstructed image segmented again; &lt;b&gt;D&lt;/b&gt; published CellProfiler profile. "</span>
+        <span class="s2">"APR conditions with full features cover a preset subset of wells and sites; APR size and fidelity cover every field. "</span>
+        <span class="s2">"Reconstructed APR images and every APR comparison use the CPA-APR codec in CP-Anywhere (absolute error bound = tolerance).&lt;/p&gt;"</span><span class="p">,</span>
+        <span class="s2">"method"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">storage</span> <span class="o">=</span> <span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"storage"</span><span class="p">)</span>
+    <span class="n">add</span><span class="p">(</span>
+        <span class="s2">"APR storage and fidelity"</span><span class="p">,</span>
+        <span class="n">_figure</span><span class="p">(</span><span class="n">figs</span><span class="p">,</span> <span class="s2">"storage"</span><span class="p">,</span> <span class="s2">"Bytes per channel image by representation"</span><span class="p">)</span>
+        <span class="o">+</span> <span class="n">_figure</span><span class="p">(</span><span class="n">figs</span><span class="p">,</span> <span class="s2">"storage_by_channel"</span><span class="p">,</span> <span class="s2">"Lossless dense size divided by APR size"</span><span class="p">)</span>
+        <span class="o">+</span> <span class="n">_figure</span><span class="p">(</span><span class="n">figs</span><span class="p">,</span> <span class="s2">"fidelity"</span><span class="p">,</span> <span class="s2">"Reconstruction error against tolerance"</span><span class="p">)</span>
+        <span class="o">+</span> <span class="n">_figure</span><span class="p">(</span><span class="n">figs</span><span class="p">,</span> <span class="s2">"particles"</span><span class="p">,</span> <span class="s2">"Represented area by particle size"</span><span class="p">)</span>
+        <span class="o">+</span> <span class="s2">"&lt;h3&gt;Storage&lt;/h3&gt;"</span>
+        <span class="o">+</span> <span class="n">html_table</span><span class="p">(</span><span class="n">storage</span><span class="p">)</span>
+        <span class="o">+</span> <span class="s2">"&lt;h3&gt;Fidelity&lt;/h3&gt;"</span>
+        <span class="o">+</span> <span class="n">html_table</span><span class="p">(</span><span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"apr_fidelity_summary"</span><span class="p">))</span>
+        <span class="o">+</span> <span class="s2">"&lt;h3&gt;Channel images that APR empties&lt;/h3&gt;"</span>
+        <span class="o">+</span> <span class="s1">'&lt;p class="muted"&gt;The tolerance is an absolute intensity step, so dim or empty channels '</span>
+        <span class="s2">"(failed stains) fall below it and keep only a few particles. Collapsed means fewer particles "</span>
+        <span class="s2">"than 1</span><span class="si">% o</span><span class="s2">f the pixels.&lt;/p&gt;"</span>
+        <span class="o">+</span> <span class="n">html_table</span><span class="p">(</span><span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"apr_collapsed_images"</span><span class="p">))</span>
+        <span class="o">+</span> <span class="s2">"&lt;h3&gt;Storage by how crowded the field is&lt;/h3&gt;"</span>
+        <span class="o">+</span> <span class="s1">'&lt;p class="muted"&gt;Fields are grouped by the number of nuclei in the baseline segmentation. '</span>
+        <span class="s2">"The ratio is lossless dense bytes over APR bytes, summed over the five channels. "</span>
+        <span class="s2">"Exploratory: the decision uses the plate-wide ratio.&lt;/p&gt;"</span>
+        <span class="o">+</span> <span class="n">html_table</span><span class="p">(</span><span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"storage_by_density"</span><span class="p">)),</span>
+        <span class="s2">"apr"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">add</span><span class="p">(</span>
+        <span class="s2">"Image quality"</span><span class="p">,</span>
+        <span class="n">_figure</span><span class="p">(</span><span class="n">figs</span><span class="p">,</span> <span class="s2">"quality_shift"</span><span class="p">,</span> <span class="s2">"Quality metric change after APR"</span><span class="p">)</span>
+        <span class="o">+</span> <span class="n">html_table</span><span class="p">(</span><span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"quality_flags"</span><span class="p">))</span>
+        <span class="o">+</span> <span class="s2">"&lt;h3&gt;Quality metric shift&lt;/h3&gt;"</span>
+        <span class="o">+</span> <span class="n">html_table</span><span class="p">(</span><span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"quality_shift"</span><span class="p">)),</span>
+        <span class="s2">"quality"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">add</span><span class="p">(</span>
+        <span class="s2">"Segmentation"</span><span class="p">,</span>
+        <span class="n">html_table</span><span class="p">(</span><span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"segmentation_summary"</span><span class="p">))</span>
+        <span class="o">+</span> <span class="s2">"&lt;h3&gt;Agreement with dense segmentation&lt;/h3&gt;"</span>
+        <span class="o">+</span> <span class="n">html_table</span><span class="p">(</span><span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"segmentation_agreement"</span><span class="p">)),</span>
+        <span class="s2">"segmentation"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">add</span><span class="p">(</span>
+        <span class="s2">"Feature agreement and published CellProfiler comparison"</span><span class="p">,</span>
+        <span class="n">_figure</span><span class="p">(</span><span class="n">figs</span><span class="p">,</span> <span class="s2">"counts"</span><span class="p">,</span> <span class="s2">"Cell counts per well"</span><span class="p">)</span>
+        <span class="o">+</span> <span class="s2">"&lt;h3&gt;Cell counts against the published counts&lt;/h3&gt;"</span>
+        <span class="o">+</span> <span class="n">html_table</span><span class="p">(</span><span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"count_agreement"</span><span class="p">))</span>
+        <span class="o">+</span> <span class="n">_figure</span><span class="p">(</span><span class="n">figs</span><span class="p">,</span> <span class="s2">"agreement_family"</span><span class="p">,</span> <span class="s2">"Median Pearson by feature family"</span><span class="p">)</span>
+        <span class="o">+</span> <span class="n">_figure</span><span class="p">(</span><span class="n">figs</span><span class="p">,</span> <span class="s2">"agreement_channel"</span><span class="p">,</span> <span class="s2">"Median Pearson by channel"</span><span class="p">)</span>
+        <span class="o">+</span> <span class="n">html_table</span><span class="p">(</span><span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"agreement_summary"</span><span class="p">))</span>
+        <span class="o">+</span> <span class="s2">"&lt;h3&gt;Profile-level similarity agreement&lt;/h3&gt;"</span>
+        <span class="o">+</span> <span class="n">html_table</span><span class="p">(</span><span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"similarity_agreement"</span><span class="p">)),</span>
+        <span class="s2">"agreement"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">add</span><span class="p">(</span>
+        <span class="s2">"Replicate consistency and perturbation retrieval"</span><span class="p">,</span>
+        <span class="n">_figure</span><span class="p">(</span><span class="n">figs</span><span class="p">,</span> <span class="s2">"replicates"</span><span class="p">,</span> <span class="s2">"Median replicate correlation"</span><span class="p">)</span>
+        <span class="o">+</span> <span class="n">_figure</span><span class="p">(</span><span class="n">figs</span><span class="p">,</span> <span class="s2">"tradeoff"</span><span class="p">,</span> <span class="s2">"Compression against biological fidelity"</span><span class="p">)</span>
+        <span class="o">+</span> <span class="n">html_table</span><span class="p">(</span><span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"profile_metrics"</span><span class="p">))</span>
+        <span class="o">+</span> <span class="s2">"&lt;h3&gt;How large are the APR drops, given the noise?&lt;/h3&gt;"</span>
+        <span class="o">+</span> <span class="s1">'&lt;p class="muted"&gt;Drop = baseline minus APR condition on the same wells (positive means worse). '</span>
+        <span class="s2">"The interval comes from resampling the replicated perturbations 2,000 times, scoring both "</span>
+        <span class="s2">"profiles on each draw. mean AP here averages perturbation-level AP. A drop whose interval "</span>
+        <span class="s2">"includes 0 cannot be told apart from noise with this plate.&lt;/p&gt;"</span>
+        <span class="o">+</span> <span class="n">html_table</span><span class="p">(</span><span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"apr_paired_drops"</span><span class="p">))</span>
+        <span class="o">+</span> <span class="n">_degenerate_note</span><span class="p">(</span><span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"degenerate_features"</span><span class="p">)),</span>
+        <span class="s2">"biology"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">umap_html</span> <span class="o">=</span> <span class="s2">"&lt;p&gt;No embedding.&lt;/p&gt;"</span>
+    <span class="k">if</span> <span class="n">payload</span><span class="p">:</span>
+        <span class="n">umap_html</span> <span class="o">=</span> <span class="n">umap_block</span><span class="p">(</span>
+            <span class="n">payload</span><span class="p">,</span>
+            <span class="s2">"UMAP is fitted on baseline (A) profiles over the feature set shared with the published profiles. "</span>
+            <span class="s2">"B, C and the published profiles are transformed with the same fitted model. Squares are published profiles. "</span>
+            <span class="s2">"Judge fidelity with the metrics above, not the picture."</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="n">add</span><span class="p">(</span>
+        <span class="s2">"Interactive UMAP"</span><span class="p">,</span>
+        <span class="n">_figure</span><span class="p">(</span><span class="n">figs</span><span class="p">,</span> <span class="s2">"umap"</span><span class="p">,</span> <span class="s2">"Static UMAP (same data)"</span><span class="p">)</span> <span class="o">+</span> <span class="n">umap_html</span><span class="p">,</span>
+        <span class="s2">"umap"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">morphem_parts</span> <span class="o">=</span> <span class="n">morphem_sections</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">tables</span><span class="p">,</span> <span class="n">figs</span><span class="p">,</span> <span class="n">wells</span><span class="p">,</span> <span class="n">previews</span><span class="p">,</span> <span class="n">plate</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">title</span><span class="p">,</span> <span class="n">body</span><span class="p">,</span> <span class="n">anchor</span> <span class="ow">in</span> <span class="n">morphem_parts</span><span class="p">:</span>
+        <span class="n">add</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">body</span><span class="p">,</span> <span class="n">anchor</span><span class="p">)</span>
+    <span class="n">comparison_parts</span> <span class="o">=</span> <span class="n">comparison_sections</span><span class="p">(</span><span class="n">tables</span><span class="p">)</span>
+    <span class="n">plate_parts</span> <span class="o">=</span> <span class="n">plate_sections</span><span class="p">(</span><span class="n">tables</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">title</span><span class="p">,</span> <span class="n">body</span><span class="p">,</span> <span class="n">anchor</span> <span class="ow">in</span> <span class="p">[</span><span class="o">*</span><span class="n">comparison_parts</span><span class="p">,</span> <span class="o">*</span><span class="n">plate_parts</span><span class="p">]:</span>
+        <span class="n">add</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">body</span><span class="p">,</span> <span class="n">anchor</span><span class="p">)</span>
+    <span class="n">perf</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">_figure</span><span class="p">(</span><span class="n">figs</span><span class="p">,</span> <span class="s2">"stages"</span><span class="p">,</span> <span class="s2">"Compute time by stage"</span><span class="p">)</span>
+        <span class="o">+</span> <span class="n">_figure</span><span class="p">(</span><span class="n">figs</span><span class="p">,</span> <span class="s2">"scaling"</span><span class="p">,</span> <span class="s2">"Worker scaling"</span><span class="p">)</span>
+        <span class="o">+</span> <span class="n">_figure</span><span class="p">(</span><span class="n">figs</span><span class="p">,</span> <span class="s2">"storage_access"</span><span class="p">,</span> <span class="s2">"Read throughput by storage pattern"</span><span class="p">)</span>
+        <span class="o">+</span> <span class="n">_figure</span><span class="p">(</span><span class="n">figs</span><span class="p">,</span> <span class="s2">"image_size"</span><span class="p">,</span> <span class="s2">"Cost versus image size"</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">perf_tables</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"&lt;h3&gt;</span><span class="si">{</span><span class="n">html</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="si">}</span><span class="s2">&lt;/h3&gt;</span><span class="si">{</span><span class="n">html_table</span><span class="p">(</span><span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">))</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span>
+            <span class="s2">"stage_summary"</span><span class="p">,</span>
+            <span class="s2">"scaling"</span><span class="p">,</span>
+            <span class="s2">"representations"</span><span class="p">,</span>
+            <span class="s2">"storage"</span><span class="p">,</span>
+            <span class="s2">"image_size"</span><span class="p">,</span>
+            <span class="s2">"overhead"</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">tables</span> <span class="ow">and</span> <span class="n">name</span> <span class="o">!=</span> <span class="s2">"storage"</span>
+    <span class="p">)</span>
+    <span class="n">add</span><span class="p">(</span><span class="s2">"Performance"</span><span class="p">,</span> <span class="n">perf</span> <span class="o">+</span> <span class="n">perf_tables</span><span class="p">,</span> <span class="s2">"performance"</span><span class="p">)</span>
+    <span class="n">add</span><span class="p">(</span><span class="s2">"Feature coverage"</span><span class="p">,</span> <span class="n">html_table</span><span class="p">(</span><span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"feature_coverage"</span><span class="p">)),</span> <span class="s2">"coverage"</span><span class="p">)</span>
+    <span class="n">failures</span> <span class="o">=</span> <span class="n">tables</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"failures"</span><span class="p">)</span>
+    <span class="n">status_text</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"&lt;p&gt;Field status: </span><span class="si">{</span><span class="n">html</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">status</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nb">isinstance</span><span class="p">(</span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">status</span><span class="p">))</span><span class="si">}</span><span class="s2">&lt;/p&gt;"</span>
+        <span class="k">if</span> <span class="n">status</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="k">else</span> <span class="s2">""</span>
+    <span class="p">)</span>
+    <span class="n">add</span><span class="p">(</span><span class="s2">"Failures"</span><span class="p">,</span> <span class="n">status_text</span> <span class="o">+</span> <span class="n">html_table</span><span class="p">(</span><span class="n">failures</span><span class="p">),</span> <span class="s2">"failures"</span><span class="p">)</span>
+    <span class="n">downloads</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s1">'&lt;li&gt;&lt;a href="data/</span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">"&gt;</span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">&lt;/a&gt;&lt;/li&gt;'</span>
+        <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">data_dir</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"*.csv"</span><span class="p">))</span>
+    <span class="p">)</span>
+    <span class="n">add</span><span class="p">(</span>
+        <span class="s2">"Downloads and warehouse"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"&lt;p&gt;The DuckDB warehouse and Parquet tables live outside Git; see &lt;code&gt;docs/src/experiment-plan.md&lt;/code&gt;.&lt;/p&gt;&lt;ul&gt;</span><span class="si">{</span><span class="n">downloads</span><span class="si">}</span><span class="s2">&lt;/ul&gt;"</span><span class="p">,</span>
+        <span class="s2">"downloads"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">nav</span> <span class="o">=</span> <span class="s2">" | "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s1">'&lt;a href="#</span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s1">"&gt;</span><span class="si">{</span><span class="n">t</span><span class="si">}</span><span class="s1">&lt;/a&gt;'</span>
+        <span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">a</span> <span class="ow">in</span> <span class="p">[</span>
+            <span class="p">(</span><span class="s2">"Decision"</span><span class="p">,</span> <span class="s2">"decision"</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"Method"</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"APR"</span><span class="p">,</span> <span class="s2">"apr"</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"Quality"</span><span class="p">,</span> <span class="s2">"quality"</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"Segmentation"</span><span class="p">,</span> <span class="s2">"segmentation"</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"Agreement"</span><span class="p">,</span> <span class="s2">"agreement"</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"Biology"</span><span class="p">,</span> <span class="s2">"biology"</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"UMAP"</span><span class="p">,</span> <span class="s2">"umap"</span><span class="p">),</span>
+            <span class="o">*</span><span class="p">([(</span><span class="s2">"MorphEm"</span><span class="p">,</span> <span class="s2">"morphem"</span><span class="p">)]</span> <span class="k">if</span> <span class="n">morphem_parts</span> <span class="k">else</span> <span class="p">[]),</span>
+            <span class="o">*</span><span class="p">([(</span><span class="s2">"Run comparison"</span><span class="p">,</span> <span class="s2">"comparison"</span><span class="p">)]</span> <span class="k">if</span> <span class="n">comparison_parts</span> <span class="k">else</span> <span class="p">[]),</span>
+            <span class="o">*</span><span class="p">([(</span><span class="s2">"Second plate"</span><span class="p">,</span> <span class="s2">"plates"</span><span class="p">)]</span> <span class="k">if</span> <span class="n">plate_parts</span> <span class="k">else</span> <span class="p">[]),</span>
+            <span class="p">(</span><span class="s2">"Performance"</span><span class="p">,</span> <span class="s2">"performance"</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"Coverage"</span><span class="p">,</span> <span class="s2">"coverage"</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"Failures"</span><span class="p">,</span> <span class="s2">"failures"</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"Downloads"</span><span class="p">,</span> <span class="s2">"downloads"</span><span class="p">),</span>
+        <span class="p">]</span>
+    <span class="p">)</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'&lt;!doctype html&gt;&lt;html lang="en"&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;title&gt;JUMP CP-Anywhere and APR benchmark&lt;/title&gt;&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;&lt;style&gt;</span><span class="si">{</span><span class="n">STYLE</span><span class="si">}</span><span class="s1">&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;h1&gt;JUMP plate: CP-Anywhere profiling and APR evaluation&lt;/h1&gt;&lt;p&gt;</span><span class="si">{</span><span class="n">nav</span><span class="si">}</span><span class="s1">&lt;/p&gt;</span><span class="si">{</span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">sections</span><span class="p">)</span><span class="si">}</span><span class="s1">&lt;/body&gt;&lt;/html&gt;'</span>
+    <span class="n">target</span> <span class="o">=</span> <span class="n">out_dir</span> <span class="o">/</span> <span class="s2">"index.html"</span>
+    <span class="n">target</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">page</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+    <span class="p">(</span><span class="n">out_dir</span> <span class="o">/</span> <span class="s2">".nojekyll"</span><span class="p">)</span><span class="o">.</span><span class="n">touch</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">target</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2024, DBMI Community.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__center">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.0.4.
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

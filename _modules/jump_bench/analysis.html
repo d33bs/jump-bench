@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>jump_bench.analysis &#8212; jump-bench  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=5e84cc63" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/jump_bench/analysis';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">jump-bench</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../experiment-plan.html">
+    JUMP: CP-Anywhere Profiling and APR Evaluation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../two-plates.html">
+    Plate 1 and plate 2 side by side
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../morphem.html">
+    MorphEm embeddings
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python-api.html">
+    Python API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/d33bs/jump-bench" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../experiment-plan.html">
+    JUMP: CP-Anywhere Profiling and APR Evaluation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../two-plates.html">
+    Plate 1 and plate 2 side by side
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../morphem.html">
+    MorphEm embeddings
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python-api.html">
+    Python API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/d33bs/jump-bench" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">jump_bench.analysis</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for jump_bench.analysis</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Profile building, comparison with published profiles, and embeddings."""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">jump_bench</span><span class="w"> </span><span class="kn">import</span> <span class="n">evaluation</span><span class="p">,</span> <span class="n">profiles</span><span class="p">,</span> <span class="n">reference</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">jump_bench.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">Config</span><span class="p">,</span> <span class="n">DataPaths</span>
+
+<span class="n">META</span> <span class="o">=</span> <span class="s2">"Metadata_"</span>
+<span class="n">PUBLISHED</span> <span class="o">=</span> <span class="s2">"D_published"</span>
+<span class="n">SELECTION_OPERATIONS</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"variance_threshold"</span><span class="p">,</span>
+    <span class="s2">"drop_na_columns"</span><span class="p">,</span>
+    <span class="s2">"correlation_threshold"</span><span class="p">,</span>
+    <span class="s2">"blocklist"</span><span class="p">,</span>
+<span class="p">]</span>
+<span class="n">OPERATIONS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"mean"</span><span class="p">,</span> <span class="s2">"median"</span><span class="p">)</span>
+<span class="n">HIGH_PEARSON</span> <span class="o">=</span> <span class="mf">0.9</span>  <span class="c1"># a feature "agrees" when its well-level Pearson exceeds this</span>
+
+
+<div class="viewcode-block" id="profile_dir">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.analysis.profile_dir">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">profile_dir</span><span class="p">(</span><span class="n">paths</span><span class="p">:</span> <span class="n">DataPaths</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Directory of well-level profile tables."""</span>
+    <span class="n">folder</span> <span class="o">=</span> <span class="n">paths</span><span class="o">.</span><span class="n">warehouse</span> <span class="o">/</span> <span class="s2">"profiles"</span>
+    <span class="n">folder</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">folder</span></div>
+
+
+
+<div class="viewcode-block" id="load_published">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.analysis.load_published">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_published</span><span class="p">(</span>
+    <span class="n">config</span><span class="p">:</span> <span class="n">Config</span><span class="p">,</span> <span class="n">paths</span><span class="p">:</span> <span class="n">DataPaths</span><span class="p">,</span> <span class="n">wells_meta</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Published CellProfiler well profile in the same layout as ours."""</span>
+    <span class="n">frame</span> <span class="o">=</span> <span class="n">reference</span><span class="o">.</span><span class="n">published_profiles</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">paths</span><span class="p">)</span>
+    <span class="n">frame</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"Metadata_Well"</span><span class="p">:</span> <span class="s2">"Metadata_Well"</span><span class="p">})</span>
+    <span class="n">feature_columns</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">frame</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">c</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">META</span><span class="p">)]</span>
+    <span class="n">frame</span> <span class="o">=</span> <span class="n">frame</span><span class="p">[[</span><span class="s2">"Metadata_Well"</span><span class="p">,</span> <span class="o">*</span><span class="n">feature_columns</span><span class="p">]]</span>
+    <span class="n">count_source</span> <span class="o">=</span> <span class="n">reference</span><span class="o">.</span><span class="n">published_image_counts</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">paths</span><span class="p">)[</span>
+        <span class="p">[</span><span class="s2">"Metadata_Well"</span><span class="p">,</span> <span class="s2">"Metadata_Count_Cells"</span><span class="p">]</span>
+    <span class="p">]</span>
+    <span class="n">frame</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">count_source</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">"Metadata_Well"</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
+    <span class="n">ordered</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Metadata_Well"</span><span class="p">,</span> <span class="s2">"Metadata_Count_Cells"</span><span class="p">,</span> <span class="o">*</span><span class="n">feature_columns</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">profiles</span><span class="o">.</span><span class="n">attach_metadata</span><span class="p">(</span>
+        <span class="n">frame</span><span class="p">[</span><span class="n">ordered</span><span class="p">],</span> <span class="n">wells_meta</span><span class="p">,</span> <span class="n">config</span><span class="p">[</span><span class="s2">"dataset"</span><span class="p">][</span><span class="s2">"plate"</span><span class="p">]</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="build_raw_profiles">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.analysis.build_raw_profiles">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_raw_profiles</span><span class="p">(</span>
+    <span class="n">config</span><span class="p">:</span> <span class="n">Config</span><span class="p">,</span>
+    <span class="n">paths</span><span class="p">:</span> <span class="n">DataPaths</span><span class="p">,</span>
+    <span class="n">wells_meta</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">workers</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">image_ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">apr_fields</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">flagged</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(),</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Aggregate every condition with each operation and save them.</span>
+
+<span class="sd">    Besides the conditions, two views of the baseline are built:</span>
+<span class="sd">    ``A_dense_subset`` (only the fields that also have APR conditions, for matched</span>
+<span class="sd">    comparisons) and ``A_dense_unflagged`` (flagged fields left out, to show what</span>
+<span class="sd">    exclusions change). The published profile is stored under ``mean`` only.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        ``{operation: {condition: profile}}``.</span>
+<span class="sd">    """</span>
+    <span class="n">plate</span> <span class="o">=</span> <span class="n">config</span><span class="p">[</span><span class="s2">"dataset"</span><span class="p">][</span><span class="s2">"plate"</span><span class="p">]</span>
+    <span class="n">wells</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">wells_meta</span><span class="p">[</span><span class="s2">"well"</span><span class="p">])</span>
+    <span class="n">not_subset</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">image_ids</span> <span class="k">if</span> <span class="n">i</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">apr_fields</span><span class="p">)</span>
+    <span class="n">views</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">c</span><span class="p">:</span> <span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="nb">frozenset</span><span class="p">())</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">profiles</span><span class="o">.</span><span class="n">condition_ids</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+    <span class="p">}</span>
+    <span class="n">views</span><span class="p">[</span><span class="s2">"A_dense_subset"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">profiles</span><span class="o">.</span><span class="n">BASELINE</span><span class="p">,</span> <span class="n">not_subset</span><span class="p">)</span>
+    <span class="n">views</span><span class="p">[</span><span class="s2">"A_dense_unflagged"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">profiles</span><span class="o">.</span><span class="n">BASELINE</span><span class="p">,</span> <span class="n">flagged</span><span class="p">)</span>
+    <span class="n">out</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">folder</span> <span class="o">=</span> <span class="n">profile_dir</span><span class="p">(</span><span class="n">paths</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">operation</span> <span class="ow">in</span> <span class="n">OPERATIONS</span><span class="p">:</span>
+        <span class="n">out</span><span class="p">[</span><span class="n">operation</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="p">(</span><span class="n">condition</span><span class="p">,</span> <span class="n">excluded</span><span class="p">)</span> <span class="ow">in</span> <span class="n">views</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">frame</span> <span class="o">=</span> <span class="n">profiles</span><span class="o">.</span><span class="n">aggregate_condition</span><span class="p">(</span>
+                <span class="n">config</span><span class="p">,</span>
+                <span class="n">paths</span><span class="p">,</span>
+                <span class="n">condition</span><span class="p">,</span>
+                <span class="n">wells</span><span class="p">,</span>
+                <span class="n">operation</span><span class="p">,</span>
+                <span class="n">workers</span><span class="o">=</span><span class="n">workers</span><span class="p">,</span>
+                <span class="n">exclude_images</span><span class="o">=</span><span class="n">excluded</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">frame</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">frame</span> <span class="o">=</span> <span class="n">profiles</span><span class="o">.</span><span class="n">attach_metadata</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">wells_meta</span><span class="p">,</span> <span class="n">plate</span><span class="p">)</span>
+            <span class="n">frame</span><span class="o">.</span><span class="n">to_parquet</span><span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"raw_</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">operation</span><span class="si">}</span><span class="s2">.parquet"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+            <span class="n">out</span><span class="p">[</span><span class="n">operation</span><span class="p">][</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">frame</span>
+    <span class="n">published</span> <span class="o">=</span> <span class="n">load_published</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">paths</span><span class="p">,</span> <span class="n">wells_meta</span><span class="p">)</span>
+    <span class="n">published</span><span class="o">.</span><span class="n">to_parquet</span><span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"raw_</span><span class="si">{</span><span class="n">PUBLISHED</span><span class="si">}</span><span class="s2">_mean.parquet"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">out</span><span class="p">[</span><span class="s2">"mean"</span><span class="p">][</span><span class="n">PUBLISHED</span><span class="p">]</span> <span class="o">=</span> <span class="n">published</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<div class="viewcode-block" id="shared_columns">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.analysis.shared_columns">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">shared_columns</span><span class="p">(</span><span class="n">frames</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">],</span> <span class="n">names</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Feature columns present in every named profile."""</span>
+    <span class="n">sets</span> <span class="o">=</span> <span class="p">[</span><span class="nb">set</span><span class="p">(</span><span class="n">profiles</span><span class="o">.</span><span class="n">feature_columns</span><span class="p">(</span><span class="n">frames</span><span class="p">[</span><span class="n">n</span><span class="p">]))</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">names</span><span class="p">]</span>
+    <span class="n">common</span> <span class="o">=</span> <span class="nb">set</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="o">*</span><span class="n">sets</span><span class="p">)</span> <span class="k">if</span> <span class="n">sets</span> <span class="k">else</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">first</span> <span class="o">=</span> <span class="n">profiles</span><span class="o">.</span><span class="n">feature_columns</span><span class="p">(</span><span class="n">frames</span><span class="p">[</span><span class="n">names</span><span class="p">[</span><span class="mi">0</span><span class="p">]])</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">first</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">common</span><span class="p">]</span></div>
+
+
+
+<div class="viewcode-block" id="choose_operation">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.analysis.choose_operation">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">choose_operation</span><span class="p">(</span>
+    <span class="n">raw</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]],</span> <span class="n">baseline</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">profiles</span><span class="o">.</span><span class="n">BASELINE</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Pick the aggregation (mean or median) that best matches the published profile.</span>
+
+<span class="sd">    The published profiles are mean-aggregated. This compares the baseline's</span>
+<span class="sd">    mean and median profiles with them on shared features and reports the</span>
+<span class="sd">    median feature correlation for each.</span>
+<span class="sd">    """</span>
+    <span class="n">published</span> <span class="o">=</span> <span class="n">raw</span><span class="p">[</span><span class="s2">"mean"</span><span class="p">][</span><span class="n">PUBLISHED</span><span class="p">]</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">operation</span> <span class="ow">in</span> <span class="n">OPERATIONS</span><span class="p">:</span>
+        <span class="n">ours</span> <span class="o">=</span> <span class="n">raw</span><span class="p">[</span><span class="n">operation</span><span class="p">][</span><span class="n">baseline</span><span class="p">]</span>
+        <span class="n">columns</span> <span class="o">=</span> <span class="n">shared_columns</span><span class="p">({</span><span class="s2">"a"</span><span class="p">:</span> <span class="n">ours</span><span class="p">,</span> <span class="s2">"d"</span><span class="p">:</span> <span class="n">published</span><span class="p">},</span> <span class="p">[</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"d"</span><span class="p">])</span>
+        <span class="n">agreement</span> <span class="o">=</span> <span class="n">evaluation</span><span class="o">.</span><span class="n">feature_agreement</span><span class="p">(</span><span class="n">ours</span><span class="p">,</span> <span class="n">published</span><span class="p">,</span> <span class="n">columns</span><span class="p">)</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"operation"</span><span class="p">:</span> <span class="n">operation</span><span class="p">,</span>
+                <span class="s2">"n_shared_features"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">columns</span><span class="p">),</span>
+                <span class="s2">"median_pearson"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">agreement</span><span class="p">[</span><span class="s2">"pearson"</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">()),</span>
+                <span class="s2">"median_spearman"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">agreement</span><span class="p">[</span><span class="s2">"spearman"</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">()),</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+    <span class="n">table</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+    <span class="n">best</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span>
+        <span class="n">table</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"median_pearson"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)[</span><span class="s2">"operation"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">best</span><span class="p">,</span> <span class="n">table</span></div>
+
+
+
+<div class="viewcode-block" id="process_profiles">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.analysis.process_profiles">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">process_profiles</span><span class="p">(</span>
+    <span class="n">config</span><span class="p">:</span> <span class="n">Config</span><span class="p">,</span>
+    <span class="n">raw</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">],</span>
+    <span class="n">paths</span><span class="p">:</span> <span class="n">DataPaths</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Normalize, select features and save every processed profile.</span>
+
+<span class="sd">    Baseline-fitted: conditions A, B and C use one transformation fitted on the</span>
+<span class="sd">    baseline's negative controls, and one feature set selected on the baseline.</span>
+<span class="sd">    Own-fitted: each pipeline, including the published one, is normalized and</span>
+<span class="sd">    selected on its own controls for the full-feature-set comparison.</span>
+<span class="sd">    """</span>
+    <span class="n">control</span> <span class="o">=</span> <span class="n">config</span><span class="p">[</span><span class="s2">"dataset"</span><span class="p">][</span><span class="s2">"negative_control_jcp"</span><span class="p">]</span>
+    <span class="n">folder</span> <span class="o">=</span> <span class="n">profile_dir</span><span class="p">(</span><span class="n">paths</span><span class="p">)</span>
+    <span class="n">ours</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">raw</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="o">!=</span> <span class="n">PUBLISHED</span><span class="p">}</span>
+    <span class="n">own_columns</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">profiles</span><span class="o">.</span><span class="n">drop_unusable</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">frame</span> <span class="ow">in</span> <span class="n">ours</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+    <span class="n">common</span> <span class="o">=</span> <span class="n">shared_columns</span><span class="p">(</span><span class="n">own_columns</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">own_columns</span><span class="p">))</span>
+    <span class="n">trimmed</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">name</span><span class="p">:</span> <span class="n">frame</span><span class="p">[</span>
+            <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">frame</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">META</span><span class="p">)</span> <span class="ow">or</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">set</span><span class="p">(</span><span class="n">common</span><span class="p">)]</span>
+        <span class="p">]</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">frame</span> <span class="ow">in</span> <span class="n">own_columns</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+    <span class="p">}</span>
+    <span class="n">fitted</span> <span class="o">=</span> <span class="n">profiles</span><span class="o">.</span><span class="n">normalize_to_baseline</span><span class="p">(</span><span class="n">trimmed</span><span class="p">,</span> <span class="n">profiles</span><span class="o">.</span><span class="n">BASELINE</span><span class="p">,</span> <span class="n">control</span><span class="p">)</span>
+    <span class="n">selected_base</span> <span class="o">=</span> <span class="n">profiles</span><span class="o">.</span><span class="n">select_features</span><span class="p">(</span>
+        <span class="n">fitted</span><span class="p">[</span><span class="n">profiles</span><span class="o">.</span><span class="n">BASELINE</span><span class="p">],</span> <span class="nb">list</span><span class="p">(</span><span class="n">SELECTION_OPERATIONS</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">selected_columns</span> <span class="o">=</span> <span class="n">profiles</span><span class="o">.</span><span class="n">feature_columns</span><span class="p">(</span><span class="n">selected_base</span><span class="p">)</span>
+    <span class="n">result</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"degenerate_features"</span><span class="p">:</span> <span class="n">profiles</span><span class="o">.</span><span class="n">degenerate_features</span><span class="p">(</span>
+            <span class="n">trimmed</span><span class="p">[</span><span class="n">profiles</span><span class="o">.</span><span class="n">BASELINE</span><span class="p">],</span> <span class="n">control</span>
+        <span class="p">),</span>
+        <span class="s2">"selected_columns"</span><span class="p">:</span> <span class="n">selected_columns</span><span class="p">,</span>
+        <span class="s2">"baseline_fitted"</span><span class="p">:</span> <span class="p">{},</span>
+        <span class="s2">"own_fitted"</span><span class="p">:</span> <span class="p">{},</span>
+        <span class="s2">"own_selected"</span><span class="p">:</span> <span class="p">{},</span>
+    <span class="p">}</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">frame</span> <span class="ow">in</span> <span class="n">fitted</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">frame</span><span class="o">.</span><span class="n">to_parquet</span><span class="p">(</span>
+            <span class="n">folder</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"normalized_baseline_fit_</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.parquet"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span>
+        <span class="p">)</span>
+        <span class="n">keep</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">frame</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">META</span><span class="p">)]</span> <span class="o">+</span> <span class="n">selected_columns</span>
+        <span class="n">subset</span> <span class="o">=</span> <span class="n">frame</span><span class="p">[</span><span class="n">keep</span><span class="p">]</span>
+        <span class="n">subset</span><span class="o">.</span><span class="n">to_parquet</span><span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"selected_baseline_fit_</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.parquet"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">result</span><span class="p">[</span><span class="s2">"baseline_fitted"</span><span class="p">][</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">subset</span>
+    <span class="n">published_clean</span> <span class="o">=</span> <span class="n">profiles</span><span class="o">.</span><span class="n">drop_unusable</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="n">PUBLISHED</span><span class="p">])</span>
+    <span class="n">own</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">name</span><span class="p">:</span> <span class="n">profiles</span><span class="o">.</span><span class="n">normalize_own</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">control</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">frame</span> <span class="ow">in</span> <span class="p">{</span><span class="o">**</span><span class="n">own_columns</span><span class="p">,</span> <span class="n">PUBLISHED</span><span class="p">:</span> <span class="n">published_clean</span><span class="p">}</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+    <span class="p">}</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">frame</span> <span class="ow">in</span> <span class="n">own</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">frame</span><span class="o">.</span><span class="n">to_parquet</span><span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"normalized_own_fit_</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.parquet"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">selected</span> <span class="o">=</span> <span class="n">profiles</span><span class="o">.</span><span class="n">select_features</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">SELECTION_OPERATIONS</span><span class="p">))</span>
+        <span class="n">selected</span><span class="o">.</span><span class="n">to_parquet</span><span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"selected_own_fit_</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.parquet"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">result</span><span class="p">[</span><span class="s2">"own_fitted"</span><span class="p">][</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">frame</span>
+        <span class="n">result</span><span class="p">[</span><span class="s2">"own_selected"</span><span class="p">][</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">selected</span>
+    <span class="n">shared_with_published</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">c</span>
+        <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">selected_columns</span>
+        <span class="k">if</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">set</span><span class="p">(</span><span class="n">profiles</span><span class="o">.</span><span class="n">feature_columns</span><span class="p">(</span><span class="n">own</span><span class="p">[</span><span class="n">PUBLISHED</span><span class="p">]))</span>
+    <span class="p">]</span>
+    <span class="n">result</span><span class="p">[</span><span class="s2">"shared_with_published"</span><span class="p">]</span> <span class="o">=</span> <span class="n">shared_with_published</span>
+    <span class="n">result</span><span class="p">[</span><span class="s2">"published_shared"</span><span class="p">]</span> <span class="o">=</span> <span class="n">own</span><span class="p">[</span><span class="n">PUBLISHED</span><span class="p">][</span>
+        <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">own</span><span class="p">[</span><span class="n">PUBLISHED</span><span class="p">]</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">META</span><span class="p">)]</span>
+        <span class="o">+</span> <span class="n">shared_with_published</span>
+    <span class="p">]</span>
+    <span class="n">result</span><span class="p">[</span><span class="s2">"published_shared"</span><span class="p">]</span><span class="o">.</span><span class="n">to_parquet</span><span class="p">(</span>
+        <span class="n">folder</span> <span class="o">/</span> <span class="s2">"shared_published_own_fit.parquet"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">result</span></div>
+
+
+
+<div class="viewcode-block" id="evaluate_frame">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.analysis.evaluate_frame">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">evaluate_frame</span><span class="p">(</span>
+    <span class="n">frame</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">columns</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">pipeline_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">feature_set</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">control</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Replicate, retrieval and control metrics of one well-level profile table.</span>
+
+<span class="sd">    Returns the metrics row and the per-perturbation table (None without replicates).</span>
+<span class="sd">    """</span>
+    <span class="n">mask</span> <span class="o">=</span> <span class="p">(</span><span class="n">frame</span><span class="p">[</span><span class="s2">"Metadata_JCP2022"</span><span class="p">]</span> <span class="o">==</span> <span class="n">control</span><span class="p">)</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+    <span class="n">replicate</span> <span class="o">=</span> <span class="n">evaluation</span><span class="o">.</span><span class="n">replicate_consistency</span><span class="p">(</span>
+        <span class="n">frame</span><span class="p">,</span> <span class="n">columns</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span> <span class="n">exclude</span><span class="o">=</span><span class="p">{</span><span class="n">control</span><span class="p">}</span>
+    <span class="p">)</span>
+    <span class="n">positives</span> <span class="o">=</span> <span class="n">evaluation</span><span class="o">.</span><span class="n">same_label_matrix</span><span class="p">(</span><span class="n">frame</span><span class="p">[</span><span class="s2">"Metadata_JCP2022"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">())</span>
+    <span class="n">positives</span> <span class="o">&amp;=</span> <span class="o">~</span><span class="p">(</span><span class="n">mask</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">|</span> <span class="n">mask</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:])</span>
+    <span class="n">ap</span><span class="p">,</span> <span class="n">ap_p</span><span class="p">,</span> <span class="n">ap_each</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([]))</span>
+    <span class="k">if</span> <span class="n">positives</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+        <span class="n">ap</span><span class="p">,</span> <span class="n">ap_p</span><span class="p">,</span> <span class="n">ap_each</span> <span class="o">=</span> <span class="n">evaluation</span><span class="o">.</span><span class="n">mean_average_precision</span><span class="p">(</span>
+            <span class="n">frame</span><span class="p">,</span> <span class="n">columns</span><span class="p">,</span> <span class="n">positives</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span> <span class="n">n_permutations</span><span class="o">=</span><span class="mi">500</span>
+        <span class="p">)</span>
+    <span class="n">targets</span> <span class="o">=</span> <span class="n">evaluation</span><span class="o">.</span><span class="n">shared_target_matrix</span><span class="p">(</span><span class="n">frame</span><span class="p">[</span><span class="s2">"Metadata_target_list"</span><span class="p">])</span>
+    <span class="n">target_ap</span><span class="p">,</span> <span class="n">target_p</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">evaluation</span><span class="o">.</span><span class="n">mean_average_precision</span><span class="p">(</span>
+            <span class="n">frame</span><span class="p">,</span> <span class="n">columns</span><span class="p">,</span> <span class="n">targets</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span> <span class="n">n_permutations</span><span class="o">=</span><span class="mi">200</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">targets</span><span class="o">.</span><span class="n">any</span><span class="p">()</span>
+        <span class="k">else</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([]))</span>
+    <span class="p">)</span>
+    <span class="n">separation</span> <span class="o">=</span> <span class="n">evaluation</span><span class="o">.</span><span class="n">control_separation</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">columns</span><span class="p">,</span> <span class="n">mask</span><span class="p">)</span>
+    <span class="n">spatial</span> <span class="o">=</span> <span class="n">evaluation</span><span class="o">.</span><span class="n">spatial_effects</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">columns</span><span class="p">)</span>
+    <span class="n">interval</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">evaluation</span><span class="o">.</span><span class="n">bootstrap_interval</span><span class="p">(</span>
+            <span class="n">replicate</span><span class="o">.</span><span class="n">per_perturbation</span><span class="p">[</span><span class="s2">"median_correlation"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">replicate</span><span class="o">.</span><span class="n">n_perturbations</span>
+        <span class="k">else</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">ap_interval</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">evaluation</span><span class="o">.</span><span class="n">bootstrap_interval</span><span class="p">(</span><span class="n">ap_each</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">ap_each</span><span class="p">)],</span> <span class="n">statistic</span><span class="o">=</span><span class="s2">"mean"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">ap_each</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">()</span>
+        <span class="k">else</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">row</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"pipeline"</span><span class="p">:</span> <span class="n">pipeline_name</span><span class="p">,</span>
+        <span class="s2">"feature_set"</span><span class="p">:</span> <span class="n">feature_set</span><span class="p">,</span>
+        <span class="s2">"n_features"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">columns</span><span class="p">),</span>
+        <span class="s2">"n_wells"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">frame</span><span class="p">),</span>
+        <span class="s2">"n_replicated_perturbations"</span><span class="p">:</span> <span class="n">replicate</span><span class="o">.</span><span class="n">n_perturbations</span><span class="p">,</span>
+        <span class="s2">"median_replicate_correlation"</span><span class="p">:</span> <span class="n">replicate</span><span class="o">.</span><span class="n">median_replicate_correlation</span><span class="p">,</span>
+        <span class="s2">"median_replicate_correlation_ci_low"</span><span class="p">:</span> <span class="n">interval</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+        <span class="s2">"median_replicate_correlation_ci_high"</span><span class="p">:</span> <span class="n">interval</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+        <span class="s2">"null_threshold"</span><span class="p">:</span> <span class="n">replicate</span><span class="o">.</span><span class="n">null_threshold</span><span class="p">,</span>
+        <span class="s2">"percent_replicating"</span><span class="p">:</span> <span class="n">replicate</span><span class="o">.</span><span class="n">percent_replicating</span><span class="p">,</span>
+        <span class="s2">"replicate_map"</span><span class="p">:</span> <span class="n">ap</span><span class="p">,</span>
+        <span class="s2">"replicate_map_p"</span><span class="p">:</span> <span class="n">ap_p</span><span class="p">,</span>
+        <span class="s2">"replicate_map_ci_low"</span><span class="p">:</span> <span class="n">ap_interval</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+        <span class="s2">"replicate_map_ci_high"</span><span class="p">:</span> <span class="n">ap_interval</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+        <span class="s2">"target_map"</span><span class="p">:</span> <span class="n">target_ap</span><span class="p">,</span>
+        <span class="s2">"target_map_p"</span><span class="p">:</span> <span class="n">target_p</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">separation</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">spatial</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="n">table</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">replicate</span><span class="o">.</span><span class="n">n_perturbations</span><span class="p">:</span>
+        <span class="n">table</span> <span class="o">=</span> <span class="n">replicate</span><span class="o">.</span><span class="n">per_perturbation</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="n">table</span><span class="p">[</span><span class="s2">"mean_ap"</span><span class="p">]</span> <span class="o">=</span> <span class="n">table</span><span class="p">[</span><span class="s2">"perturbation"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span>
+            <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">ap_each</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">frame</span><span class="p">[</span><span class="s2">"Metadata_JCP2022"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">())</span>
+            <span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+        <span class="p">)</span>
+        <span class="n">table</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"feature_set"</span><span class="p">,</span> <span class="n">feature_set</span><span class="p">)</span>
+        <span class="n">table</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"pipeline"</span><span class="p">,</span> <span class="n">pipeline_name</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">row</span><span class="p">,</span> <span class="n">table</span></div>
+
+
+
+<div class="viewcode-block" id="evaluate_profiles">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.analysis.evaluate_profiles">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">evaluate_profiles</span><span class="p">(</span>
+    <span class="n">config</span><span class="p">:</span> <span class="n">Config</span><span class="p">,</span>
+    <span class="n">processed</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+    <span class="n">raw</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">],</span>
+    <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Metrics for every pipeline and feature set.</span>
+
+<span class="sd">    Feature sets: ``shared`` (baseline-selected features also in the published</span>
+<span class="sd">    profile), ``baseline_selected`` (baseline-selected features), ``own_full``</span>
+<span class="sd">    (each pipeline's own selected features).</span>
+<span class="sd">    """</span>
+    <span class="n">control</span> <span class="o">=</span> <span class="n">config</span><span class="p">[</span><span class="s2">"dataset"</span><span class="p">][</span><span class="s2">"negative_control_jcp"</span><span class="p">]</span>
+    <span class="n">rows</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">per_perturbation</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span>
+        <span class="n">frame</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">columns</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">pipeline_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">feature_set</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">row</span><span class="p">,</span> <span class="n">table</span> <span class="o">=</span> <span class="n">evaluate_frame</span><span class="p">(</span>
+            <span class="n">frame</span><span class="p">,</span> <span class="n">columns</span><span class="p">,</span> <span class="n">pipeline_name</span><span class="p">,</span> <span class="n">feature_set</span><span class="p">,</span> <span class="n">control</span><span class="p">,</span> <span class="n">seed</span>
+        <span class="p">)</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">table</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">per_perturbation</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">table</span><span class="p">)</span>
+
+    <span class="n">shared</span> <span class="o">=</span> <span class="n">processed</span><span class="p">[</span><span class="s2">"shared_with_published"</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">frame</span> <span class="ow">in</span> <span class="n">processed</span><span class="p">[</span><span class="s2">"baseline_fitted"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">columns</span> <span class="o">=</span> <span class="n">profiles</span><span class="o">.</span><span class="n">feature_columns</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span>
+        <span class="n">run</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">columns</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="s2">"baseline_selected"</span><span class="p">)</span>
+        <span class="n">run</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">columns</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">set</span><span class="p">(</span><span class="n">shared</span><span class="p">)],</span> <span class="n">name</span><span class="p">,</span> <span class="s2">"shared"</span><span class="p">)</span>
+    <span class="n">published_frame</span> <span class="o">=</span> <span class="n">processed</span><span class="p">[</span><span class="s2">"published_shared"</span><span class="p">]</span>
+    <span class="n">run</span><span class="p">(</span><span class="n">published_frame</span><span class="p">,</span> <span class="n">shared</span><span class="p">,</span> <span class="n">PUBLISHED</span><span class="p">,</span> <span class="s2">"shared"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">frame</span> <span class="ow">in</span> <span class="n">processed</span><span class="p">[</span><span class="s2">"own_selected"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">run</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">profiles</span><span class="o">.</span><span class="n">feature_columns</span><span class="p">(</span><span class="n">frame</span><span class="p">),</span> <span class="n">name</span><span class="p">,</span> <span class="s2">"own_full"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"metrics"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">),</span>
+        <span class="s2">"per_perturbation"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">per_perturbation</span><span class="p">,</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">per_perturbation</span>
+        <span class="k">else</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(),</span>
+    <span class="p">}</span></div>
+
+
+
+<div class="viewcode-block" id="reference_for">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.analysis.reference_for">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">reference_for</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Profile a pipeline is compared with: matched fields for APR, else baseline."""</span>
+    <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">((</span><span class="s2">"B_"</span><span class="p">,</span> <span class="s2">"C_"</span><span class="p">)):</span>
+        <span class="k">return</span> <span class="s2">"A_dense_subset"</span>
+    <span class="k">return</span> <span class="n">profiles</span><span class="o">.</span><span class="n">BASELINE</span></div>
+
+
+
+<div class="viewcode-block" id="agreement_tables">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.analysis.agreement_tables">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">agreement_tables</span><span class="p">(</span>
+    <span class="n">config</span><span class="p">:</span> <span class="n">Config</span><span class="p">,</span> <span class="n">raw</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">],</span> <span class="n">processed</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Feature-level and profile-level agreement of each pipeline with its reference.</span>
+
+<span class="sd">    APR conditions (B, C) are compared with the baseline restricted to the same</span>
+<span class="sd">    fields; the published profile is compared with the full baseline on the</span>
+<span class="sd">    features they share.</span>
+<span class="sd">    """</span>
+    <span class="n">feature_rows</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">summaries</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">matrix_rows</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">shared</span> <span class="o">=</span> <span class="n">processed</span><span class="p">[</span><span class="s2">"shared_with_published"</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">frame</span> <span class="ow">in</span> <span class="n">raw</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">{</span><span class="n">profiles</span><span class="o">.</span><span class="n">BASELINE</span><span class="p">,</span> <span class="s2">"A_dense_subset"</span><span class="p">}:</span>
+            <span class="k">continue</span>
+        <span class="n">reference_name</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">reference_for</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">if</span> <span class="n">name</span> <span class="o">!=</span> <span class="s2">"A_dense_unflagged"</span> <span class="k">else</span> <span class="n">profiles</span><span class="o">.</span><span class="n">BASELINE</span>
+        <span class="p">)</span>
+        <span class="n">baseline</span> <span class="o">=</span> <span class="n">raw</span><span class="p">[</span><span class="n">reference_name</span><span class="p">]</span>
+        <span class="n">columns</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">c</span>
+            <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">profiles</span><span class="o">.</span><span class="n">feature_columns</span><span class="p">(</span><span class="n">baseline</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">set</span><span class="p">(</span><span class="n">profiles</span><span class="o">.</span><span class="n">feature_columns</span><span class="p">(</span><span class="n">frame</span><span class="p">))</span>
+        <span class="p">]</span>
+        <span class="n">wells_in_common</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
+            <span class="nb">set</span><span class="p">(</span><span class="n">baseline</span><span class="p">[</span><span class="s2">"Metadata_Well"</span><span class="p">])</span> <span class="o">&amp;</span> <span class="nb">set</span><span class="p">(</span><span class="n">frame</span><span class="p">[</span><span class="s2">"Metadata_Well"</span><span class="p">])</span>
+        <span class="p">)</span>
+        <span class="n">left</span> <span class="o">=</span> <span class="n">baseline</span><span class="p">[</span><span class="n">baseline</span><span class="p">[</span><span class="s2">"Metadata_Well"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">wells_in_common</span><span class="p">)]</span>
+        <span class="n">right</span> <span class="o">=</span> <span class="n">frame</span><span class="p">[</span><span class="n">frame</span><span class="p">[</span><span class="s2">"Metadata_Well"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">wells_in_common</span><span class="p">)]</span>
+        <span class="n">agreement</span> <span class="o">=</span> <span class="n">evaluation</span><span class="o">.</span><span class="n">feature_agreement</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">,</span> <span class="n">columns</span><span class="p">)</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">reference_name</span><span class="si">}</span><span class="s2"> vs </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">agreement</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"comparison"</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+        <span class="n">feature_rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">agreement</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"family"</span><span class="p">,</span> <span class="s2">"channel"</span><span class="p">,</span> <span class="s2">"compartment"</span><span class="p">):</span>
+            <span class="n">summary</span> <span class="o">=</span> <span class="n">evaluation</span><span class="o">.</span><span class="n">summarize_agreement</span><span class="p">(</span><span class="n">agreement</span><span class="p">,</span> <span class="p">[</span><span class="n">group</span><span class="p">])</span>
+            <span class="n">summary</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"comparison"</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span>
+            <span class="n">summary</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"group"</span><span class="p">,</span> <span class="n">group</span><span class="p">)</span>
+            <span class="n">summaries</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">summary</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="n">group</span><span class="p">:</span> <span class="s2">"value"</span><span class="p">}))</span>
+        <span class="n">base_norm</span> <span class="o">=</span> <span class="n">processed</span><span class="p">[</span><span class="s2">"baseline_fitted"</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">reference_name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="n">PUBLISHED</span><span class="p">:</span>
+            <span class="n">ref_matrix</span> <span class="o">=</span> <span class="n">evaluation</span><span class="o">.</span><span class="n">correlation_matrix</span><span class="p">(</span>
+                <span class="n">processed</span><span class="p">[</span><span class="s2">"baseline_fitted"</span><span class="p">][</span><span class="n">profiles</span><span class="o">.</span><span class="n">BASELINE</span><span class="p">],</span> <span class="n">shared</span>
+            <span class="p">)</span>
+            <span class="n">other_matrix</span> <span class="o">=</span> <span class="n">evaluation</span><span class="o">.</span><span class="n">correlation_matrix</span><span class="p">(</span>
+                <span class="n">processed</span><span class="p">[</span><span class="s2">"published_shared"</span><span class="p">],</span> <span class="n">shared</span>
+            <span class="p">)</span>
+        <span class="k">elif</span> <span class="n">base_norm</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">processed</span><span class="p">[</span><span class="s2">"baseline_fitted"</span><span class="p">]:</span>
+            <span class="n">other</span> <span class="o">=</span> <span class="n">processed</span><span class="p">[</span><span class="s2">"baseline_fitted"</span><span class="p">][</span><span class="n">name</span><span class="p">]</span>
+            <span class="n">common</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="n">w</span>
+                <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">base_norm</span><span class="p">[</span><span class="s2">"Metadata_Well"</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">w</span> <span class="ow">in</span> <span class="nb">set</span><span class="p">(</span><span class="n">other</span><span class="p">[</span><span class="s2">"Metadata_Well"</span><span class="p">])</span>
+            <span class="p">]</span>
+            <span class="n">ref_rows</span> <span class="o">=</span> <span class="n">base_norm</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"Metadata_Well"</span><span class="p">)</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">common</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
+            <span class="n">other_rows</span> <span class="o">=</span> <span class="n">other</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"Metadata_Well"</span><span class="p">)</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">common</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
+            <span class="n">cols</span> <span class="o">=</span> <span class="n">profiles</span><span class="o">.</span><span class="n">feature_columns</span><span class="p">(</span><span class="n">other_rows</span><span class="p">)</span>
+            <span class="n">ref_matrix</span> <span class="o">=</span> <span class="n">evaluation</span><span class="o">.</span><span class="n">correlation_matrix</span><span class="p">(</span><span class="n">ref_rows</span><span class="p">,</span> <span class="n">cols</span><span class="p">)</span>
+            <span class="n">other_matrix</span> <span class="o">=</span> <span class="n">evaluation</span><span class="o">.</span><span class="n">correlation_matrix</span><span class="p">(</span><span class="n">other_rows</span><span class="p">,</span> <span class="n">cols</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">matrix_rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"pipeline"</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span>
+                <span class="s2">"reference"</span><span class="p">:</span> <span class="n">reference_name</span><span class="p">,</span>
+                <span class="s2">"wells"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">ref_matrix</span><span class="p">),</span>
+                <span class="s2">"similarity_matrix_correlation_with_reference"</span><span class="p">:</span> <span class="p">(</span>
+                    <span class="n">evaluation</span><span class="o">.</span><span class="n">similarity_matrix_agreement</span><span class="p">(</span><span class="n">ref_matrix</span><span class="p">,</span> <span class="n">other_matrix</span><span class="p">)</span>
+                <span class="p">),</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"feature_agreement"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">feature_rows</span><span class="p">,</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="s2">"agreement_summary"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">summaries</span><span class="p">,</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="s2">"similarity_agreement"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">matrix_rows</span><span class="p">),</span>
+    <span class="p">}</span></div>
+
+
+
+<div class="viewcode-block" id="feature_coverage">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.analysis.feature_coverage">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">feature_coverage</span><span class="p">(</span><span class="n">ours</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">published</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Compare feature inventories by compartment and family."""</span>
+    <span class="n">ours_columns</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">profiles</span><span class="o">.</span><span class="n">feature_columns</span><span class="p">(</span><span class="n">ours</span><span class="p">))</span>
+    <span class="n">published_columns</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">profiles</span><span class="o">.</span><span class="n">feature_columns</span><span class="p">(</span><span class="n">published</span><span class="p">))</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">column</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">ours_columns</span> <span class="o">|</span> <span class="n">published_columns</span><span class="p">):</span>
+        <span class="n">compartment</span><span class="p">,</span> <span class="n">family</span><span class="p">,</span> <span class="n">channel</span> <span class="o">=</span> <span class="n">evaluation</span><span class="o">.</span><span class="n">parse_feature</span><span class="p">(</span><span class="n">column</span><span class="p">)</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"feature"</span><span class="p">:</span> <span class="n">column</span><span class="p">,</span>
+                <span class="s2">"compartment"</span><span class="p">:</span> <span class="n">compartment</span><span class="p">,</span>
+                <span class="s2">"family"</span><span class="p">:</span> <span class="n">family</span><span class="p">,</span>
+                <span class="s2">"channel"</span><span class="p">:</span> <span class="n">channel</span><span class="p">,</span>
+                <span class="s2">"in_cp_anywhere"</span><span class="p">:</span> <span class="n">column</span> <span class="ow">in</span> <span class="n">ours_columns</span><span class="p">,</span>
+                <span class="s2">"in_published"</span><span class="p">:</span> <span class="n">column</span> <span class="ow">in</span> <span class="n">published_columns</span><span class="p">,</span>
+            <span class="p">},</span>
+        <span class="p">)</span>
+    <span class="n">frame</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+    <span class="n">frame</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">select</span><span class="p">(</span>
+        <span class="p">[</span>
+            <span class="n">frame</span><span class="p">[</span><span class="s2">"in_cp_anywhere"</span><span class="p">]</span> <span class="o">&amp;</span> <span class="n">frame</span><span class="p">[</span><span class="s2">"in_published"</span><span class="p">],</span>
+            <span class="n">frame</span><span class="p">[</span><span class="s2">"in_published"</span><span class="p">],</span>
+            <span class="n">frame</span><span class="p">[</span><span class="s2">"in_cp_anywhere"</span><span class="p">],</span>
+        <span class="p">],</span>
+        <span class="p">[</span><span class="s2">"both"</span><span class="p">,</span> <span class="s2">"published_only"</span><span class="p">,</span> <span class="s2">"cp_anywhere_only"</span><span class="p">],</span>
+        <span class="n">default</span><span class="o">=</span><span class="s2">"neither"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">frame</span></div>
+
+
+
+<div class="viewcode-block" id="write_json">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.analysis.write_json">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">write_json</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">payload</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Write indented JSON, converting NumPy values."""</span>
+    <span class="n">path</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">path</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
+        <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span>
+            <span class="n">payload</span><span class="p">,</span>
+            <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+            <span class="n">default</span><span class="o">=</span><span class="k">lambda</span> <span class="n">o</span><span class="p">:</span> <span class="n">o</span><span class="o">.</span><span class="n">item</span><span class="p">()</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">generic</span><span class="p">)</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">o</span><span class="p">),</span>
+        <span class="p">)</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="umap_embeddings">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.analysis.umap_embeddings">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">umap_embeddings</span><span class="p">(</span><span class="n">config</span><span class="p">:</span> <span class="n">Config</span><span class="p">,</span> <span class="n">processed</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Embed every pipeline in one UMAP space fitted on the baseline.</span>
+
+<span class="sd">    The model is fitted on the baseline (A) profiles over the shared feature</span>
+<span class="sd">    set and then applied to B, C and the published profiles, so coordinates are</span>
+<span class="sd">    comparable. The published profiles use their own normalization.</span>
+<span class="sd">    Also adds per-well displacement from A in the normalized feature space.</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">umap</span>
+
+    <span class="n">settings</span> <span class="o">=</span> <span class="n">config</span><span class="p">[</span><span class="s2">"umap"</span><span class="p">]</span>
+    <span class="n">shared</span> <span class="o">=</span> <span class="n">processed</span><span class="p">[</span><span class="s2">"shared_with_published"</span><span class="p">]</span>
+    <span class="n">baseline</span> <span class="o">=</span> <span class="n">processed</span><span class="p">[</span><span class="s2">"baseline_fitted"</span><span class="p">][</span><span class="n">profiles</span><span class="o">.</span><span class="n">BASELINE</span><span class="p">]</span>
+    <span class="n">frames</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="n">processed</span><span class="p">[</span><span class="s2">"baseline_fitted"</span><span class="p">],</span> <span class="n">PUBLISHED</span><span class="p">:</span> <span class="n">processed</span><span class="p">[</span><span class="s2">"published_shared"</span><span class="p">]}</span>
+    <span class="n">fit</span> <span class="o">=</span> <span class="n">baseline</span><span class="p">[</span><span class="n">shared</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">umap</span><span class="o">.</span><span class="n">UMAP</span><span class="p">(</span>
+        <span class="n">n_neighbors</span><span class="o">=</span><span class="nb">min</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">settings</span><span class="p">[</span><span class="s2">"n_neighbors"</span><span class="p">]),</span> <span class="nb">len</span><span class="p">(</span><span class="n">fit</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span>
+        <span class="n">min_dist</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">settings</span><span class="p">[</span><span class="s2">"min_dist"</span><span class="p">]),</span>
+        <span class="n">random_state</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">settings</span><span class="p">[</span><span class="s2">"seed"</span><span class="p">]),</span>
+        <span class="n">n_components</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+        <span class="n">metric</span><span class="o">=</span><span class="s2">"euclidean"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">fit</span><span class="p">)</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">base_index</span> <span class="o">=</span> <span class="n">baseline</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"Metadata_Well"</span><span class="p">)[</span><span class="n">shared</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">frame</span> <span class="ow">in</span> <span class="n">frames</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">coords</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">frame</span><span class="p">[</span><span class="n">shared</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">))</span>
+        <span class="n">table</span> <span class="o">=</span> <span class="n">frame</span><span class="p">[[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">frame</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">META</span><span class="p">)]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="n">table</span><span class="p">[</span><span class="s2">"pipeline"</span><span class="p">]</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="n">table</span><span class="p">[</span><span class="s2">"umap1"</span><span class="p">]</span> <span class="o">=</span> <span class="n">coords</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span>
+        <span class="n">table</span><span class="p">[</span><span class="s2">"umap2"</span><span class="p">]</span> <span class="o">=</span> <span class="n">coords</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"Metadata_Well"</span><span class="p">)[</span><span class="n">shared</span><span class="p">]</span>
+        <span class="n">common</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="n">base_index</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+        <span class="n">displacement</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">values</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+        <span class="n">displacement</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">common</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span>
+            <span class="n">values</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">common</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="o">-</span> <span class="n">base_index</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">common</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span>
+        <span class="p">)</span>
+        <span class="n">table</span><span class="p">[</span><span class="s2">"feature_displacement_from_A"</span><span class="p">]</span> <span class="o">=</span> <span class="n">table</span><span class="p">[</span><span class="s2">"Metadata_Well"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">displacement</span><span class="p">)</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">table</span><span class="p">)</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">result</span><span class="p">[</span><span class="s2">"umap_seed"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">settings</span><span class="p">[</span><span class="s2">"seed"</span><span class="p">])</span>
+    <span class="n">result</span><span class="p">[</span><span class="s2">"umap_n_neighbors"</span><span class="p">]</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">n_neighbors</span>
+    <span class="n">result</span><span class="p">[</span><span class="s2">"umap_min_dist"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">settings</span><span class="p">[</span><span class="s2">"min_dist"</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">result</span></div>
+
+
+
+<div class="viewcode-block" id="exploratory_embeddings">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.analysis.exploratory_embeddings">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">exploratory_embeddings</span><span class="p">(</span>
+    <span class="n">config</span><span class="p">:</span> <span class="n">Config</span><span class="p">,</span> <span class="n">processed</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">fidelity</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Separate UMAPs: the baseline's selected features, and APR statistics per well."""</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">umap</span>
+
+    <span class="n">settings</span> <span class="o">=</span> <span class="n">config</span><span class="p">[</span><span class="s2">"umap"</span><span class="p">]</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">selected</span> <span class="o">=</span> <span class="n">processed</span><span class="p">[</span><span class="s2">"own_selected"</span><span class="p">][</span><span class="n">profiles</span><span class="o">.</span><span class="n">BASELINE</span><span class="p">]</span>
+    <span class="n">columns</span> <span class="o">=</span> <span class="n">profiles</span><span class="o">.</span><span class="n">feature_columns</span><span class="p">(</span><span class="n">selected</span><span class="p">)</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">umap</span><span class="o">.</span><span class="n">UMAP</span><span class="p">(</span>
+        <span class="n">n_neighbors</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">settings</span><span class="p">[</span><span class="s2">"n_neighbors"</span><span class="p">]),</span>
+        <span class="n">min_dist</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">settings</span><span class="p">[</span><span class="s2">"min_dist"</span><span class="p">]),</span>
+        <span class="n">random_state</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">settings</span><span class="p">[</span><span class="s2">"seed"</span><span class="p">]),</span>
+    <span class="p">)</span>
+    <span class="n">coords</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">selected</span><span class="p">[</span><span class="n">columns</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">))</span>
+    <span class="n">table</span> <span class="o">=</span> <span class="n">selected</span><span class="p">[[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">selected</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">META</span><span class="p">)]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">table</span><span class="p">[</span><span class="s2">"embedding"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"A_full_selected_features"</span>
+    <span class="n">table</span><span class="p">[</span><span class="s2">"umap1"</span><span class="p">],</span> <span class="n">table</span><span class="p">[</span><span class="s2">"umap2"</span><span class="p">]</span> <span class="o">=</span> <span class="n">coords</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">coords</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span>
+    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">table</span><span class="p">)</span>
+    <span class="n">well</span> <span class="o">=</span> <span class="n">fidelity</span><span class="p">[</span><span class="s2">"image_id"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"__"</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s2">"Metadata_Well"</span><span class="p">)</span>
+    <span class="n">stats</span> <span class="o">=</span> <span class="n">fidelity</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">Metadata_Well</span><span class="o">=</span><span class="n">well</span><span class="p">)</span>
+    <span class="n">stats</span><span class="p">[</span><span class="s2">"bytes_ratio"</span><span class="p">]</span> <span class="o">=</span> <span class="n">stats</span><span class="p">[</span><span class="s2">"apr_bytes"</span><span class="p">]</span> <span class="o">/</span> <span class="n">stats</span><span class="p">[</span><span class="s2">"raw_bytes"</span><span class="p">]</span>
+    <span class="n">wide</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">pivot_table</span><span class="p">(</span>
+        <span class="n">index</span><span class="o">=</span><span class="s2">"Metadata_Well"</span><span class="p">,</span>
+        <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"apr_id"</span><span class="p">,</span> <span class="s2">"channel"</span><span class="p">],</span>
+        <span class="n">values</span><span class="o">=</span><span class="p">[</span><span class="s2">"ssim"</span><span class="p">,</span> <span class="s2">"rmse"</span><span class="p">,</span> <span class="s2">"bytes_ratio"</span><span class="p">],</span>
+        <span class="n">aggfunc</span><span class="o">=</span><span class="s2">"mean"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">wide</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"_"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">c</span><span class="p">))</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">wide</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span>
+    <span class="n">wide</span> <span class="o">=</span> <span class="n">wide</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"any"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">wide</span><span class="p">)</span> <span class="o">&gt;</span> <span class="nb">int</span><span class="p">(</span><span class="n">settings</span><span class="p">[</span><span class="s2">"n_neighbors"</span><span class="p">]):</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="p">(</span><span class="n">wide</span> <span class="o">-</span> <span class="n">wide</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="o">/</span> <span class="n">wide</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">coords</span> <span class="o">=</span> <span class="n">umap</span><span class="o">.</span><span class="n">UMAP</span><span class="p">(</span>
+            <span class="n">n_neighbors</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">settings</span><span class="p">[</span><span class="s2">"n_neighbors"</span><span class="p">]),</span>
+            <span class="n">min_dist</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">settings</span><span class="p">[</span><span class="s2">"min_dist"</span><span class="p">]),</span>
+            <span class="n">random_state</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">settings</span><span class="p">[</span><span class="s2">"seed"</span><span class="p">]),</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">values</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">())</span>
+        <span class="n">apr_table</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"Metadata_Well"</span><span class="p">:</span> <span class="n">wide</span><span class="o">.</span><span class="n">index</span><span class="p">,</span>
+                <span class="s2">"embedding"</span><span class="p">:</span> <span class="s2">"apr_statistics"</span><span class="p">,</span>
+                <span class="s2">"umap1"</span><span class="p">:</span> <span class="n">coords</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span>
+                <span class="s2">"umap2"</span><span class="p">:</span> <span class="n">coords</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+        <span class="n">meta</span> <span class="o">=</span> <span class="n">processed</span><span class="p">[</span><span class="s2">"baseline_fitted"</span><span class="p">][</span><span class="n">profiles</span><span class="o">.</span><span class="n">BASELINE</span><span class="p">][</span>
+            <span class="p">[</span>
+                <span class="n">c</span>
+                <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">processed</span><span class="p">[</span><span class="s2">"baseline_fitted"</span><span class="p">][</span><span class="n">profiles</span><span class="o">.</span><span class="n">BASELINE</span><span class="p">]</span><span class="o">.</span><span class="n">columns</span>
+                <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">META</span><span class="p">)</span>
+            <span class="p">]</span>
+        <span class="p">]</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">apr_table</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">meta</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">"Metadata_Well"</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="consolidate">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.analysis.consolidate">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">consolidate</span><span class="p">(</span>
+    <span class="n">config</span><span class="p">:</span> <span class="n">Config</span><span class="p">,</span> <span class="n">paths</span><span class="p">:</span> <span class="n">DataPaths</span><span class="p">,</span> <span class="n">run_ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Merge the field records of the given runs into warehouse tables and the database.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If a field appears in more than one of the runs.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">jump_bench</span><span class="w"> </span><span class="kn">import</span> <span class="n">segmentation</span> <span class="k">as</span> <span class="n">seg_module</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">jump_bench</span><span class="w"> </span><span class="kn">import</span> <span class="n">warehouse</span>
+
+    <span class="n">merged</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">seen</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">run_id</span> <span class="ow">in</span> <span class="n">run_ids</span><span class="p">:</span>
+        <span class="n">run_dir</span> <span class="o">=</span> <span class="n">paths</span><span class="o">.</span><span class="n">warehouse</span> <span class="o">/</span> <span class="s2">"runs"</span> <span class="o">/</span> <span class="n">run_id</span>
+        <span class="n">records</span> <span class="o">=</span> <span class="n">warehouse</span><span class="o">.</span><span class="n">read_done_records</span><span class="p">(</span><span class="n">run_dir</span><span class="p">)</span>
+        <span class="n">fields</span> <span class="o">=</span> <span class="p">{</span><span class="n">row</span><span class="p">[</span><span class="s2">"image_id"</span><span class="p">]</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">records</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"field_status"</span><span class="p">,</span> <span class="p">[])}</span>
+        <span class="k">if</span> <span class="n">fields</span> <span class="o">&amp;</span> <span class="n">seen</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"fields repeated across runs: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">fields</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">seen</span><span class="p">)[:</span><span class="mi">3</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">)</span>
+        <span class="n">seen</span> <span class="o">|=</span> <span class="n">fields</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">rows</span> <span class="ow">in</span> <span class="n">records</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">merged</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="p">[])</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+    <span class="n">experiments</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">run_id</span> <span class="ow">in</span> <span class="n">run_ids</span><span class="p">:</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">paths</span><span class="o">.</span><span class="n">warehouse</span> <span class="o">/</span> <span class="s2">"runs"</span> <span class="o">/</span> <span class="n">run_id</span> <span class="o">/</span> <span class="s2">"experiment.json"</span>
+        <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+            <span class="n">experiments</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">read_text</span><span class="p">()))</span>
+    <span class="n">extra</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"images"</span><span class="p">:</span> <span class="n">warehouse</span><span class="o">.</span><span class="n">images_table</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">paths</span><span class="p">)}</span>
+    <span class="k">if</span> <span class="n">experiments</span><span class="p">:</span>
+        <span class="n">extra</span><span class="p">[</span><span class="s2">"experiments"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">experiments</span><span class="p">)</span>
+    <span class="n">runs_path</span> <span class="o">=</span> <span class="n">paths</span><span class="o">.</span><span class="n">warehouse</span> <span class="o">/</span> <span class="s2">"segmentation"</span> <span class="o">/</span> <span class="s2">"segmentation_runs.parquet"</span>
+    <span class="k">if</span> <span class="n">runs_path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="n">extra</span><span class="p">[</span><span class="s2">"segmentation_runs"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span><span class="n">runs_path</span><span class="p">)</span>
+    <span class="n">warehouse</span><span class="o">.</span><span class="n">write_tables</span><span class="p">(</span><span class="n">paths</span><span class="o">.</span><span class="n">warehouse</span><span class="p">,</span> <span class="n">merged</span><span class="p">,</span> <span class="n">extra</span><span class="p">)</span>
+    <span class="n">_</span> <span class="o">=</span> <span class="n">seg_module</span>
+    <span class="n">tables</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">path</span><span class="o">.</span><span class="n">stem</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="p">(</span><span class="n">paths</span><span class="o">.</span><span class="n">warehouse</span> <span class="o">/</span> <span class="n">warehouse</span><span class="o">.</span><span class="n">TABLE_DIR</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"*.parquet"</span><span class="p">)</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="n">tables</span></div>
+
+
+
+<div class="viewcode-block" id="apr_decision">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.analysis.apr_decision">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">apr_decision</span><span class="p">(</span>
+    <span class="n">config</span><span class="p">:</span> <span class="n">Config</span><span class="p">,</span>
+    <span class="n">metrics</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">feature_agreement</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">storage</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Apply the preset thresholds to each APR setting.</span>
+
+<span class="sd">    Replicate metrics compare each condition with the baseline restricted to the</span>
+<span class="sd">    same fields (``A_dense_subset``). For condition B the masks are the baseline's,</span>
+<span class="sd">    so morphology (AreaShape) is identical by construction and is left out of the</span>
+<span class="sd">    feature-agreement test.</span>
+<span class="sd">    """</span>
+    <span class="n">limits</span> <span class="o">=</span> <span class="n">config</span><span class="p">[</span><span class="s2">"decision"</span><span class="p">]</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">reference</span> <span class="o">=</span> <span class="n">metrics</span><span class="p">[</span>
+        <span class="p">(</span><span class="n">metrics</span><span class="p">[</span><span class="s2">"pipeline"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"A_dense_subset"</span><span class="p">)</span>
+        <span class="o">&amp;</span> <span class="p">(</span><span class="n">metrics</span><span class="p">[</span><span class="s2">"feature_set"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"baseline_selected"</span><span class="p">)</span>
+    <span class="p">]</span>
+    <span class="k">for</span> <span class="n">apr_cfg</span> <span class="ow">in</span> <span class="n">config</span><span class="p">[</span><span class="s2">"apr"</span><span class="p">][</span><span class="s2">"configs"</span><span class="p">]:</span>
+        <span class="k">for</span> <span class="n">prefix</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">):</span>
+            <span class="n">name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">apr_cfg</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+            <span class="n">current</span> <span class="o">=</span> <span class="n">metrics</span><span class="p">[</span>
+                <span class="p">(</span><span class="n">metrics</span><span class="p">[</span><span class="s2">"pipeline"</span><span class="p">]</span> <span class="o">==</span> <span class="n">name</span><span class="p">)</span>
+                <span class="o">&amp;</span> <span class="p">(</span><span class="n">metrics</span><span class="p">[</span><span class="s2">"feature_set"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"baseline_selected"</span><span class="p">)</span>
+            <span class="p">]</span>
+            <span class="k">if</span> <span class="n">current</span><span class="o">.</span><span class="n">empty</span> <span class="ow">or</span> <span class="n">reference</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">c</span><span class="p">,</span> <span class="n">r</span> <span class="o">=</span> <span class="n">current</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">reference</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">agreement</span> <span class="o">=</span> <span class="n">feature_agreement</span><span class="p">[</span>
+                <span class="n">feature_agreement</span><span class="p">[</span><span class="s2">"comparison"</span><span class="p">]</span> <span class="o">==</span> <span class="sa">f</span><span class="s2">"A_dense_subset vs </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">]</span>
+            <span class="k">if</span> <span class="n">prefix</span> <span class="o">==</span> <span class="s2">"B"</span><span class="p">:</span>
+                <span class="n">agreement</span> <span class="o">=</span> <span class="n">agreement</span><span class="p">[</span><span class="n">agreement</span><span class="p">[</span><span class="s2">"family"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"Morphology (AreaShape)"</span><span class="p">]</span>
+            <span class="n">pearson</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="nb">float</span><span class="p">(</span><span class="n">agreement</span><span class="p">[</span><span class="s2">"pearson"</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">())</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">agreement</span><span class="o">.</span><span class="n">empty</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+            <span class="p">)</span>
+            <span class="n">fraction</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="nb">float</span><span class="p">((</span><span class="n">agreement</span><span class="p">[</span><span class="s2">"pearson"</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span> <span class="o">&gt;</span> <span class="n">HIGH_PEARSON</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+                <span class="k">if</span> <span class="n">agreement</span><span class="p">[</span><span class="s2">"pearson"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">any</span><span class="p">()</span>
+                <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+            <span class="p">)</span>
+            <span class="n">ratio</span> <span class="o">=</span> <span class="n">storage</span><span class="p">[</span>
+                <span class="p">(</span><span class="n">storage</span><span class="p">[</span><span class="s2">"representation"</span><span class="p">]</span> <span class="o">==</span> <span class="n">apr_cfg</span><span class="p">[</span><span class="s2">"id"</span><span class="p">])</span>
+                <span class="o">&amp;</span> <span class="p">(</span><span class="n">storage</span><span class="p">[</span><span class="s2">"channel"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"all"</span><span class="p">)</span>
+            <span class="p">][</span><span class="s2">"ratio_vs_lossless_dense"</span><span class="p">]</span>
+            <span class="n">ratio_value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">ratio</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">ratio</span><span class="o">.</span><span class="n">empty</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+            <span class="n">checks</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="s2">"feature_agreement"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span>
+                    <span class="n">pearson</span> <span class="o">&gt;=</span> <span class="n">limits</span><span class="p">[</span><span class="s2">"min_median_feature_pearson"</span><span class="p">]</span>
+                    <span class="ow">and</span> <span class="n">fraction</span> <span class="o">&gt;=</span> <span class="n">limits</span><span class="p">[</span><span class="s2">"min_fraction_features_pearson_0_9"</span><span class="p">]</span>
+                <span class="p">),</span>
+                <span class="s2">"percent_replicating"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span>
+                    <span class="n">r</span><span class="p">[</span><span class="s2">"percent_replicating"</span><span class="p">]</span> <span class="o">-</span> <span class="n">c</span><span class="p">[</span><span class="s2">"percent_replicating"</span><span class="p">]</span>
+                    <span class="o">&lt;=</span> <span class="n">limits</span><span class="p">[</span><span class="s2">"max_drop_percent_replicating"</span><span class="p">]</span>
+                <span class="p">),</span>
+                <span class="s2">"replicate_correlation"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span>
+                    <span class="n">r</span><span class="p">[</span><span class="s2">"median_replicate_correlation"</span><span class="p">]</span>
+                    <span class="o">-</span> <span class="n">c</span><span class="p">[</span><span class="s2">"median_replicate_correlation"</span><span class="p">]</span>
+                    <span class="o">&lt;=</span> <span class="n">limits</span><span class="p">[</span><span class="s2">"max_drop_median_replicate_correlation"</span><span class="p">]</span>
+                <span class="p">),</span>
+                <span class="s2">"replicate_map"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span>
+                    <span class="n">r</span><span class="p">[</span><span class="s2">"replicate_map"</span><span class="p">]</span> <span class="o">-</span> <span class="n">c</span><span class="p">[</span><span class="s2">"replicate_map"</span><span class="p">]</span>
+                    <span class="o">&lt;=</span> <span class="n">limits</span><span class="p">[</span><span class="s2">"max_drop_replicate_map"</span><span class="p">]</span>
+                <span class="p">),</span>
+            <span class="p">}</span>
+            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">"condition"</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span>
+                    <span class="s2">"apr_id"</span><span class="p">:</span> <span class="n">apr_cfg</span><span class="p">[</span><span class="s2">"id"</span><span class="p">],</span>
+                    <span class="s2">"tolerance"</span><span class="p">:</span> <span class="n">apr_cfg</span><span class="p">[</span><span class="s2">"tolerance"</span><span class="p">],</span>
+                    <span class="s2">"median_feature_pearson"</span><span class="p">:</span> <span class="n">pearson</span><span class="p">,</span>
+                    <span class="s2">"fraction_features_pearson_above_0_9"</span><span class="p">:</span> <span class="n">fraction</span><span class="p">,</span>
+                    <span class="s2">"percent_replicating"</span><span class="p">:</span> <span class="n">c</span><span class="p">[</span><span class="s2">"percent_replicating"</span><span class="p">],</span>
+                    <span class="s2">"baseline_percent_replicating"</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="s2">"percent_replicating"</span><span class="p">],</span>
+                    <span class="s2">"median_replicate_correlation"</span><span class="p">:</span> <span class="n">c</span><span class="p">[</span><span class="s2">"median_replicate_correlation"</span><span class="p">],</span>
+                    <span class="s2">"baseline_median_replicate_correlation"</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span>
+                        <span class="s2">"median_replicate_correlation"</span>
+                    <span class="p">],</span>
+                    <span class="s2">"replicate_map"</span><span class="p">:</span> <span class="n">c</span><span class="p">[</span><span class="s2">"replicate_map"</span><span class="p">],</span>
+                    <span class="s2">"baseline_replicate_map"</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="s2">"replicate_map"</span><span class="p">],</span>
+                    <span class="s2">"storage_ratio_vs_lossless_dense"</span><span class="p">:</span> <span class="n">ratio_value</span><span class="p">,</span>
+                    <span class="o">**</span><span class="p">{</span><span class="sa">f</span><span class="s2">"pass_</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">checks</span><span class="o">.</span><span class="n">items</span><span class="p">()},</span>
+                    <span class="s2">"pass_fidelity"</span><span class="p">:</span> <span class="nb">all</span><span class="p">(</span><span class="n">checks</span><span class="o">.</span><span class="n">values</span><span class="p">()),</span>
+                    <span class="s2">"pass_storage"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span>
+                        <span class="n">ratio_value</span> <span class="o">&gt;=</span> <span class="n">limits</span><span class="p">[</span><span class="s2">"min_storage_ratio_vs_lossless_dense"</span><span class="p">]</span>
+                    <span class="p">),</span>
+                <span class="p">},</span>
+            <span class="p">)</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="well_summary">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.analysis.well_summary">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">well_summary</span><span class="p">(</span>
+    <span class="n">wells_meta</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">raw</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">],</span>
+    <span class="n">quality</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">fidelity</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">flags</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">embedding</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""One row per well: annotation, cell counts, quality, APR statistics and flags."""</span>
+    <span class="n">summary</span> <span class="o">=</span> <span class="n">wells_meta</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"well"</span><span class="p">:</span> <span class="s2">"Metadata_Well"</span><span class="p">})</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">baseline</span> <span class="o">=</span> <span class="n">raw</span><span class="p">[</span><span class="n">profiles</span><span class="o">.</span><span class="n">BASELINE</span><span class="p">][[</span><span class="s2">"Metadata_Well"</span><span class="p">,</span> <span class="s2">"Metadata_Count_Cells"</span><span class="p">]]</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span>
+        <span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"Metadata_Count_Cells"</span><span class="p">:</span> <span class="s2">"cells_cp_anywhere"</span><span class="p">}</span>
+    <span class="p">)</span>
+    <span class="n">published</span> <span class="o">=</span> <span class="n">raw</span><span class="p">[</span><span class="n">PUBLISHED</span><span class="p">][[</span><span class="s2">"Metadata_Well"</span><span class="p">,</span> <span class="s2">"Metadata_Count_Cells"</span><span class="p">]]</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span>
+        <span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"Metadata_Count_Cells"</span><span class="p">:</span> <span class="s2">"cells_published"</span><span class="p">}</span>
+    <span class="p">)</span>
+    <span class="n">summary</span> <span class="o">=</span> <span class="n">summary</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">baseline</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">"Metadata_Well"</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
+        <span class="n">published</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">"Metadata_Well"</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span>
+    <span class="p">)</span>
+    <span class="n">dense</span> <span class="o">=</span> <span class="n">quality</span><span class="p">[</span>
+        <span class="p">(</span><span class="n">quality</span><span class="p">[</span><span class="s2">"representation_id"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"dense"</span><span class="p">)</span>
+        <span class="o">&amp;</span> <span class="n">quality</span><span class="p">[</span><span class="s2">"metric"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span>
+            <span class="p">[</span>
+                <span class="s2">"ImageQuality_PowerLogLogSlope"</span><span class="p">,</span>
+                <span class="s2">"ImageQuality_FocusScore"</span><span class="p">,</span>
+                <span class="s2">"DoG_BrightBlobCount"</span><span class="p">,</span>
+            <span class="p">]</span>
+        <span class="p">)</span>
+    <span class="p">]</span>
+    <span class="n">dense</span> <span class="o">=</span> <span class="n">dense</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span>
+        <span class="n">Metadata_Well</span><span class="o">=</span><span class="n">dense</span><span class="p">[</span><span class="s2">"image_id"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"__"</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+        <span class="n">name</span><span class="o">=</span><span class="n">dense</span><span class="p">[</span><span class="s2">"metric"</span><span class="p">]</span> <span class="o">+</span> <span class="s2">"__"</span> <span class="o">+</span> <span class="n">dense</span><span class="p">[</span><span class="s2">"channel"</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="s2">"all"</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">wide</span> <span class="o">=</span> <span class="n">dense</span><span class="o">.</span><span class="n">pivot_table</span><span class="p">(</span>
+        <span class="n">index</span><span class="o">=</span><span class="s2">"Metadata_Well"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"name"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s2">"value"</span><span class="p">,</span> <span class="n">aggfunc</span><span class="o">=</span><span class="s2">"mean"</span>
+    <span class="p">)</span>
+    <span class="n">summary</span> <span class="o">=</span> <span class="n">summary</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">wide</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="n">on</span><span class="o">=</span><span class="s2">"Metadata_Well"</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">flags</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+        <span class="n">counts</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">flags</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span>  <span class="c1"># ty: ignore[no-matching-overload]</span>
+                <span class="n">Metadata_Well</span><span class="o">=</span><span class="n">flags</span><span class="p">[</span><span class="s2">"image_id"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"__"</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+            <span class="p">)</span>
+            <span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"Metadata_Well"</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">size</span><span class="p">()</span>
+            <span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s2">"flagged_fields"</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">summary</span> <span class="o">=</span> <span class="n">summary</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">counts</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="n">on</span><span class="o">=</span><span class="s2">"Metadata_Well"</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
+    <span class="n">summary</span><span class="p">[</span><span class="s2">"flagged_fields"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">summary</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"flagged_fields"</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">summary</span><span class="o">.</span><span class="n">index</span><span class="p">))</span>
+        <span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">stats</span> <span class="o">=</span> <span class="n">fidelity</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">Metadata_Well</span><span class="o">=</span><span class="n">fidelity</span><span class="p">[</span><span class="s2">"image_id"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"__"</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+    <span class="n">stats</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">bytes_ratio</span><span class="o">=</span><span class="n">stats</span><span class="p">[</span><span class="s2">"apr_bytes"</span><span class="p">]</span> <span class="o">/</span> <span class="n">stats</span><span class="p">[</span><span class="s2">"raw_bytes"</span><span class="p">])</span>
+    <span class="n">wide_apr</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">pivot_table</span><span class="p">(</span>
+        <span class="n">index</span><span class="o">=</span><span class="s2">"Metadata_Well"</span><span class="p">,</span>
+        <span class="n">columns</span><span class="o">=</span><span class="s2">"apr_id"</span><span class="p">,</span>
+        <span class="n">values</span><span class="o">=</span><span class="p">[</span><span class="s2">"bytes_ratio"</span><span class="p">,</span> <span class="s2">"ssim"</span><span class="p">],</span>
+        <span class="n">aggfunc</span><span class="o">=</span><span class="s2">"mean"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">wide_apr</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2">__</span><span class="si">{</span><span class="n">b</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">wide_apr</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span>
+    <span class="n">summary</span> <span class="o">=</span> <span class="n">summary</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">wide_apr</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="n">on</span><span class="o">=</span><span class="s2">"Metadata_Well"</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
+    <span class="n">displacement</span> <span class="o">=</span> <span class="n">embedding</span><span class="o">.</span><span class="n">pivot_table</span><span class="p">(</span>
+        <span class="n">index</span><span class="o">=</span><span class="s2">"Metadata_Well"</span><span class="p">,</span>
+        <span class="n">columns</span><span class="o">=</span><span class="s2">"pipeline"</span><span class="p">,</span>
+        <span class="n">values</span><span class="o">=</span><span class="s2">"feature_displacement_from_A"</span><span class="p">,</span>
+        <span class="n">aggfunc</span><span class="o">=</span><span class="s2">"first"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">displacement</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"displacement__</span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">displacement</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">summary</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">displacement</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="n">on</span><span class="o">=</span><span class="s2">"Metadata_Well"</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="run_analysis">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.analysis.run_analysis">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">run_analysis</span><span class="p">(</span>  <span class="c1"># noqa: PLR0915</span>
+    <span class="n">config</span><span class="p">:</span> <span class="n">Config</span><span class="p">,</span>
+    <span class="n">paths</span><span class="p">:</span> <span class="n">DataPaths</span><span class="p">,</span>
+    <span class="n">run_ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">results_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">workers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">8</span><span class="p">,</span>
+    <span class="n">log</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="nb">print</span><span class="p">,</span>  <span class="c1"># noqa: ANN401</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Build every table, profile, metric and embedding the report needs.</span>
+
+<span class="sd">    Writes CSV tables and JSON summaries below ``results_dir`` and returns the</span>
+<span class="sd">    in-memory results (for the report builder).</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">jump_bench</span><span class="w"> </span><span class="kn">import</span> <span class="n">data</span><span class="p">,</span> <span class="n">summaries</span><span class="p">,</span> <span class="n">warehouse</span><span class="p">,</span> <span class="n">workflow</span>
+
+    <span class="n">results_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">log</span><span class="p">(</span><span class="s2">"consolidating field records"</span><span class="p">)</span>
+    <span class="n">tables</span> <span class="o">=</span> <span class="n">consolidate</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">paths</span><span class="p">,</span> <span class="n">run_ids</span><span class="p">)</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="n">warehouse</span><span class="o">.</span><span class="n">build_database</span><span class="p">(</span>
+        <span class="n">paths</span><span class="o">.</span><span class="n">warehouse</span><span class="p">,</span> <span class="n">paths</span><span class="o">.</span><span class="n">warehouse</span> <span class="o">/</span> <span class="n">warehouse</span><span class="o">.</span><span class="n">DATABASE</span>
+    <span class="p">)</span>
+    <span class="n">out</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"table_counts"</span><span class="p">:</span> <span class="n">counts</span><span class="p">}</span>
+    <span class="n">wells_meta</span> <span class="o">=</span> <span class="n">reference</span><span class="o">.</span><span class="n">plate_wells</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">paths</span><span class="p">)</span>
+    <span class="n">table</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">load_image_table</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">paths</span><span class="p">)</span>
+    <span class="n">apr_fields</span> <span class="o">=</span> <span class="n">workflow</span><span class="o">.</span><span class="n">apr_feature_fields</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">table</span><span class="p">,</span> <span class="n">wells_meta</span><span class="p">)</span>
+
+    <span class="n">log</span><span class="p">(</span><span class="s2">"summaries"</span><span class="p">)</span>
+    <span class="n">status</span> <span class="o">=</span> <span class="n">tables</span><span class="p">[</span><span class="s2">"field_status"</span><span class="p">]</span>
+    <span class="n">out</span><span class="p">[</span><span class="s2">"field_status"</span><span class="p">]</span> <span class="o">=</span> <span class="n">status</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
+    <span class="n">storage</span> <span class="o">=</span> <span class="n">summaries</span><span class="o">.</span><span class="n">storage_summary</span><span class="p">(</span>
+        <span class="n">tables</span><span class="p">[</span><span class="s2">"storage_baselines"</span><span class="p">],</span> <span class="n">tables</span><span class="p">[</span><span class="s2">"apr_fidelity"</span><span class="p">],</span> <span class="n">tables</span><span class="p">[</span><span class="s2">"image_artifacts"</span><span class="p">]</span>
+    <span class="p">)</span>
+    <span class="n">fidelity</span> <span class="o">=</span> <span class="n">summaries</span><span class="o">.</span><span class="n">fidelity_summary</span><span class="p">(</span><span class="n">tables</span><span class="p">[</span><span class="s2">"apr_fidelity"</span><span class="p">])</span>
+    <span class="n">density</span> <span class="o">=</span> <span class="n">summaries</span><span class="o">.</span><span class="n">storage_by_density</span><span class="p">(</span>
+        <span class="n">tables</span><span class="p">[</span><span class="s2">"storage_baselines"</span><span class="p">],</span>
+        <span class="n">tables</span><span class="p">[</span><span class="s2">"apr_fidelity"</span><span class="p">],</span>
+        <span class="n">tables</span><span class="p">[</span><span class="s2">"segmentation_field"</span><span class="p">],</span>
+        <span class="s2">"seg_dense"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">levels</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">summaries</span><span class="o">.</span><span class="n">particle_level_summary</span><span class="p">(</span><span class="n">tables</span><span class="p">[</span><span class="s2">"apr_levels"</span><span class="p">],</span> <span class="n">tables</span><span class="p">[</span><span class="s2">"apr_fidelity"</span><span class="p">])</span>
+        <span class="k">if</span> <span class="s2">"apr_levels"</span> <span class="ow">in</span> <span class="n">tables</span>
+        <span class="k">else</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">()</span>
+    <span class="p">)</span>
+    <span class="n">flags</span> <span class="o">=</span> <span class="n">summaries</span><span class="o">.</span><span class="n">quality_flags</span><span class="p">(</span>
+        <span class="n">tables</span><span class="p">[</span><span class="s2">"image_quality"</span><span class="p">],</span> <span class="n">tables</span><span class="p">[</span><span class="s2">"segmentation_field"</span><span class="p">]</span>
+    <span class="p">)</span>
+    <span class="n">shift</span> <span class="o">=</span> <span class="n">summaries</span><span class="o">.</span><span class="n">quality_shift</span><span class="p">(</span><span class="n">tables</span><span class="p">[</span><span class="s2">"image_quality"</span><span class="p">])</span>
+    <span class="n">seg_summary</span> <span class="o">=</span> <span class="n">summaries</span><span class="o">.</span><span class="n">segmentation_summary</span><span class="p">(</span><span class="n">tables</span><span class="p">[</span><span class="s2">"segmentation_field"</span><span class="p">])</span>
+    <span class="n">seg_agreement</span> <span class="o">=</span> <span class="n">summaries</span><span class="o">.</span><span class="n">segmentation_agreement</span><span class="p">(</span><span class="n">tables</span><span class="p">[</span><span class="s2">"objects"</span><span class="p">])</span>
+    <span class="n">stages</span> <span class="o">=</span> <span class="n">summaries</span><span class="o">.</span><span class="n">stage_summary</span><span class="p">(</span><span class="n">tables</span><span class="p">[</span><span class="s2">"benchmarks"</span><span class="p">])</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">frame</span> <span class="ow">in</span> <span class="p">{</span>
+        <span class="s2">"storage"</span><span class="p">:</span> <span class="n">storage</span><span class="p">,</span>
+        <span class="s2">"storage_by_density"</span><span class="p">:</span> <span class="n">density</span><span class="p">,</span>
+        <span class="s2">"apr_collapsed_images"</span><span class="p">:</span> <span class="n">summaries</span><span class="o">.</span><span class="n">collapsed_images</span><span class="p">(</span><span class="n">tables</span><span class="p">[</span><span class="s2">"apr_fidelity"</span><span class="p">]),</span>
+        <span class="s2">"apr_fidelity_summary"</span><span class="p">:</span> <span class="n">fidelity</span><span class="p">,</span>
+        <span class="s2">"apr_particle_levels"</span><span class="p">:</span> <span class="n">levels</span><span class="p">,</span>
+        <span class="s2">"quality_flags"</span><span class="p">:</span> <span class="n">flags</span><span class="p">,</span>
+        <span class="s2">"quality_shift"</span><span class="p">:</span> <span class="n">shift</span><span class="p">,</span>
+        <span class="s2">"segmentation_summary"</span><span class="p">:</span> <span class="n">seg_summary</span><span class="p">,</span>
+        <span class="s2">"segmentation_agreement"</span><span class="p">:</span> <span class="n">seg_agreement</span><span class="p">,</span>
+        <span class="s2">"stage_summary"</span><span class="p">:</span> <span class="n">stages</span><span class="p">,</span>
+    <span class="p">}</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">frame</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">results_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">out</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">frame</span>
+
+    <span class="n">log</span><span class="p">(</span><span class="s2">"profiles"</span><span class="p">)</span>
+    <span class="n">flagged</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">flags</span><span class="p">[</span><span class="s2">"image_id"</span><span class="p">])</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">flags</span><span class="o">.</span><span class="n">empty</span> <span class="k">else</span> <span class="nb">frozenset</span><span class="p">()</span>
+    <span class="n">raw_by_op</span> <span class="o">=</span> <span class="n">build_raw_profiles</span><span class="p">(</span>
+        <span class="n">config</span><span class="p">,</span> <span class="n">paths</span><span class="p">,</span> <span class="n">wells_meta</span><span class="p">,</span> <span class="n">workers</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">table</span><span class="p">[</span><span class="s2">"image_id"</span><span class="p">]),</span> <span class="n">apr_fields</span><span class="p">,</span> <span class="n">flagged</span>
+    <span class="p">)</span>
+    <span class="n">operation</span><span class="p">,</span> <span class="n">operation_table</span> <span class="o">=</span> <span class="n">choose_operation</span><span class="p">(</span><span class="n">raw_by_op</span><span class="p">)</span>
+    <span class="n">operation_table</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">results_dir</span> <span class="o">/</span> <span class="s2">"aggregation_choice.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">out</span><span class="p">[</span><span class="s2">"aggregation_operation"</span><span class="p">]</span> <span class="o">=</span> <span class="n">operation</span>
+    <span class="n">raw</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="o">**</span><span class="n">raw_by_op</span><span class="p">[</span><span class="n">operation</span><span class="p">],</span>
+        <span class="n">PUBLISHED</span><span class="p">:</span> <span class="n">raw_by_op</span><span class="p">[</span><span class="s2">"mean"</span><span class="p">][</span><span class="n">PUBLISHED</span><span class="p">],</span>
+    <span class="p">}</span>
+    <span class="n">processed</span> <span class="o">=</span> <span class="n">process_profiles</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">raw</span><span class="p">,</span> <span class="n">paths</span><span class="p">)</span>
+    <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"feature"</span><span class="p">:</span> <span class="n">processed</span><span class="p">[</span><span class="s2">"degenerate_features"</span><span class="p">]})</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span>
+        <span class="n">results_dir</span> <span class="o">/</span> <span class="s2">"degenerate_features.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span>
+    <span class="p">)</span>
+    <span class="n">log</span><span class="p">(</span><span class="s2">"evaluation"</span><span class="p">)</span>
+    <span class="n">evaluated</span> <span class="o">=</span> <span class="n">evaluate_profiles</span><span class="p">(</span>
+        <span class="n">config</span><span class="p">,</span> <span class="n">processed</span><span class="p">,</span> <span class="n">raw</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">config</span><span class="p">[</span><span class="s2">"umap"</span><span class="p">][</span><span class="s2">"seed"</span><span class="p">])</span>
+    <span class="p">)</span>
+    <span class="n">evaluated</span><span class="p">[</span><span class="s2">"metrics"</span><span class="p">]</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">results_dir</span> <span class="o">/</span> <span class="s2">"profile_metrics.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">evaluation</span><span class="o">.</span><span class="n">paired_drops</span><span class="p">(</span>
+        <span class="n">evaluated</span><span class="p">[</span><span class="s2">"per_perturbation"</span><span class="p">],</span>
+        <span class="n">reference</span><span class="o">=</span><span class="s2">"A_dense_subset"</span><span class="p">,</span>
+        <span class="n">feature_set</span><span class="o">=</span><span class="s2">"baseline_selected"</span><span class="p">,</span>
+        <span class="n">seed</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">config</span><span class="p">[</span><span class="s2">"umap"</span><span class="p">][</span><span class="s2">"seed"</span><span class="p">]),</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">results_dir</span> <span class="o">/</span> <span class="s2">"apr_paired_drops.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">evaluated</span><span class="p">[</span><span class="s2">"per_perturbation"</span><span class="p">]</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span>
+        <span class="n">results_dir</span> <span class="o">/</span> <span class="s2">"replicate_per_perturbation.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span>
+    <span class="p">)</span>
+    <span class="n">agreement</span> <span class="o">=</span> <span class="n">agreement_tables</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">raw</span><span class="p">,</span> <span class="n">processed</span><span class="p">)</span>
+    <span class="n">agreement</span><span class="p">[</span><span class="s2">"agreement_summary"</span><span class="p">]</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span>
+        <span class="n">results_dir</span> <span class="o">/</span> <span class="s2">"agreement_summary.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span>
+    <span class="p">)</span>
+    <span class="n">agreement</span><span class="p">[</span><span class="s2">"similarity_agreement"</span><span class="p">]</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span>
+        <span class="n">results_dir</span> <span class="o">/</span> <span class="s2">"similarity_agreement.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span>
+    <span class="p">)</span>
+    <span class="n">agreement</span><span class="p">[</span><span class="s2">"feature_agreement"</span><span class="p">]</span><span class="o">.</span><span class="n">to_parquet</span><span class="p">(</span>
+        <span class="n">results_dir</span> <span class="o">/</span> <span class="s2">"feature_agreement.parquet"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span>
+    <span class="p">)</span>
+    <span class="n">coverage</span> <span class="o">=</span> <span class="n">feature_coverage</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="n">profiles</span><span class="o">.</span><span class="n">BASELINE</span><span class="p">],</span> <span class="n">raw</span><span class="p">[</span><span class="n">PUBLISHED</span><span class="p">])</span>
+    <span class="n">coverage</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">results_dir</span> <span class="o">/</span> <span class="s2">"feature_coverage.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">decision</span> <span class="o">=</span> <span class="n">apr_decision</span><span class="p">(</span>
+        <span class="n">config</span><span class="p">,</span> <span class="n">evaluated</span><span class="p">[</span><span class="s2">"metrics"</span><span class="p">],</span> <span class="n">agreement</span><span class="p">[</span><span class="s2">"feature_agreement"</span><span class="p">],</span> <span class="n">storage</span>
+    <span class="p">)</span>
+    <span class="n">decision</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">results_dir</span> <span class="o">/</span> <span class="s2">"apr_decision.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">log</span><span class="p">(</span><span class="s2">"embeddings"</span><span class="p">)</span>
+    <span class="n">embedding</span> <span class="o">=</span> <span class="n">umap_embeddings</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">processed</span><span class="p">)</span>
+    <span class="n">embedding</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">results_dir</span> <span class="o">/</span> <span class="s2">"umap_embedding.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">exploratory</span> <span class="o">=</span> <span class="n">exploratory_embeddings</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">processed</span><span class="p">,</span> <span class="n">tables</span><span class="p">[</span><span class="s2">"apr_fidelity"</span><span class="p">])</span>
+    <span class="n">exploratory</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">results_dir</span> <span class="o">/</span> <span class="s2">"umap_exploratory.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">wells_table</span> <span class="o">=</span> <span class="n">well_summary</span><span class="p">(</span>
+        <span class="n">wells_meta</span><span class="p">,</span>
+        <span class="n">raw</span><span class="p">,</span>
+        <span class="n">tables</span><span class="p">[</span><span class="s2">"image_quality"</span><span class="p">],</span>
+        <span class="n">tables</span><span class="p">[</span><span class="s2">"apr_fidelity"</span><span class="p">],</span>
+        <span class="n">flags</span><span class="p">,</span>
+        <span class="n">embedding</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">wells_table</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">results_dir</span> <span class="o">/</span> <span class="s2">"well_summary.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">summaries</span><span class="o">.</span><span class="n">count_agreement</span><span class="p">(</span><span class="n">wells_table</span><span class="p">)</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span>
+        <span class="n">results_dir</span> <span class="o">/</span> <span class="s2">"count_agreement.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span>
+    <span class="p">)</span>
+    <span class="n">out</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="s2">"metrics"</span><span class="p">:</span> <span class="n">evaluated</span><span class="p">[</span><span class="s2">"metrics"</span><span class="p">],</span>
+            <span class="s2">"per_perturbation"</span><span class="p">:</span> <span class="n">evaluated</span><span class="p">[</span><span class="s2">"per_perturbation"</span><span class="p">],</span>
+            <span class="s2">"agreement"</span><span class="p">:</span> <span class="n">agreement</span><span class="p">,</span>
+            <span class="s2">"coverage"</span><span class="p">:</span> <span class="n">coverage</span><span class="p">,</span>
+            <span class="s2">"decision"</span><span class="p">:</span> <span class="n">decision</span><span class="p">,</span>
+            <span class="s2">"embedding"</span><span class="p">:</span> <span class="n">embedding</span><span class="p">,</span>
+            <span class="s2">"exploratory"</span><span class="p">:</span> <span class="n">exploratory</span><span class="p">,</span>
+            <span class="s2">"wells_meta"</span><span class="p">:</span> <span class="n">wells_meta</span><span class="p">,</span>
+            <span class="s2">"raw"</span><span class="p">:</span> <span class="n">raw</span><span class="p">,</span>
+            <span class="s2">"processed_columns"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"selected"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">processed</span><span class="p">[</span><span class="s2">"selected_columns"</span><span class="p">]),</span>
+                <span class="s2">"shared_with_published"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">processed</span><span class="p">[</span><span class="s2">"shared_with_published"</span><span class="p">]),</span>
+            <span class="p">},</span>
+        <span class="p">},</span>
+    <span class="p">)</span>
+    <span class="n">out</span><span class="p">[</span><span class="s2">"table_counts"</span><span class="p">]</span> <span class="o">=</span> <span class="n">warehouse</span><span class="o">.</span><span class="n">refresh_database</span><span class="p">(</span><span class="n">paths</span><span class="p">,</span> <span class="n">results_dir</span><span class="p">)</span>
+    <span class="n">write_json</span><span class="p">(</span>
+        <span class="n">results_dir</span> <span class="o">/</span> <span class="s2">"summary.json"</span><span class="p">,</span>
+        <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">out</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="p">(</span><span class="nb">dict</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))},</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2024, DBMI Community.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__center">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.0.4.
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

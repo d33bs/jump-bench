@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>jump-bench &#8212; jump-bench  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=5e84cc63" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="JUMP: CP-Anywhere Profiling and APR Evaluation" href="experiment-plan.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="#">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">jump-bench</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="experiment-plan.html">
+    JUMP: CP-Anywhere Profiling and APR Evaluation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="two-plates.html">
+    Plate 1 and plate 2 side by side
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="morphem.html">
+    MorphEm embeddings
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="python-api.html">
+    Python API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/d33bs/jump-bench" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="experiment-plan.html">
+    JUMP: CP-Anywhere Profiling and APR Evaluation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="two-plates.html">
+    Plate 1 and plate 2 side by side
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="morphem.html">
+    MorphEm embeddings
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="python-api.html">
+    Python API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/d33bs/jump-bench" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <!-- include contents from the root readme -->
+<section id="jump-bench">
+<h1>jump-bench<a class="headerlink" href="#jump-bench" title="Link to this heading">#</a></h1>
+<p>This project tests CP-Anywhere profiling and the APR image format on one plate of JUMP Cell Painting data.</p>
+<p>APR (Adaptive Particle Representation) stores an image as a set of particles that are large in flat areas and small near detail. The goal is to learn whether APR keeps the biology in the profiles while it saves space.</p>
+<p>The plate is <code class="docutils literal notranslate"><span class="pre">BR00126113</span></code> from <code class="docutils literal notranslate"><span class="pre">cpg0016-jump</span></code> (source 4, batch <code class="docutils literal notranslate"><span class="pre">2021_08_23_Batch12</span></code>). It is a JUMP-Target compound plate with 384 wells, 9 fields per well and 5 channels.</p>
+<section id="what-the-workflow-does">
+<h2>What the workflow does<a class="headerlink" href="#what-the-workflow-does" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Download the plate and its metadata. The download is pinned and checked against S3.</p></li>
+<li><p>Measure image quality with CP-Anywhere and Dogscope.</p></li>
+<li><p>Segment nuclei, cells and cytoplasm with CP-Anywhere AutoSegment.</p></li>
+<li><p>Extract the full set of engineered features.</p></li>
+<li><p>Encode each image with APR at four tolerances. Measure size and reconstruction error.</p></li>
+<li><p>Repeat segmentation and features on APR images for a fixed subset of wells.</p></li>
+<li><p>Build well profiles with PyCytominer. Compare them with the published CellProfiler profiles.</p></li>
+<li><p>Store everything in a Parquet and DuckDB warehouse.</p></li>
+<li><p>Embed nucleus crops with MorphEm in a separate GPU pass (original and APR images).</p></li>
+<li><p>Write an HTML report with an interactive UMAP, benchmarks and a decision about native APR features.</p></li>
+</ol>
+<p>The plan is in <code class="docutils literal notranslate"><span class="pre">docs/src/experiment-plan.md</span></code>. The settings are in <code class="docutils literal notranslate"><span class="pre">configs/cpg0016_plate.yaml</span></code>.</p>
+</section>
+<section id="run-it">
+<h2>Run it<a class="headerlink" href="#run-it" title="Link to this heading">#</a></h2>
+<p>Large files stay outside Git. Set <code class="docutils literal notranslate"><span class="pre">JUMP_BENCH_DATA_DIR</span></code> to a folder with plenty of space.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>sync<span class="w"> </span>--all-groups
+<span class="nb">export</span><span class="w"> </span><span class="nv">JUMP_BENCH_DATA_DIR</span><span class="o">=</span>/path/to/storage/jump-bench
+
+scripts/stage_plate.sh<span class="w">                       </span><span class="c1"># download the plate (44 GB)</span>
+uv<span class="w"> </span>run<span class="w"> </span>jump-bench<span class="w"> </span>manifest<span class="w">                   </span><span class="c1"># check the download</span>
+uv<span class="w"> </span>run<span class="w"> </span>jump-bench<span class="w"> </span>tune<span class="w">                       </span><span class="c1"># choose segmentation settings</span>
+uv<span class="w"> </span>run<span class="w"> </span>jump-bench<span class="w"> </span>run<span class="w"> </span>--run_id<span class="w"> </span>main_apr<span class="w"> </span>--well_set<span class="w"> </span>apr<span class="w"> </span>--workers<span class="w"> </span><span class="m">14</span>
+uv<span class="w"> </span>run<span class="w"> </span>jump-bench<span class="w"> </span>run<span class="w"> </span>--run_id<span class="w"> </span>main_rest<span class="w"> </span>--well_set<span class="w"> </span>rest<span class="w"> </span>--workers<span class="w"> </span><span class="m">14</span>
+uv<span class="w"> </span>run<span class="w"> </span>jump-bench<span class="w"> </span>analyze<span class="w"> </span>--run_ids<span class="w"> </span>main_apr,main_rest
+uv<span class="w"> </span>run<span class="w"> </span>jump-bench<span class="w"> </span>benchmark<span class="w">                  </span><span class="c1"># run on an idle machine</span>
+uv<span class="w"> </span>run<span class="w"> </span>jump-bench<span class="w"> </span>crops<span class="w"> </span>--wells<span class="w"> </span>A01,B02<span class="w">      </span><span class="c1"># JPEG, TIFF and APR object crops</span>
+uv<span class="w"> </span>run<span class="w"> </span>jump-bench<span class="w"> </span>report<span class="w"> </span>--run_ids<span class="w"> </span>main_apr,main_rest
+</pre></div>
+</div>
+<p>Each <code class="docutils literal notranslate"><span class="pre">run</span></code> can restart. It skips fields that finished.</p>
+<section id="run-it-again-and-compare">
+<h3>Run it again and compare<a class="headerlink" href="#run-it-again-and-compare" title="Link to this heading">#</a></h3>
+<p>To repeat the plate with a newer CP-Anywhere, make a second data root that keeps the downloaded images and the tuned segmenters, then compare the two runs.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>scripts/new_data_root.sh<span class="w"> </span>/path/to/jump-bench<span class="w"> </span>/path/to/jump-bench-v2
+<span class="nb">export</span><span class="w"> </span><span class="nv">JUMP_BENCH_DATA_DIR</span><span class="o">=</span>/path/to/jump-bench-v2<span class="w"> </span><span class="nv">JUMP_BENCH_SHARED_DIR</span><span class="o">=</span>/path/to/jump-bench
+<span class="c1"># run, then:</span>
+<span class="nv">PREVIOUS_ROOT</span><span class="o">=</span>/path/to/jump-bench<span class="w"> </span><span class="nv">PREVIOUS_LABEL</span><span class="o">=</span><span class="s2">"cp-anywhere 0.0.9"</span><span class="w"> </span>scripts/finalize.sh
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">jump-bench</span> <span class="pre">compare_runs</span></code> compares stage times, profile metrics, APR verdicts and the feature values of a random sample of fields. The report gets a comparison section.</p>
+</section>
+<section id="add-a-second-plate">
+<h3>Add a second plate<a class="headerlink" href="#add-a-second-plate" title="Link to this heading">#</a></h3>
+<p>A second plate uses its own config file and its own data root. The settings and the decision thresholds stay the same, so the two plates can be compared.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">JUMP_BENCH_CONFIG</span><span class="o">=</span>configs/cpg0016_plate2.yaml<span class="w"> </span><span class="nv">JUMP_BENCH_DATA_DIR</span><span class="o">=</span>/path/to/jump-bench-plate2
+<span class="nv">SOURCE</span><span class="o">=</span>source_4<span class="w"> </span><span class="nv">BATCH</span><span class="o">=</span>2021_08_30_Batch13<span class="w"> </span><span class="nv">PLATE</span><span class="o">=</span>BR00127145<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">MEAS</span><span class="o">=</span>BR00127145__2021-09-22T04_01_46-Measurement1<span class="w"> </span>scripts/stage_plate.sh
+<span class="c1"># then: manifest, tune, run, analyze, as above</span>
+<span class="nv">OTHER_ROOT</span><span class="o">=</span>/path/to/jump-bench<span class="w"> </span><span class="nv">OTHER_PLATE</span><span class="o">=</span>BR00126113<span class="w"> </span>scripts/finalize_morphem.sh
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">scripts/rerun.sh</span></code> runs these steps one by one (<code class="docutils literal notranslate"><span class="pre">stage</span></code>, <code class="docutils literal notranslate"><span class="pre">prepare</span></code>, <code class="docutils literal notranslate"><span class="pre">main</span></code>, <code class="docutils literal notranslate"><span class="pre">sweep</span></code>, <code class="docutils literal notranslate"><span class="pre">finalize</span></code>, <code class="docutils literal notranslate"><span class="pre">morphem</span></code>, <code class="docutils literal notranslate"><span class="pre">final</span></code>). <code class="docutils literal notranslate"><span class="pre">jump-bench</span> <span class="pre">compare_plates</span></code> sets the APR verdicts, profile metrics, cell counts and agreement with the published profiles of the two plates side by side. The report gets a “Second plate” section.</p>
+</section>
+<section id="morphem-pass-needs-a-gpu">
+<h3>MorphEm pass (needs a GPU)<a class="headerlink" href="#morphem-pass-needs-a-gpu" title="Link to this heading">#</a></h3>
+<p>MorphEm is a learned model. It is kept apart from the engineered features, and it does not change the APR decision.
+torch is not a project dependency, so the pass uses its own environment.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>scripts/morphem_env.sh<span class="w">                       </span><span class="c1"># separate environment with torch</span>
+uv<span class="w"> </span>run<span class="w"> </span>jump-bench<span class="w"> </span>morphem_download<span class="w">           </span><span class="c1"># pinned model, stored under the data folder</span>
+scripts/run_morphem.sh<span class="w">                       </span><span class="c1"># embeds every field; retries and skips finished fields</span>
+uv<span class="w"> </span>run<span class="w"> </span>jump-bench<span class="w"> </span>morphem_analyze<span class="w">            </span><span class="c1"># profiles, metrics, decision, UMAP, warehouse tables</span>
+uv<span class="w"> </span>run<span class="w"> </span>jump-bench<span class="w"> </span>report<span class="w"> </span>--run_ids<span class="w"> </span>main_apr,main_rest
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">--wells</span> <span class="pre">A01,B02</span></code> and <code class="docutils literal notranslate"><span class="pre">--limit</span> <span class="pre">10</span></code> with <code class="docutils literal notranslate"><span class="pre">jump-bench</span> <span class="pre">morphem</span></code> for a small trial. See <code class="docutils literal notranslate"><span class="pre">docs/src/morphem.md</span></code>.</p>
+</section>
+<section id="time-against-traditional-cellprofiler-linux-container">
+<h3>Time against traditional CellProfiler (Linux, container)<a class="headerlink" href="#time-against-traditional-cellprofiler-linux-container" title="Link to this heading">#</a></h3>
+<p>This step runs the pipeline the JUMP consortium used (<code class="docutils literal notranslate"><span class="pre">JUMP_analysis_v3.cppipe</span></code>) on a few fields. It uses CellProfiler 4.2.8 in an Apptainer container. Use it to compare time and results with CP-Anywhere. It needs Linux, because Apptainer does not run on macOS. Use <code class="docutils literal notranslate"><span class="pre">--runtime</span> <span class="pre">docker</span></code> elsewhere.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>scripts/cellprofiler_env.sh<span class="w">                  </span><span class="c1"># installs Apptainer from conda-forge (no root) and builds the image</span>
+uv<span class="w"> </span>run<span class="w"> </span>jump-bench<span class="w"> </span>cellprofiler<span class="w"> </span>--run_id<span class="w"> </span>cp_sample<span class="w"> </span>--wells<span class="w"> </span>C01,G01,K01,O01<span class="w"> </span>--workers<span class="w"> </span><span class="m">14</span>
+uv<span class="w"> </span>run<span class="w"> </span>jump-bench<span class="w"> </span>cellprofiler_compare<span class="w"> </span>--run_id<span class="w"> </span>cp_sample
+</pre></div>
+</div>
+<p>Each field gets its own container run, as in the published analysis. The pipeline file is not stored in this repository because its source repository has no license. It is downloaded from a pinned commit and checked against a SHA-256. The command also downloads the brightfield images of the chosen fields, because this pipeline measures them. The run writes <code class="docutils literal notranslate"><span class="pre">fields.csv</span></code> (time, CPU and peak memory per field), <code class="docutils literal notranslate"><span class="pre">modules.csv</span></code> (time per module), <code class="docutils literal notranslate"><span class="pre">published_agreement.csv</span></code> (objects and columns compared with the published per-site outputs) and <code class="docutils literal notranslate"><span class="pre">timing_comparison.csv</span></code>.</p>
+</section>
+</section>
+<section id="results">
+<h2>Results<a class="headerlink" href="#results" title="Link to this heading">#</a></h2>
+<p>The report is the <code class="docutils literal notranslate"><span class="pre">report/</span></code> page of the project documentation site. The warehouse is a DuckDB file and Parquet tables in <code class="docutils literal notranslate"><span class="pre">$JUMP_BENCH_DATA_DIR/warehouse</span></code>.</p>
+</section>
+<section id="develop">
+<h2>Develop<a class="headerlink" href="#develop" title="Link to this heading">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>--frozen<span class="w"> </span>pytest
+pre-commit<span class="w"> </span>run<span class="w"> </span>--all-files
+</pre></div>
+</div>
+<p><a href="report/index.html">Open the report</a> (interactive UMAP, benchmarks, decision).</p><div class="toctree-wrapper compound">
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="experiment-plan.html">JUMP: CP-Anywhere Profiling and APR Evaluation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="experiment-plan.html#repository-setup-and-reproducibility">Repository setup and reproducibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="experiment-plan.html#objectives">1. Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="experiment-plan.html#dataset-and-execution">2. Dataset and execution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="experiment-plan.html#processing-workflow">3. Processing workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="experiment-plan.html#apr-experiment">4. APR experiment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="experiment-plan.html#warehouse-design">5. Warehouse design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="experiment-plan.html#full-performance-benchmarking">6. Full performance benchmarking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="experiment-plan.html#profile-generation-and-biological-evaluation">7. Profile generation and biological evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="experiment-plan.html#umap-and-final-reporting">8. UMAP and final reporting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="experiment-plan.html#decision-criteria-and-next-steps">9. Decision criteria and next steps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="experiment-plan.html#deliverables">10. Deliverables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="experiment-plan.html#references-and-project-resources">References and project resources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="experiment-plan.html#assumptions-to-verify">Assumptions to verify</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="two-plates.html">Plate 1 and plate 2 side by side</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="two-plates.html#the-short-answer">The short answer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="two-plates.html#apr-verdicts-by-tolerance-condition-b-images-rebuilt-from-apr">APR verdicts by tolerance (condition B, images rebuilt from APR)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="two-plates.html#morphem-embeddings-a-separate-pass">MorphEm (embeddings, a separate pass)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="two-plates.html#cell-counts-against-the-published-cellprofiler-profiles">Cell counts against the published CellProfiler profiles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="two-plates.html#agreement-with-the-published-profile-by-feature-family">Agreement with the published profile, by feature family</a></li>
+<li class="toctree-l2"><a class="reference internal" href="two-plates.html#whole-plate-profile-metrics-dense-baseline">Whole-plate profile metrics (dense baseline)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="two-plates.html#time">Time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="two-plates.html#what-is-not-settled">What is not settled</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="morphem.html">MorphEm embeddings</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="morphem.html#what-it-does">What it does</a></li>
+<li class="toctree-l2"><a class="reference internal" href="morphem.html#conditions">Conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="morphem.html#how-it-is-judged">How it is judged</a></li>
+<li class="toctree-l2"><a class="reference internal" href="morphem.html#check-against-the-model-card">Check against the model card</a></li>
+<li class="toctree-l2"><a class="reference internal" href="morphem.html#where-things-are">Where things are</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="python-api.html">Python API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="python-api.html#jump-bench-config">jump_bench.config</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-api.html#jump-bench-data">jump_bench.data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-api.html#jump-bench-reference">jump_bench.reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-api.html#jump-bench-quality">jump_bench.quality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-api.html#jump-bench-segmentation">jump_bench.segmentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-api.html#jump-bench-apr">jump_bench.apr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-api.html#jump-bench-features">jump_bench.features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-api.html#jump-bench-pipeline">jump_bench.pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-api.html#jump-bench-workflow">jump_bench.workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-api.html#jump-bench-warehouse">jump_bench.warehouse</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-api.html#jump-bench-profiles">jump_bench.profiles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-api.html#jump-bench-evaluation">jump_bench.evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-api.html#jump-bench-summaries">jump_bench.summaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-api.html#jump-bench-analysis">jump_bench.analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-api.html#jump-bench-benchmarks">jump_bench.benchmarks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-api.html#jump-bench-crops">jump_bench.crops</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-api.html#jump-bench-morphem">jump_bench.morphem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-api.html#jump-bench-morphem-analysis">jump_bench.morphem_analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-api.html#jump-bench-figures">jump_bench.figures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-api.html#jump-bench-reporting">jump_bench.reporting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-api.html#jump-bench-cli">jump_bench.cli</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="right-next"
+       href="experiment-plan.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">JUMP: CP-Anywhere Profiling and APR Evaluation</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2024, DBMI Community.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__center">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.0.4.
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

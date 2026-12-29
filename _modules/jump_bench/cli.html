@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>jump_bench.cli &#8212; jump-bench  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=5e84cc63" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/jump_bench/cli';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">jump-bench</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../experiment-plan.html">
+    JUMP: CP-Anywhere Profiling and APR Evaluation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../two-plates.html">
+    Plate 1 and plate 2 side by side
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../morphem.html">
+    MorphEm embeddings
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python-api.html">
+    Python API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/d33bs/jump-bench" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../experiment-plan.html">
+    JUMP: CP-Anywhere Profiling and APR Evaluation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../two-plates.html">
+    Plate 1 and plate 2 side by side
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../morphem.html">
+    MorphEm embeddings
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python-api.html">
+    Python API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/d33bs/jump-bench" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">jump_bench.cli</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for jump_bench.cli</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Command line interface for jump-bench."""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">platform</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">fire</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">jump_bench</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">analysis</span><span class="p">,</span>
+    <span class="n">apr_sweep</span><span class="p">,</span>
+    <span class="n">benchmarks</span><span class="p">,</span>
+    <span class="n">cellprofiler_run</span><span class="p">,</span>
+    <span class="n">crops</span><span class="p">,</span>
+    <span class="n">data</span><span class="p">,</span>
+    <span class="n">morphem</span><span class="p">,</span>
+    <span class="n">morphem_analysis</span><span class="p">,</span>
+    <span class="n">pipeline</span><span class="p">,</span>
+    <span class="n">plate_comparison</span><span class="p">,</span>
+    <span class="n">profiles</span><span class="p">,</span>
+    <span class="n">reference</span><span class="p">,</span>
+    <span class="n">run_comparison</span><span class="p">,</span>
+    <span class="n">warehouse</span><span class="p">,</span>
+    <span class="n">workflow</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">jump_bench.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">Config</span><span class="p">,</span> <span class="n">DataPaths</span><span class="p">,</span> <span class="n">load_config</span><span class="p">,</span> <span class="n">with_apr_tolerances</span>
+
+<span class="n">REPO_ROOT</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parents</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+<span class="n">_COMPARED</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"stage_summary"</span><span class="p">,</span> <span class="s2">"profile_metrics"</span><span class="p">,</span> <span class="s2">"apr_decision"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_prepare</span><span class="p">(</span>
+    <span class="n">config_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">data_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">apr_tolerances</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Config</span><span class="p">,</span> <span class="n">DataPaths</span><span class="p">]:</span>
+    <span class="n">config</span> <span class="o">=</span> <span class="n">load_config</span><span class="p">(</span><span class="n">config_path</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">apr_tolerances</span><span class="p">:</span>
+        <span class="n">config</span> <span class="o">=</span> <span class="n">with_apr_tolerances</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">apr_tolerances</span><span class="p">)</span>
+    <span class="n">paths</span> <span class="o">=</span> <span class="n">DataPaths</span><span class="o">.</span><span class="n">from_env</span><span class="p">(</span><span class="n">data_dir</span><span class="p">)</span>
+    <span class="n">paths</span><span class="o">.</span><span class="n">ensure</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">config</span><span class="p">,</span> <span class="n">paths</span>
+
+
+<div class="viewcode-block" id="JumpBenchCLI">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.cli.JumpBenchCLI">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">JumpBenchCLI</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Steps of the single-plate JUMP benchmark. Run them in order."""</span>
+
+<div class="viewcode-block" id="JumpBenchCLI.metadata">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.cli.JumpBenchCLI.metadata">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">metadata</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">data_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Download the pinned JUMP and JUMP-Target metadata files."""</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">paths</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">data_dir</span><span class="p">)</span>
+        <span class="n">frame</span> <span class="o">=</span> <span class="n">reference</span><span class="o">.</span><span class="n">fetch_metadata</span><span class="p">(</span><span class="n">paths</span><span class="p">)</span>
+        <span class="n">frame</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">paths</span><span class="o">.</span><span class="n">manifests</span> <span class="o">/</span> <span class="s2">"metadata_files.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="JumpBenchCLI.manifest">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.cli.JumpBenchCLI.manifest">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">manifest</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">data_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">workers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">8</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Fetch pinned metadata and verify the downloaded plate against S3.</span>
+
+<span class="sd">        Writes ``manifests/source_manifest.parquet`` and a JSON summary.</span>
+<span class="sd">        """</span>
+        <span class="n">cfg</span><span class="p">,</span> <span class="n">paths</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">data_dir</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">reference</span><span class="o">.</span><span class="n">fetch_metadata</span><span class="p">(</span><span class="n">paths</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+        <span class="n">table</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">load_image_table</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">paths</span><span class="p">)</span>
+        <span class="n">expected</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">table</span><span class="p">)</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">cfg</span><span class="p">[</span><span class="s2">"dataset"</span><span class="p">][</span><span class="s2">"channels"</span><span class="p">])</span>
+        <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+        <span class="n">manifest</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">build_source_manifest</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">paths</span><span class="p">,</span> <span class="n">table</span><span class="p">,</span> <span class="n">workers</span><span class="o">=</span><span class="n">workers</span><span class="p">)</span>
+        <span class="n">summary</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">summarize_manifest</span><span class="p">(</span><span class="n">manifest</span><span class="p">,</span> <span class="n">expected</span><span class="p">)</span>
+        <span class="n">summary</span><span class="p">[</span><span class="s2">"seconds"</span><span class="p">]</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span>
+        <span class="n">manifest</span><span class="o">.</span><span class="n">to_parquet</span><span class="p">(</span><span class="n">paths</span><span class="o">.</span><span class="n">manifests</span> <span class="o">/</span> <span class="s2">"source_manifest.parquet"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="p">(</span><span class="n">paths</span><span class="o">.</span><span class="n">manifests</span> <span class="o">/</span> <span class="s2">"source_manifest_summary.json"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
+            <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">summary</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">summary</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="nb">str</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="JumpBenchCLI.tune">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.cli.JumpBenchCLI.tune">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">tune</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">data_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">workers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Tune automatic segmentation for the dense and each APR representation."""</span>
+        <span class="n">cfg</span><span class="p">,</span> <span class="n">paths</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">data_dir</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">workflow</span><span class="o">.</span><span class="n">tune_segmentation</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">paths</span><span class="p">,</span> <span class="n">workers</span><span class="o">=</span><span class="n">workers</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="JumpBenchCLI.run">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.cli.JumpBenchCLI.run">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">run_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">config</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">data_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">limit</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">wells</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">workers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">8</span><span class="p">,</span>
+        <span class="n">output_root</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">well_set</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"all"</span><span class="p">,</span>
+        <span class="n">reverse</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">skip_features</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">skip_apr_features</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">skip_independent_segmentation</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">write_previews</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="n">write_apr_files</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="n">apr_tolerances</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Process fields (restartable).</span>
+
+<span class="sd">        ``wells`` is a comma-separated list, e.g. ``A01,B02``. ``well_set`` is</span>
+<span class="sd">        ``all``, ``apr`` (wells that also get APR-condition features at the</span>
+<span class="sd">        configured sites) or ``rest`` (every other well, baseline features only).</span>
+<span class="sd">        ``apr_tolerances`` (for example ``128,192``) replaces the configured APR</span>
+<span class="sd">        settings, for exploratory sweeps; combine it with</span>
+<span class="sd">        ``skip_independent_segmentation`` because no segmenter is tuned for them.</span>
+<span class="sd">        """</span>
+        <span class="n">cfg</span><span class="p">,</span> <span class="n">paths</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">data_dir</span><span class="p">,</span> <span class="n">apr_tolerances</span><span class="p">)</span>
+        <span class="n">table</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">load_image_table</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">paths</span><span class="p">)</span>
+        <span class="n">wells_meta</span> <span class="o">=</span> <span class="n">reference</span><span class="o">.</span><span class="n">plate_wells</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">paths</span><span class="p">)</span>
+        <span class="n">apr_wells</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">workflow</span><span class="o">.</span><span class="n">select_apr_feature_wells</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">wells_meta</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">well_set</span> <span class="o">!=</span> <span class="s2">"all"</span><span class="p">:</span>
+            <span class="n">inside</span> <span class="o">=</span> <span class="n">table</span><span class="p">[</span><span class="s2">"well"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">apr_wells</span><span class="p">)</span>
+            <span class="n">table</span> <span class="o">=</span> <span class="n">table</span><span class="p">[</span><span class="n">inside</span><span class="p">]</span> <span class="k">if</span> <span class="n">well_set</span> <span class="o">==</span> <span class="s2">"apr"</span> <span class="k">else</span> <span class="n">table</span><span class="p">[</span><span class="o">~</span><span class="n">inside</span><span class="p">]</span>
+        <span class="n">apr_fields</span> <span class="o">=</span> <span class="n">workflow</span><span class="o">.</span><span class="n">apr_feature_fields</span><span class="p">(</span>
+            <span class="n">cfg</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">load_image_table</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">paths</span><span class="p">),</span> <span class="n">wells_meta</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">wells</span><span class="p">:</span>
+            <span class="c1"># fire turns "A01,B02" into a tuple, so accept both forms</span>
+            <span class="n">selected</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">wells</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">wells</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">w</span><span class="p">)</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">wells</span><span class="p">]</span>
+            <span class="p">)</span>
+            <span class="n">table</span> <span class="o">=</span> <span class="n">table</span><span class="p">[</span><span class="n">table</span><span class="p">[</span><span class="s2">"well"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">selected</span><span class="p">)]</span>
+        <span class="n">image_ids</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">table</span><span class="p">[</span><span class="s2">"image_id"</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">reverse</span><span class="p">:</span>
+            <span class="c1"># lets a second run work from the other end of the same queue</span>
+            <span class="n">image_ids</span> <span class="o">=</span> <span class="n">image_ids</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">image_ids</span> <span class="o">=</span> <span class="n">image_ids</span><span class="p">[:</span> <span class="n">limit</span> <span class="ow">or</span> <span class="kc">None</span><span class="p">]</span>
+        <span class="n">ctx</span> <span class="o">=</span> <span class="n">workflow</span><span class="o">.</span><span class="n">build_context</span><span class="p">(</span>
+            <span class="n">cfg</span><span class="p">,</span>
+            <span class="n">paths</span><span class="p">,</span>
+            <span class="n">run_id</span><span class="p">,</span>
+            <span class="n">Path</span><span class="p">(</span><span class="n">output_root</span><span class="p">)</span> <span class="k">if</span> <span class="n">output_root</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">apr_fields</span><span class="o">=</span><span class="n">apr_fields</span><span class="p">,</span>
+            <span class="n">skip_features</span><span class="o">=</span><span class="n">skip_features</span><span class="p">,</span>
+            <span class="n">skip_apr_features</span><span class="o">=</span><span class="n">skip_apr_features</span> <span class="ow">or</span> <span class="n">well_set</span> <span class="o">==</span> <span class="s2">"rest"</span><span class="p">,</span>
+            <span class="n">write_previews</span><span class="o">=</span><span class="n">write_previews</span><span class="p">,</span>
+            <span class="n">write_apr_files</span><span class="o">=</span><span class="n">write_apr_files</span><span class="p">,</span>
+            <span class="n">skip_independent_segmentation</span><span class="o">=</span><span class="n">skip_independent_segmentation</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">run_dir</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">output_root</span> <span class="o">/</span> <span class="s2">"runs"</span> <span class="o">/</span> <span class="n">run_id</span>
+        <span class="n">run_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">record</span> <span class="o">=</span> <span class="n">workflow</span><span class="o">.</span><span class="n">experiment_record</span><span class="p">(</span>
+            <span class="n">cfg</span><span class="p">,</span> <span class="n">run_id</span><span class="p">,</span> <span class="n">REPO_ROOT</span><span class="p">,</span> <span class="p">{</span><span class="s2">"workers"</span><span class="p">:</span> <span class="n">workers</span><span class="p">,</span> <span class="s2">"fields"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">image_ids</span><span class="p">)}</span>
+        <span class="p">)</span>
+        <span class="p">(</span><span class="n">run_dir</span> <span class="o">/</span> <span class="s2">"experiment.json"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+        <span class="n">counts</span> <span class="o">=</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">run_fields</span><span class="p">(</span>
+            <span class="n">ctx</span><span class="p">,</span> <span class="n">image_ids</span><span class="p">,</span> <span class="n">workers</span><span class="p">,</span> <span class="n">log</span><span class="o">=</span><span class="n">run_dir</span> <span class="o">/</span> <span class="s2">"progress.log"</span>
+        <span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">counts</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="JumpBenchCLI.analyze">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.cli.JumpBenchCLI.analyze">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">analyze</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">run_ids</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">config</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">data_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">workers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">8</span><span class="p">,</span>
+        <span class="n">results_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Consolidate run records, build profiles, metrics and embeddings.</span>
+
+<span class="sd">        ``run_ids`` is a comma-separated list such as ``main_apr,main_rest``.</span>
+<span class="sd">        """</span>
+        <span class="n">cfg</span><span class="p">,</span> <span class="n">paths</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">data_dir</span><span class="p">)</span>
+        <span class="n">ids</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">run_ids</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">run_ids</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span>
+            <span class="k">else</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">run_ids</span><span class="p">]</span>
+        <span class="p">)</span>
+        <span class="n">results</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">results_dir</span><span class="p">)</span> <span class="k">if</span> <span class="n">results_dir</span> <span class="k">else</span> <span class="n">paths</span><span class="o">.</span><span class="n">reports</span> <span class="o">/</span> <span class="s2">"results"</span>
+        <span class="n">analysis</span><span class="o">.</span><span class="n">run_analysis</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">paths</span><span class="p">,</span> <span class="n">ids</span><span class="p">,</span> <span class="n">results</span><span class="p">,</span> <span class="n">workers</span><span class="o">=</span><span class="n">workers</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"results in </span><span class="si">{</span><span class="n">results</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="JumpBenchCLI.benchmark">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.cli.JumpBenchCLI.benchmark">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">benchmark</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"all"</span><span class="p">,</span>
+        <span class="n">config</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">data_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">scratch</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Run performance benchmarks on a fixed subset of fields.</span>
+
+<span class="sd">        ``kind`` is ``storage``, ``representations``, ``scaling``, ``image_size``,</span>
+<span class="sd">        ``overhead`` or ``all``.</span>
+<span class="sd">        Run on an otherwise idle machine; results go to ``&lt;data_dir&gt;/benchmarks``.</span>
+<span class="sd">        """</span>
+        <span class="n">cfg</span><span class="p">,</span> <span class="n">paths</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">data_dir</span><span class="p">)</span>
+        <span class="n">settings</span> <span class="o">=</span> <span class="n">cfg</span><span class="p">[</span><span class="s2">"benchmarks"</span><span class="p">]</span>
+        <span class="n">scratch_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">scratch</span> <span class="ow">or</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">"jump-bench-scratch-"</span><span class="p">))</span>
+        <span class="n">scratch_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">count</span><span class="p">,</span> <span class="n">repeats</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">settings</span><span class="p">[</span><span class="s2">"subset_fields"</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">settings</span><span class="p">[</span><span class="s2">"repeats"</span><span class="p">])</span>
+        <span class="n">kinds</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="p">[</span><span class="s2">"storage"</span><span class="p">,</span> <span class="s2">"representations"</span><span class="p">,</span> <span class="s2">"scaling"</span><span class="p">,</span> <span class="s2">"image_size"</span><span class="p">,</span> <span class="s2">"overhead"</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"all"</span>
+            <span class="k">else</span> <span class="p">[</span><span class="n">kind</span><span class="p">]</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">kinds</span><span class="p">:</span>
+            <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"storage"</span><span class="p">:</span>
+                <span class="n">frame</span> <span class="o">=</span> <span class="n">benchmarks</span><span class="o">.</span><span class="n">storage_access</span><span class="p">(</span>
+                    <span class="n">cfg</span><span class="p">,</span> <span class="n">paths</span><span class="p">,</span> <span class="n">scratch_dir</span><span class="p">,</span> <span class="n">count</span><span class="p">,</span> <span class="n">repeats</span>
+                <span class="p">)</span>
+            <span class="k">elif</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"representations"</span><span class="p">:</span>
+                <span class="n">frame</span> <span class="o">=</span> <span class="n">benchmarks</span><span class="o">.</span><span class="n">representation_costs</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">paths</span><span class="p">,</span> <span class="n">count</span><span class="p">,</span> <span class="n">repeats</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"scaling"</span><span class="p">:</span>
+                <span class="n">frame</span> <span class="o">=</span> <span class="n">benchmarks</span><span class="o">.</span><span class="n">worker_scaling</span><span class="p">(</span>
+                    <span class="n">cfg</span><span class="p">,</span>
+                    <span class="n">paths</span><span class="p">,</span>
+                    <span class="n">scratch_dir</span><span class="p">,</span>
+                    <span class="nb">int</span><span class="p">(</span><span class="n">settings</span><span class="p">[</span><span class="s2">"scaling_fields"</span><span class="p">]),</span>
+                    <span class="nb">list</span><span class="p">(</span><span class="n">settings</span><span class="p">[</span><span class="s2">"worker_counts"</span><span class="p">]),</span>
+                    <span class="n">repeats</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="k">elif</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"image_size"</span><span class="p">:</span>
+                <span class="n">frame</span> <span class="o">=</span> <span class="n">benchmarks</span><span class="o">.</span><span class="n">image_size_scaling</span><span class="p">(</span>
+                    <span class="n">cfg</span><span class="p">,</span>
+                    <span class="n">paths</span><span class="p">,</span>
+                    <span class="nb">list</span><span class="p">(</span><span class="n">settings</span><span class="p">[</span><span class="s2">"image_sizes"</span><span class="p">]),</span>
+                    <span class="nb">int</span><span class="p">(</span><span class="n">settings</span><span class="p">[</span><span class="s2">"image_size_fields"</span><span class="p">]),</span>
+                    <span class="n">repeats</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="k">elif</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"overhead"</span><span class="p">:</span>
+                <span class="n">frame</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([</span><span class="n">benchmarks</span><span class="o">.</span><span class="n">instrumentation_overhead</span><span class="p">()])</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown benchmark kind: </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">frame</span><span class="p">[</span><span class="s2">"hostname"</span><span class="p">]</span> <span class="o">=</span> <span class="n">platform</span><span class="o">.</span><span class="n">node</span><span class="p">()</span>
+            <span class="n">frame</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">paths</span><span class="o">.</span><span class="n">benchmarks</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span><span class="si">}</span><span class="s2"> rows in </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">s"</span><span class="p">)</span>
+        <span class="p">(</span><span class="n">paths</span><span class="o">.</span><span class="n">benchmarks</span> <span class="o">/</span> <span class="s2">"environment.json"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
+            <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">"hardware"</span><span class="p">:</span> <span class="n">workflow</span><span class="o">.</span><span class="n">hardware_description</span><span class="p">(),</span>
+                    <span class="s2">"software"</span><span class="p">:</span> <span class="n">workflow</span><span class="o">.</span><span class="n">software_versions</span><span class="p">(),</span>
+                <span class="p">},</span>
+                <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="JumpBenchCLI.crops">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.cli.JumpBenchCLI.crops">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">crops</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">wells</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"auto"</span><span class="p">,</span>
+        <span class="n">config</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">data_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Export object crops (JPEG, TIFF, APR) for every field of some wells.</span>
+
+<span class="sd">        ``wells`` is a comma-separated list, or ``auto`` for one negative-control</span>
+<span class="sd">        well and one well of a replicated compound.</span>
+<span class="sd">        """</span>
+        <span class="n">cfg</span><span class="p">,</span> <span class="n">paths</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">data_dir</span><span class="p">)</span>
+        <span class="n">table</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">load_image_table</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">paths</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">wells</span> <span class="o">==</span> <span class="s2">"auto"</span><span class="p">:</span>
+            <span class="n">meta</span> <span class="o">=</span> <span class="n">reference</span><span class="o">.</span><span class="n">plate_wells</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">paths</span><span class="p">)</span>
+            <span class="n">control</span> <span class="o">=</span> <span class="n">cfg</span><span class="p">[</span><span class="s2">"dataset"</span><span class="p">][</span><span class="s2">"negative_control_jcp"</span><span class="p">]</span>
+            <span class="n">replicated</span> <span class="o">=</span> <span class="n">meta</span><span class="p">[(</span><span class="n">meta</span><span class="p">[</span><span class="s2">"n_replicates"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">meta</span><span class="p">[</span><span class="s2">"jcp2022"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">control</span><span class="p">)]</span>
+            <span class="n">selected</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="nb">sorted</span><span class="p">(</span><span class="n">meta</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">meta</span><span class="p">[</span><span class="s2">"jcp2022"</span><span class="p">]</span> <span class="o">==</span> <span class="n">control</span><span class="p">,</span> <span class="s2">"well"</span><span class="p">])[</span><span class="mi">0</span><span class="p">],</span>
+                <span class="nb">sorted</span><span class="p">(</span><span class="n">replicated</span><span class="p">[</span><span class="s2">"well"</span><span class="p">])[</span><span class="mi">0</span><span class="p">],</span>
+            <span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">selected</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">wells</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">wells</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">w</span><span class="p">)</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">wells</span><span class="p">]</span>
+            <span class="p">)</span>
+        <span class="n">ids</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">table</span><span class="p">[</span><span class="n">table</span><span class="p">[</span><span class="s2">"well"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">selected</span><span class="p">)][</span><span class="s2">"image_id"</span><span class="p">])</span>
+        <span class="n">out_dir</span> <span class="o">=</span> <span class="n">paths</span><span class="o">.</span><span class="n">warehouse</span> <span class="o">/</span> <span class="s2">"crops"</span>
+        <span class="n">timings</span><span class="p">,</span> <span class="n">index</span> <span class="o">=</span> <span class="n">crops</span><span class="o">.</span><span class="n">export_crops</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">paths</span><span class="p">,</span> <span class="n">ids</span><span class="p">,</span> <span class="n">out_dir</span><span class="p">)</span>
+        <span class="n">tables</span> <span class="o">=</span> <span class="n">paths</span><span class="o">.</span><span class="n">warehouse</span> <span class="o">/</span> <span class="s2">"tables"</span>
+        <span class="n">tables</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">timings</span><span class="o">.</span><span class="n">to_parquet</span><span class="p">(</span><span class="n">tables</span> <span class="o">/</span> <span class="s2">"crop_timings.parquet"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">index</span><span class="o">.</span><span class="n">to_parquet</span><span class="p">(</span><span class="n">tables</span> <span class="o">/</span> <span class="s2">"object_artifacts.parquet"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"wells </span><span class="si">{</span><span class="n">selected</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span><span class="si">}</span><span class="s2"> fields, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">index</span><span class="p">)</span><span class="si">}</span><span class="s2"> crops"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="JumpBenchCLI.morphem_download">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.cli.JumpBenchCLI.morphem_download">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">morphem_download</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">data_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Download the pinned MorphEm model into ``&lt;data_dir&gt;/models/morphem``."""</span>
+        <span class="n">cfg</span><span class="p">,</span> <span class="n">paths</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">data_dir</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"model files in </span><span class="si">{</span><span class="n">morphem</span><span class="o">.</span><span class="n">download_model</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span><span class="w"> </span><span class="n">paths</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="JumpBenchCLI.morphem">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.cli.JumpBenchCLI.morphem">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">morphem</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">config</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">data_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">wells</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">limit</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">include</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"A,B,C"</span><span class="p">,</span>
+        <span class="n">prefetch</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
+        <span class="n">device</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"cuda"</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Embed nucleus-centered crops with MorphEm (a separate pass, needs a GPU).</span>
+
+<span class="sd">        ``include`` picks conditions: ``A`` (baseline, every field), ``B`` and ``C``</span>
+<span class="sd">        (APR conditions, subset fields only). ``wells`` and ``limit`` make a small</span>
+<span class="sd">        pilot. Finished fields are skipped, so the command can be run again.</span>
+<span class="sd">        """</span>
+        <span class="n">cfg</span><span class="p">,</span> <span class="n">paths</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">data_dir</span><span class="p">)</span>
+        <span class="n">selected</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="kc">None</span>
+            <span class="k">if</span> <span class="n">wells</span> <span class="ow">is</span> <span class="kc">None</span>
+            <span class="k">else</span> <span class="n">wells</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">wells</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span>
+            <span class="k">else</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">w</span><span class="p">)</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">wells</span><span class="p">]</span>
+        <span class="p">)</span>
+        <span class="n">table</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">load_image_table</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">paths</span><span class="p">)</span>
+        <span class="n">apr_fields</span> <span class="o">=</span> <span class="n">workflow</span><span class="o">.</span><span class="n">apr_feature_fields</span><span class="p">(</span>
+            <span class="n">cfg</span><span class="p">,</span> <span class="n">table</span><span class="p">,</span> <span class="n">reference</span><span class="o">.</span><span class="n">plate_wells</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">paths</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">work</span> <span class="o">=</span> <span class="n">morphem</span><span class="o">.</span><span class="n">pending_work</span><span class="p">(</span>
+            <span class="n">cfg</span><span class="p">,</span>
+            <span class="n">paths</span><span class="p">,</span>
+            <span class="n">table</span><span class="p">,</span>
+            <span class="n">apr_fields</span><span class="p">,</span>
+            <span class="n">selected</span><span class="p">,</span>
+            <span class="n">limit</span><span class="p">,</span>
+            <span class="nb">tuple</span><span class="p">(</span><span class="n">include</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">" "</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">)),</span>
+        <span class="p">)</span>
+        <span class="n">settings</span> <span class="o">=</span> <span class="n">cfg</span><span class="p">[</span><span class="s2">"morphem"</span><span class="p">]</span>
+        <span class="n">embedder</span> <span class="o">=</span> <span class="n">morphem</span><span class="o">.</span><span class="n">Embedder</span><span class="o">.</span><span class="n">load</span><span class="p">(</span>
+            <span class="n">morphem</span><span class="o">.</span><span class="n">model_directory</span><span class="p">(</span><span class="n">paths</span><span class="p">),</span>
+            <span class="nb">int</span><span class="p">(</span><span class="n">settings</span><span class="p">[</span><span class="s2">"batch_size"</span><span class="p">]),</span>
+            <span class="nb">int</span><span class="p">(</span><span class="n">settings</span><span class="p">[</span><span class="s2">"seed"</span><span class="p">]),</span>
+            <span class="n">device</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">folder</span> <span class="o">=</span> <span class="n">morphem</span><span class="o">.</span><span class="n">morphem_dir</span><span class="p">(</span><span class="n">paths</span><span class="p">)</span>
+        <span class="n">folder</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">record</span> <span class="o">=</span> <span class="n">morphem</span><span class="o">.</span><span class="n">experiment_record</span><span class="p">(</span>
+            <span class="n">cfg</span><span class="p">,</span> <span class="n">embedder</span><span class="p">,</span> <span class="n">morphem</span><span class="o">.</span><span class="n">model_directory</span><span class="p">(</span><span class="n">paths</span><span class="p">),</span> <span class="n">REPO_ROOT</span>
+        <span class="p">)</span>
+        <span class="n">stamp</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y%m</span><span class="si">%d</span><span class="s2">T%H%M%SZ"</span><span class="p">,</span> <span class="n">time</span><span class="o">.</span><span class="n">gmtime</span><span class="p">())</span>
+        <span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"experiment_</span><span class="si">{</span><span class="n">stamp</span><span class="si">}</span><span class="s2">.json"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span>
+            <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="o">**</span><span class="n">record</span><span class="p">,</span> <span class="s2">"fields_to_do"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">work</span><span class="p">)},</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">work</span><span class="p">)</span><span class="si">}</span><span class="s2"> fields to embed"</span><span class="p">)</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">morphem</span><span class="o">.</span><span class="n">run_pass</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">paths</span><span class="p">,</span> <span class="n">embedder</span><span class="p">,</span> <span class="n">work</span><span class="p">,</span> <span class="n">prefetch</span><span class="o">=</span><span class="n">prefetch</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">result</span><span class="p">[</span><span class="s2">"failed"</span><span class="p">]:</span>
+            <span class="k">raise</span> <span class="ne">SystemExit</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s1">'failed'</span><span class="p">]</span><span class="si">}</span><span class="s2"> fields failed; see morphem/failures"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="JumpBenchCLI.morphem_analyze">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.cli.JumpBenchCLI.morphem_analyze">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">morphem_analyze</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">config</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">data_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">workers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">8</span><span class="p">,</span>
+        <span class="n">results_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Profiles, agreement, metrics, decision and UMAP for the MorphEm pass.</span>
+
+<span class="sd">        Writes ``morphem_*`` tables next to the other results and refreshes the</span>
+<span class="sd">        DuckDB warehouse.</span>
+<span class="sd">        """</span>
+        <span class="n">cfg</span><span class="p">,</span> <span class="n">paths</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">data_dir</span><span class="p">)</span>
+        <span class="n">results</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">results_dir</span><span class="p">)</span> <span class="k">if</span> <span class="n">results_dir</span> <span class="k">else</span> <span class="n">paths</span><span class="o">.</span><span class="n">reports</span> <span class="o">/</span> <span class="s2">"results"</span>
+        <span class="n">morphem_analysis</span><span class="o">.</span><span class="n">run_morphem_analysis</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">paths</span><span class="p">,</span> <span class="n">results</span><span class="p">,</span> <span class="n">workers</span><span class="o">=</span><span class="n">workers</span><span class="p">)</span>
+        <span class="n">counts</span> <span class="o">=</span> <span class="n">warehouse</span><span class="o">.</span><span class="n">refresh_database</span><span class="p">(</span><span class="n">paths</span><span class="p">,</span> <span class="n">results</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"results in </span><span class="si">{</span><span class="n">results</span><span class="si">}</span><span class="s2">; warehouse tables: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">counts</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="JumpBenchCLI.apr_sweep_analyze">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.cli.JumpBenchCLI.apr_sweep_analyze">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">apr_sweep_analyze</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">tolerances</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">run_ids</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">config</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">data_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">workers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">8</span><span class="p">,</span>
+        <span class="n">results_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Score extra APR tolerances (condition B) against the baseline.</span>
+
+<span class="sd">        Run ``jump-bench analyze`` first. ``run_ids`` are the sweep runs made with</span>
+<span class="sd">        ``jump-bench run --apr_tolerances ...``.</span>
+<span class="sd">        """</span>
+        <span class="n">cfg</span><span class="p">,</span> <span class="n">paths</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">data_dir</span><span class="p">)</span>
+        <span class="n">ids</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">run_ids</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">run_ids</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span>
+            <span class="k">else</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">run_ids</span><span class="p">]</span>
+        <span class="p">)</span>
+        <span class="n">results</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">results_dir</span><span class="p">)</span> <span class="k">if</span> <span class="n">results_dir</span> <span class="k">else</span> <span class="n">paths</span><span class="o">.</span><span class="n">reports</span> <span class="o">/</span> <span class="s2">"results"</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">apr_sweep</span><span class="o">.</span><span class="n">run_sweep_analysis</span><span class="p">(</span>
+            <span class="n">cfg</span><span class="p">,</span> <span class="n">paths</span><span class="p">,</span> <span class="n">tolerances</span><span class="p">,</span> <span class="n">ids</span><span class="p">,</span> <span class="n">results</span><span class="p">,</span> <span class="n">workers</span><span class="o">=</span><span class="n">workers</span>
+        <span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">out</span><span class="p">[</span><span class="s2">"apr_tradeoff"</span><span class="p">]</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="JumpBenchCLI.compare_runs">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.cli.JumpBenchCLI.compare_runs">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">compare_runs</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">previous_root</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">previous_results</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"previous run"</span><span class="p">,</span>
+        <span class="n">sample</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">200</span><span class="p">,</span>
+        <span class="n">config</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">data_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">results_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Compare this run with an earlier run of the same plate.</span>
+
+<span class="sd">        Reads the earlier run's result tables and the feature files of a seeded</span>
+<span class="sd">        sample of fields, and writes ``run_comparison_*`` tables next to this</span>
+<span class="sd">        run's results. The report picks them up.</span>
+<span class="sd">        """</span>
+        <span class="n">cfg</span><span class="p">,</span> <span class="n">paths</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">data_dir</span><span class="p">)</span>
+        <span class="n">old</span> <span class="o">=</span> <span class="n">DataPaths</span><span class="o">.</span><span class="n">from_env</span><span class="p">(</span><span class="n">previous_root</span><span class="p">)</span>
+        <span class="n">old_results</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">Path</span><span class="p">(</span><span class="n">previous_results</span><span class="p">)</span> <span class="k">if</span> <span class="n">previous_results</span> <span class="k">else</span> <span class="n">old</span><span class="o">.</span><span class="n">reports</span> <span class="o">/</span> <span class="s2">"results"</span>
+        <span class="p">)</span>
+        <span class="n">new_results</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">results_dir</span><span class="p">)</span> <span class="k">if</span> <span class="n">results_dir</span> <span class="k">else</span> <span class="n">paths</span><span class="o">.</span><span class="n">reports</span> <span class="o">/</span> <span class="s2">"results"</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">new_results</span>
+        <span class="n">previous</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">old_results</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">.csv"</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">_COMPARED</span><span class="p">}</span>
+        <span class="n">current</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">new_results</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">.csv"</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">_COMPARED</span><span class="p">}</span>
+        <span class="n">run_comparison</span><span class="o">.</span><span class="n">compare_stage_times</span><span class="p">(</span>
+            <span class="n">previous</span><span class="p">[</span><span class="s2">"stage_summary"</span><span class="p">],</span> <span class="n">current</span><span class="p">[</span><span class="s2">"stage_summary"</span><span class="p">]</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">out</span> <span class="o">/</span> <span class="s2">"run_comparison_stage_times.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">run_comparison</span><span class="o">.</span><span class="n">compare_metrics</span><span class="p">(</span>
+            <span class="n">previous</span><span class="p">[</span><span class="s2">"profile_metrics"</span><span class="p">],</span> <span class="n">current</span><span class="p">[</span><span class="s2">"profile_metrics"</span><span class="p">]</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">out</span> <span class="o">/</span> <span class="s2">"run_comparison_metrics.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">run_comparison</span><span class="o">.</span><span class="n">compare_decisions</span><span class="p">(</span>
+            <span class="n">previous</span><span class="p">[</span><span class="s2">"apr_decision"</span><span class="p">],</span> <span class="n">current</span><span class="p">[</span><span class="s2">"apr_decision"</span><span class="p">]</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">out</span> <span class="o">/</span> <span class="s2">"run_comparison_decisions.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">ids</span> <span class="o">=</span> <span class="n">run_comparison</span><span class="o">.</span><span class="n">sample_image_ids</span><span class="p">(</span>
+            <span class="n">old</span><span class="o">.</span><span class="n">warehouse</span><span class="p">,</span> <span class="n">sample</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">cfg</span><span class="p">[</span><span class="s2">"umap"</span><span class="p">][</span><span class="s2">"seed"</span><span class="p">])</span>
+        <span class="p">)</span>
+        <span class="n">conditions</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">c</span>
+            <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">profiles</span><span class="o">.</span><span class="n">condition_ids</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">paths</span><span class="o">.</span><span class="n">warehouse</span> <span class="o">/</span> <span class="s2">"features"</span> <span class="o">/</span> <span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span>
+        <span class="p">]</span>
+        <span class="n">differences</span> <span class="o">=</span> <span class="n">run_comparison</span><span class="o">.</span><span class="n">feature_differences</span><span class="p">(</span>
+            <span class="n">old</span><span class="o">.</span><span class="n">warehouse</span><span class="p">,</span> <span class="n">paths</span><span class="o">.</span><span class="n">warehouse</span><span class="p">,</span> <span class="n">ids</span><span class="p">,</span> <span class="n">conditions</span>
+        <span class="p">)</span>
+        <span class="n">run_comparison</span><span class="o">.</span><span class="n">summarize_feature_differences</span><span class="p">(</span><span class="n">differences</span><span class="p">)</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span>
+            <span class="n">out</span> <span class="o">/</span> <span class="s2">"run_comparison_features.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span>
+        <span class="p">)</span>
+        <span class="n">differences</span><span class="p">[</span><span class="o">~</span><span class="n">differences</span><span class="p">[</span><span class="s2">"identical"</span><span class="p">]]</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span>
+            <span class="n">out</span> <span class="o">/</span> <span class="s2">"run_comparison_feature_differences.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span>
+        <span class="p">)</span>
+        <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+            <span class="p">[</span>
+                <span class="p">{</span>
+                    <span class="s2">"label"</span><span class="p">:</span> <span class="n">label</span><span class="p">,</span>
+                    <span class="s2">"previous_root"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">old</span><span class="o">.</span><span class="n">root</span><span class="p">),</span>
+                    <span class="s2">"fields_compared"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">ids</span><span class="p">),</span>
+                <span class="p">}</span>
+            <span class="p">]</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">out</span> <span class="o">/</span> <span class="s2">"run_comparison_info.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"wrote run_comparison_* to </span><span class="si">{</span><span class="n">out</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span><span class="si">}</span><span class="s2"> fields, label: </span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="JumpBenchCLI.compare_plates">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.cli.JumpBenchCLI.compare_plates">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">compare_plates</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">other_root</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">other_plate</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">other_results</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">config</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">data_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">results_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Compare this plate's results with those of another plate.</span>
+
+<span class="sd">        ``other_root`` is the other plate's data root and ``other_plate`` its plate</span>
+<span class="sd">        name. Writes ``plate_comparison_*`` tables next to this plate's results;</span>
+<span class="sd">        the report picks them up. Run ``analyze`` for both plates first.</span>
+<span class="sd">        """</span>
+        <span class="n">cfg</span><span class="p">,</span> <span class="n">paths</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">data_dir</span><span class="p">)</span>
+        <span class="n">other</span> <span class="o">=</span> <span class="n">DataPaths</span><span class="o">.</span><span class="n">from_env</span><span class="p">(</span><span class="n">other_root</span><span class="p">)</span>
+        <span class="n">theirs</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">other_results</span><span class="p">)</span> <span class="k">if</span> <span class="n">other_results</span> <span class="k">else</span> <span class="n">other</span><span class="o">.</span><span class="n">reports</span> <span class="o">/</span> <span class="s2">"results"</span>
+        <span class="n">mine</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">results_dir</span><span class="p">)</span> <span class="k">if</span> <span class="n">results_dir</span> <span class="k">else</span> <span class="n">paths</span><span class="o">.</span><span class="n">reports</span> <span class="o">/</span> <span class="s2">"results"</span>
+        <span class="n">names</span> <span class="o">=</span> <span class="n">plate_comparison</span><span class="o">.</span><span class="n">COMPARED</span>
+        <span class="n">tables</span> <span class="o">=</span> <span class="n">plate_comparison</span><span class="o">.</span><span class="n">compare_tables</span><span class="p">(</span>
+            <span class="n">plate_comparison</span><span class="o">.</span><span class="n">read_results</span><span class="p">(</span><span class="n">theirs</span><span class="p">,</span> <span class="n">names</span><span class="p">),</span>
+            <span class="n">plate_comparison</span><span class="o">.</span><span class="n">read_results</span><span class="p">(</span><span class="n">mine</span><span class="p">,</span> <span class="n">names</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">frame</span> <span class="ow">in</span> <span class="n">tables</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">frame</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">mine</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">plate_comparison</span><span class="o">.</span><span class="n">info_table</span><span class="p">(</span>
+            <span class="p">(</span><span class="n">other_plate</span><span class="p">,</span> <span class="n">plate_comparison</span><span class="o">.</span><span class="n">recorded_batch</span><span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">warehouse</span><span class="p">)),</span>
+            <span class="p">(</span><span class="n">cfg</span><span class="p">[</span><span class="s2">"dataset"</span><span class="p">][</span><span class="s2">"plate"</span><span class="p">],</span> <span class="n">cfg</span><span class="p">[</span><span class="s2">"dataset"</span><span class="p">][</span><span class="s2">"batch"</span><span class="p">]),</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">mine</span> <span class="o">/</span> <span class="s2">"plate_comparison_info.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"wrote </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">tables</span><span class="p">)</span><span class="si">}</span><span class="s2"> plate_comparison_* tables to </span><span class="si">{</span><span class="n">mine</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="JumpBenchCLI.cellprofiler">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.cli.JumpBenchCLI.cellprofiler">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">cellprofiler</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">run_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">wells</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">n_wells</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span>
+        <span class="n">sites</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">workers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">8</span><span class="p">,</span>
+        <span class="n">runtime</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"apptainer"</span><span class="p">,</span>
+        <span class="n">image</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">timeout</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">7200</span><span class="p">,</span>
+        <span class="n">config</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">data_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Run the published JUMP CellProfiler pipeline on a few fields, in a container.</span>
+
+<span class="sd">        This gives the traditional-CellProfiler time and outputs to compare with</span>
+<span class="sd">        cp-anywhere. Linux only for ``apptainer`` (build the image with</span>
+<span class="sd">        ``scripts/cellprofiler_env.sh``). Restartable: finished fields are skipped.</span>
+<span class="sd">        ``wells`` is a comma-separated list; without it, ``n_wells`` wells are spread</span>
+<span class="sd">        over the plate. ``sites`` defaults to every site of each well. ``image`` is the</span>
+<span class="sd">        ``.sif`` path (apptainer) or image tag (docker); the default is</span>
+<span class="sd">        ``$JUMP_BENCH_CP_SIF`` or ``~/jump-bench-scratch/cellprofiler.sif``.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">runtime</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"apptainer"</span><span class="p">,</span> <span class="s2">"docker"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"runtime must be apptainer or docker, got </span><span class="si">{</span><span class="n">runtime</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">runtime</span> <span class="o">==</span> <span class="s2">"apptainer"</span> <span class="ow">and</span> <span class="n">platform</span><span class="o">.</span><span class="n">system</span><span class="p">()</span> <span class="o">!=</span> <span class="s2">"Linux"</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"apptainer runs only on Linux; use runtime=docker here"</span><span class="p">)</span>
+        <span class="n">cfg</span><span class="p">,</span> <span class="n">paths</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">data_dir</span><span class="p">)</span>
+        <span class="n">dataset</span> <span class="o">=</span> <span class="n">cfg</span><span class="p">[</span><span class="s2">"dataset"</span><span class="p">]</span>
+        <span class="n">table</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">paths</span><span class="o">.</span><span class="n">reference</span> <span class="o">/</span> <span class="n">cfg</span><span class="p">[</span><span class="s2">"reference"</span><span class="p">][</span><span class="s2">"load_data_csv"</span><span class="p">])</span>
+        <span class="n">table</span> <span class="o">=</span> <span class="n">table</span><span class="p">[</span><span class="n">table</span><span class="p">[</span><span class="s2">"Metadata_Plate"</span><span class="p">]</span> <span class="o">==</span> <span class="n">dataset</span><span class="p">[</span><span class="s2">"plate"</span><span class="p">]]</span>
+        <span class="n">fields</span> <span class="o">=</span> <span class="n">cellprofiler_run</span><span class="o">.</span><span class="n">choose_fields</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">wells</span><span class="p">,</span> <span class="n">n_wells</span><span class="p">,</span> <span class="n">sites</span><span class="p">)</span>
+        <span class="n">prefix</span> <span class="o">=</span> <span class="n">dataset</span><span class="p">[</span><span class="s2">"prefix"</span><span class="p">]</span>
+        <span class="n">chosen_rows</span> <span class="o">=</span> <span class="n">cellprofiler_run</span><span class="o">.</span><span class="n">load_data_for_fields</span><span class="p">(</span>
+            <span class="n">table</span><span class="p">,</span> <span class="n">fields</span><span class="p">,</span> <span class="n">prefix</span><span class="p">,</span> <span class="n">paths</span><span class="o">.</span><span class="n">raw</span>
+        <span class="p">)</span>
+        <span class="n">needed</span> <span class="o">=</span> <span class="n">cellprofiler_run</span><span class="o">.</span><span class="n">missing_inputs</span><span class="p">(</span><span class="n">chosen_rows</span><span class="p">,</span> <span class="n">prefix</span><span class="p">,</span> <span class="n">paths</span><span class="o">.</span><span class="n">raw</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">fields</span><span class="p">)</span><span class="si">}</span><span class="s2"> fields; downloading </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">needed</span><span class="p">)</span><span class="si">}</span><span class="s2"> files"</span><span class="p">)</span>
+        <span class="n">cellprofiler_run</span><span class="o">.</span><span class="n">download_inputs</span><span class="p">(</span><span class="n">needed</span><span class="p">,</span> <span class="n">paths</span><span class="o">.</span><span class="n">raw</span><span class="p">)</span>
+        <span class="n">run_dir</span> <span class="o">=</span> <span class="n">paths</span><span class="o">.</span><span class="n">root</span> <span class="o">/</span> <span class="s2">"cellprofiler"</span> <span class="o">/</span> <span class="n">run_id</span>
+        <span class="n">run_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">pipeline_text</span> <span class="o">=</span> <span class="n">cellprofiler_run</span><span class="o">.</span><span class="n">fetch_pipeline</span><span class="p">(</span>
+            <span class="n">paths</span><span class="o">.</span><span class="n">root</span> <span class="o">/</span> <span class="s2">"cellprofiler"</span> <span class="o">/</span> <span class="n">cellprofiler_run</span><span class="o">.</span><span class="n">PIPELINE_NAME</span>
+        <span class="p">)</span>
+        <span class="n">sif</span> <span class="o">=</span> <span class="n">image</span> <span class="ow">or</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"JUMP_BENCH_CP_SIF"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">runtime</span> <span class="o">==</span> <span class="s2">"apptainer"</span><span class="p">:</span>
+            <span class="n">sif</span> <span class="o">=</span> <span class="n">sif</span> <span class="ow">or</span> <span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">"jump-bench-scratch"</span> <span class="o">/</span> <span class="s2">"cellprofiler.sif"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">sif</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">sif</span>
+                <span class="ow">or</span> <span class="sa">f</span><span class="s2">"cellprofiler/cellprofiler:</span><span class="si">{</span><span class="n">cellprofiler_run</span><span class="o">.</span><span class="n">CELLPROFILER_VERSION</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">)</span>
+        <span class="n">raw</span> <span class="o">=</span> <span class="n">paths</span><span class="o">.</span><span class="n">raw</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">in_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">pipeline</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">out_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+            <span class="k">return</span> <span class="n">cellprofiler_run</span><span class="o">.</span><span class="n">container_command</span><span class="p">(</span>
+                <span class="n">sif</span><span class="p">,</span>
+                <span class="n">pipeline</span><span class="p">,</span>
+                <span class="n">in_dir</span><span class="p">,</span>
+                <span class="n">out_dir</span><span class="p">,</span>
+                <span class="n">read_only</span><span class="o">=</span><span class="p">(</span><span class="n">raw</span><span class="p">,),</span>
+                <span class="n">runtime</span><span class="o">=</span><span class="n">runtime</span><span class="p">,</span>
+            <span class="p">)</span>
+
+        <span class="n">cellprofiler_run</span><span class="o">.</span><span class="n">write_run_record</span><span class="p">(</span>
+            <span class="n">run_dir</span><span class="p">,</span>
+            <span class="p">{</span>
+                <span class="s2">"run_id"</span><span class="p">:</span> <span class="n">run_id</span><span class="p">,</span>
+                <span class="s2">"cellprofiler"</span><span class="p">:</span> <span class="n">cellprofiler_run</span><span class="o">.</span><span class="n">CELLPROFILER_VERSION</span><span class="p">,</span>
+                <span class="s2">"pipeline"</span><span class="p">:</span> <span class="n">cellprofiler_run</span><span class="o">.</span><span class="n">PIPELINE_NAME</span><span class="p">,</span>
+                <span class="s2">"pipeline_commit"</span><span class="p">:</span> <span class="n">cellprofiler_run</span><span class="o">.</span><span class="n">PIPELINE_COMMIT</span><span class="p">,</span>
+                <span class="s2">"pipeline_sha256"</span><span class="p">:</span> <span class="n">cellprofiler_run</span><span class="o">.</span><span class="n">PIPELINE_SHA256</span><span class="p">,</span>
+                <span class="s2">"runtime"</span><span class="p">:</span> <span class="n">runtime</span><span class="p">,</span>
+                <span class="s2">"image"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">sif</span><span class="p">),</span>
+                <span class="s2">"image_sha256"</span><span class="p">:</span> <span class="n">cellprofiler_run</span><span class="o">.</span><span class="n">sha256_or_none</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">sif</span><span class="p">)),</span>
+                <span class="s2">"workers"</span><span class="p">:</span> <span class="n">workers</span><span class="p">,</span>
+                <span class="s2">"fields"</span><span class="p">:</span> <span class="n">fields</span><span class="p">,</span>
+                <span class="s2">"host"</span><span class="p">:</span> <span class="n">platform</span><span class="o">.</span><span class="n">node</span><span class="p">(),</span>
+                <span class="s2">"system"</span><span class="p">:</span> <span class="n">platform</span><span class="o">.</span><span class="n">platform</span><span class="p">(),</span>
+                <span class="s2">"logical_cpus"</span><span class="p">:</span> <span class="n">os</span><span class="o">.</span><span class="n">cpu_count</span><span class="p">(),</span>
+            <span class="p">},</span>
+        <span class="p">)</span>
+        <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+        <span class="n">results</span> <span class="o">=</span> <span class="n">cellprofiler_run</span><span class="o">.</span><span class="n">run_fields</span><span class="p">(</span>
+            <span class="n">run_dir</span><span class="p">,</span>
+            <span class="n">fields</span><span class="p">,</span>
+            <span class="n">table</span><span class="p">,</span>
+            <span class="n">prefix</span><span class="p">,</span>
+            <span class="n">paths</span><span class="o">.</span><span class="n">raw</span><span class="p">,</span>
+            <span class="n">pipeline_text</span><span class="p">,</span>
+            <span class="n">build</span><span class="p">,</span>
+            <span class="n">workers</span><span class="o">=</span><span class="n">workers</span><span class="p">,</span>
+            <span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">elapsed</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span>
+        <span class="n">failed</span> <span class="o">=</span> <span class="n">results</span><span class="p">[</span><span class="n">results</span><span class="p">[</span><span class="s2">"returncode"</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">]</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">results</span><span class="p">)</span><span class="si">}</span><span class="s2"> fields, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">failed</span><span class="p">)</span><span class="si">}</span><span class="s2"> failed, </span><span class="si">{</span><span class="n">elapsed</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s elapsed"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">failed</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">results</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"every field failed; see </span><span class="si">{</span><span class="n">run_dir</span><span class="si">}</span><span class="s2">/fields/*/cellprofiler.log"</span>
+            <span class="p">)</span>
+        <span class="n">fields_table</span><span class="p">,</span> <span class="n">modules</span> <span class="o">=</span> <span class="n">cellprofiler_run</span><span class="o">.</span><span class="n">summarize_run</span><span class="p">(</span><span class="n">run_dir</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">modules</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"total_wall_s"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">fields_table</span><span class="p">[[</span><span class="s2">"wall_s"</span><span class="p">,</span> <span class="s2">"cpu_s"</span><span class="p">,</span> <span class="s2">"max_rss_bytes"</span><span class="p">]]</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+        <span class="n">analysis_prefix</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">dataset</span><span class="p">[</span><span class="s1">'source'</span><span class="p">]</span><span class="si">}</span><span class="s2">/workspace/analysis/</span><span class="si">{</span><span class="n">dataset</span><span class="p">[</span><span class="s1">'batch'</span><span class="p">]</span><span class="si">}</span><span class="s2">/"</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">dataset</span><span class="p">[</span><span class="s1">'plate'</span><span class="p">]</span><span class="si">}</span><span class="s2">/analysis"</span>
+        <span class="p">)</span>
+        <span class="n">agreement</span> <span class="o">=</span> <span class="n">cellprofiler_run</span><span class="o">.</span><span class="n">compare_with_published</span><span class="p">(</span>
+            <span class="n">run_dir</span><span class="p">,</span> <span class="n">dataset</span><span class="p">[</span><span class="s2">"plate"</span><span class="p">],</span> <span class="n">analysis_prefix</span>
+        <span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">agreement</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"table"</span><span class="p">)[[</span><span class="s2">"objects_ours"</span><span class="p">,</span> <span class="s2">"objects_published"</span><span class="p">]]</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="JumpBenchCLI.cellprofiler_compare">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.cli.JumpBenchCLI.cellprofiler_compare">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">cellprofiler_compare</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">run_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">anywhere_root</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">anywhere_runs</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"main_*"</span><span class="p">,</span>
+        <span class="n">config</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">data_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Set a ``cellprofiler`` run's per-field time beside cp-anywhere's.</span>
+
+<span class="sd">        Reads the cp-anywhere records of the same fields (runs matching</span>
+<span class="sd">        ``anywhere_runs``) from the warehouse of ``anywhere_root``, which defaults</span>
+<span class="sd">        to this data root, and writes ``timing_comparison.csv`` into the run folder.</span>
+<span class="sd">        """</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">paths</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">data_dir</span><span class="p">)</span>
+        <span class="n">run_dir</span> <span class="o">=</span> <span class="n">paths</span><span class="o">.</span><span class="n">root</span> <span class="o">/</span> <span class="s2">"cellprofiler"</span> <span class="o">/</span> <span class="n">run_id</span>
+        <span class="n">fields</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">run_dir</span> <span class="o">/</span> <span class="s2">"fields.csv"</span><span class="p">)</span>
+        <span class="n">warehouse</span> <span class="o">=</span> <span class="n">DataPaths</span><span class="o">.</span><span class="n">from_env</span><span class="p">(</span><span class="n">anywhere_root</span> <span class="ow">or</span> <span class="n">paths</span><span class="o">.</span><span class="n">root</span><span class="p">)</span><span class="o">.</span><span class="n">warehouse</span>
+        <span class="n">other</span> <span class="o">=</span> <span class="n">cellprofiler_run</span><span class="o">.</span><span class="n">cp_anywhere_times</span><span class="p">(</span>
+            <span class="n">warehouse</span><span class="p">,</span> <span class="n">fields</span><span class="p">[</span><span class="s2">"image_id"</span><span class="p">],</span> <span class="n">anywhere_runs</span>
+        <span class="p">)</span>
+        <span class="n">table</span> <span class="o">=</span> <span class="n">cellprofiler_run</span><span class="o">.</span><span class="n">timing_comparison</span><span class="p">(</span><span class="n">fields</span><span class="p">,</span> <span class="n">other</span><span class="p">)</span>
+        <span class="n">table</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">run_dir</span> <span class="o">/</span> <span class="s2">"timing_comparison.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">table</span><span class="p">[[</span><span class="s2">"cpu_ratio"</span><span class="p">,</span> <span class="s2">"wall_ratio"</span><span class="p">]]</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="JumpBenchCLI.compare_morphem_runs">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.cli.JumpBenchCLI.compare_morphem_runs">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">compare_morphem_runs</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">previous_root</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">sample</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span>
+        <span class="n">config</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">data_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">results_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Compare MorphEm embeddings of sampled fields with an earlier run."""</span>
+        <span class="n">cfg</span><span class="p">,</span> <span class="n">paths</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">data_dir</span><span class="p">)</span>
+        <span class="n">old</span> <span class="o">=</span> <span class="n">DataPaths</span><span class="o">.</span><span class="n">from_env</span><span class="p">(</span><span class="n">previous_root</span><span class="p">)</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">results_dir</span><span class="p">)</span> <span class="k">if</span> <span class="n">results_dir</span> <span class="k">else</span> <span class="n">paths</span><span class="o">.</span><span class="n">reports</span> <span class="o">/</span> <span class="s2">"results"</span>
+        <span class="n">ids</span> <span class="o">=</span> <span class="n">run_comparison</span><span class="o">.</span><span class="n">sample_image_ids</span><span class="p">(</span>
+            <span class="n">old</span><span class="o">.</span><span class="n">warehouse</span><span class="p">,</span> <span class="n">sample</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">cfg</span><span class="p">[</span><span class="s2">"umap"</span><span class="p">][</span><span class="s2">"seed"</span><span class="p">])</span>
+        <span class="p">)</span>
+        <span class="n">conditions</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="s2">"A_dense"</span><span class="p">,</span>
+            <span class="o">*</span><span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">profiles</span><span class="o">.</span><span class="n">condition_ids</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span> <span class="k">if</span> <span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">in</span> <span class="s2">"BC"</span><span class="p">],</span>
+        <span class="p">]</span>
+        <span class="n">table</span> <span class="o">=</span> <span class="n">run_comparison</span><span class="o">.</span><span class="n">morphem_differences</span><span class="p">(</span><span class="n">old</span><span class="p">,</span> <span class="n">paths</span><span class="p">,</span> <span class="n">ids</span><span class="p">,</span> <span class="n">conditions</span><span class="p">)</span>
+        <span class="n">table</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">out</span> <span class="o">/</span> <span class="s2">"run_comparison_morphem.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="JumpBenchCLI.report">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.cli.JumpBenchCLI.report">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">report</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">run_ids</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">config</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">data_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">out</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"docs/extra/report"</span><span class="p">,</span>
+        <span class="n">results_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Write the static HTML report (GitHub Pages ready) from analysis results."""</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">jump_bench</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+            <span class="n">reporting</span><span class="p">,</span>
+        <span class="p">)</span>  <span class="c1"># imported here so other commands do not need matplotlib</span>
+
+        <span class="n">cfg</span><span class="p">,</span> <span class="n">paths</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">data_dir</span><span class="p">)</span>
+        <span class="n">ids</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">run_ids</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">run_ids</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span>
+            <span class="k">else</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">run_ids</span><span class="p">]</span>
+        <span class="p">)</span>
+        <span class="n">page</span> <span class="o">=</span> <span class="n">reporting</span><span class="o">.</span><span class="n">build_report</span><span class="p">(</span>
+            <span class="n">cfg</span><span class="p">,</span>
+            <span class="n">paths</span><span class="p">,</span>
+            <span class="n">Path</span><span class="p">(</span><span class="n">results_dir</span><span class="p">)</span> <span class="k">if</span> <span class="n">results_dir</span> <span class="k">else</span> <span class="n">paths</span><span class="o">.</span><span class="n">reports</span> <span class="o">/</span> <span class="s2">"results"</span><span class="p">,</span>
+            <span class="n">paths</span><span class="o">.</span><span class="n">benchmarks</span><span class="p">,</span>
+            <span class="n">Path</span><span class="p">(</span><span class="n">out</span><span class="p">),</span>
+            <span class="n">run_ids</span><span class="o">=</span><span class="n">ids</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"report: </span><span class="si">{</span><span class="n">page</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="JumpBenchCLI.warehouse">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.cli.JumpBenchCLI.warehouse">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">warehouse</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">data_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Rebuild the DuckDB warehouse from Parquet tables, results and benchmarks."""</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">paths</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">data_dir</span><span class="p">)</span>
+        <span class="n">counts</span> <span class="o">=</span> <span class="n">warehouse</span><span class="o">.</span><span class="n">refresh_database</span><span class="p">(</span><span class="n">paths</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">counts</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="JumpBenchCLI.summary">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.cli.JumpBenchCLI.summary">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">summary</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">data_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Print the image table size and plate metadata coverage."""</span>
+        <span class="n">cfg</span><span class="p">,</span> <span class="n">paths</span> <span class="o">=</span> <span class="n">_prepare</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">data_dir</span><span class="p">)</span>
+        <span class="n">table</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">load_image_table</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">paths</span><span class="p">)</span>
+        <span class="n">wells</span> <span class="o">=</span> <span class="n">reference</span><span class="o">.</span><span class="n">plate_wells</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">paths</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span>
+            <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">"fields"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">table</span><span class="p">),</span>
+                    <span class="s2">"wells"</span><span class="p">:</span> <span class="n">table</span><span class="p">[</span><span class="s2">"well"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">(),</span>
+                    <span class="s2">"annotated_wells"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">wells</span><span class="p">),</span>
+                <span class="p">}</span>
+            <span class="p">)</span>
+        <span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="trigger">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.cli.trigger">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">trigger</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Run the command line interface."""</span>
+    <span class="n">fire</span><span class="o">.</span><span class="n">Fire</span><span class="p">(</span><span class="n">JumpBenchCLI</span><span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2024, DBMI Community.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__center">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.0.4.
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

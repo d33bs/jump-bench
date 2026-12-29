@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>jump_bench.summaries &#8212; jump-bench  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=5e84cc63" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/jump_bench/summaries';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">jump-bench</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../experiment-plan.html">
+    JUMP: CP-Anywhere Profiling and APR Evaluation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../two-plates.html">
+    Plate 1 and plate 2 side by side
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../morphem.html">
+    MorphEm embeddings
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python-api.html">
+    Python API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/d33bs/jump-bench" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../experiment-plan.html">
+    JUMP: CP-Anywhere Profiling and APR Evaluation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../two-plates.html">
+    Plate 1 and plate 2 side by side
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../morphem.html">
+    MorphEm embeddings
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python-api.html">
+    Python API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/d33bs/jump-bench" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">jump_bench.summaries</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for jump_bench.summaries</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Plate-level summaries: storage, fidelity, quality, segmentation, speed."""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">QUALITY_FOCUS_METRIC</span> <span class="o">=</span> <span class="s2">"ImageQuality_PowerLogLogSlope"</span>
+<span class="n">QUALITY_SATURATION_METRIC</span> <span class="o">=</span> <span class="s2">"ImageQuality_PercentMaximal"</span>
+<span class="n">FOCUS_Z_THRESHOLD</span> <span class="o">=</span> <span class="o">-</span><span class="mf">4.0</span>
+<span class="n">SATURATION_PERCENT</span> <span class="o">=</span> <span class="mf">0.1</span>
+<span class="n">MIN_OBJECTS</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="n">MAD_SCALE</span> <span class="o">=</span> <span class="mf">1.4826</span>
+<span class="n">KEY_QUALITY_METRICS</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"ImageQuality_PowerLogLogSlope"</span><span class="p">,</span>
+    <span class="s2">"ImageQuality_FocusScore"</span><span class="p">,</span>
+    <span class="s2">"ImageQuality_PercentMaximal"</span><span class="p">,</span>
+    <span class="s2">"ImageQuality_MeanIntensity"</span><span class="p">,</span>
+    <span class="s2">"DoG_BrightBlobCount"</span><span class="p">,</span>
+    <span class="s2">"DoG_BrightBlobDensity"</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<div class="viewcode-block" id="storage_summary">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.summaries.storage_summary">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">storage_summary</span><span class="p">(</span>
+    <span class="n">baselines</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">fidelity</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">artifacts</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Plate totals of bytes per representation, per channel and overall.</span>
+
+<span class="sd">    Representations: original encoded TIFF, dense uint16, lossless compressed</span>
+<span class="sd">    dense (byte-split deflate), lossless CPA-APR and each lossy CPA-APR setting.</span>
+<span class="sd">    JPEG previews are reported on their own row because JPEG is for viewing.</span>
+<span class="sd">    """</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">channel</span><span class="p">,</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">baselines</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"channel"</span><span class="p">):</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span>
+            <span class="p">[</span>
+                <span class="p">{</span>
+                    <span class="s2">"representation"</span><span class="p">:</span> <span class="s2">"source_tiff_lzw"</span><span class="p">,</span>
+                    <span class="s2">"channel"</span><span class="p">:</span> <span class="n">channel</span><span class="p">,</span>
+                    <span class="s2">"bytes"</span><span class="p">:</span> <span class="n">group</span><span class="p">[</span><span class="s2">"source_tiff_bytes"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span>
+                    <span class="s2">"images"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">group</span><span class="p">),</span>
+                <span class="p">},</span>
+                <span class="p">{</span>
+                    <span class="s2">"representation"</span><span class="p">:</span> <span class="s2">"dense_uint16"</span><span class="p">,</span>
+                    <span class="s2">"channel"</span><span class="p">:</span> <span class="n">channel</span><span class="p">,</span>
+                    <span class="s2">"bytes"</span><span class="p">:</span> <span class="n">group</span><span class="p">[</span><span class="s2">"raw_bytes"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span>
+                    <span class="s2">"images"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">group</span><span class="p">),</span>
+                <span class="p">},</span>
+                <span class="p">{</span>
+                    <span class="s2">"representation"</span><span class="p">:</span> <span class="s2">"lossless_dense_deflate"</span><span class="p">,</span>
+                    <span class="s2">"channel"</span><span class="p">:</span> <span class="n">channel</span><span class="p">,</span>
+                    <span class="s2">"bytes"</span><span class="p">:</span> <span class="n">group</span><span class="p">[</span><span class="s2">"lossless_dense_bytes"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span>
+                    <span class="s2">"images"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">group</span><span class="p">),</span>
+                <span class="p">},</span>
+                <span class="p">{</span>
+                    <span class="s2">"representation"</span><span class="p">:</span> <span class="s2">"apr_lossless"</span><span class="p">,</span>
+                    <span class="s2">"channel"</span><span class="p">:</span> <span class="n">channel</span><span class="p">,</span>
+                    <span class="s2">"bytes"</span><span class="p">:</span> <span class="n">group</span><span class="p">[</span><span class="s2">"apr_lossless_bytes"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span>
+                    <span class="s2">"images"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">group</span><span class="p">),</span>
+                <span class="p">},</span>
+            <span class="p">],</span>
+        <span class="p">)</span>
+    <span class="k">for</span> <span class="p">(</span><span class="n">apr_id</span><span class="p">,</span> <span class="n">channel</span><span class="p">),</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">fidelity</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span>  <span class="c1"># ty: ignore[not-iterable]</span>
+        <span class="p">[</span><span class="s2">"apr_id"</span><span class="p">,</span> <span class="s2">"channel"</span><span class="p">]</span>
+    <span class="p">):</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"representation"</span><span class="p">:</span> <span class="n">apr_id</span><span class="p">,</span>
+                <span class="s2">"channel"</span><span class="p">:</span> <span class="n">channel</span><span class="p">,</span>
+                <span class="s2">"bytes"</span><span class="p">:</span> <span class="n">group</span><span class="p">[</span><span class="s2">"apr_bytes"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span>
+                <span class="s2">"images"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">group</span><span class="p">),</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+    <span class="n">jpeg</span> <span class="o">=</span> <span class="n">artifacts</span><span class="p">[</span>
+        <span class="p">(</span><span class="n">artifacts</span><span class="p">[</span><span class="s2">"kind"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"jpeg_preview"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">artifacts</span><span class="p">[</span><span class="s2">"channel"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"composite"</span><span class="p">)</span>
+    <span class="p">]</span>
+    <span class="k">for</span> <span class="n">channel</span><span class="p">,</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">jpeg</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"channel"</span><span class="p">):</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"representation"</span><span class="p">:</span> <span class="s2">"jpeg_preview_q85"</span><span class="p">,</span>
+                <span class="s2">"channel"</span><span class="p">:</span> <span class="n">channel</span><span class="p">,</span>
+                <span class="s2">"bytes"</span><span class="p">:</span> <span class="n">group</span><span class="p">[</span><span class="s2">"bytes"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span>
+                <span class="s2">"images"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">group</span><span class="p">),</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+    <span class="n">frame</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+    <span class="n">overall</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"representation"</span><span class="p">,</span> <span class="n">as_index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span>
+        <span class="nb">bytes</span><span class="o">=</span><span class="p">(</span><span class="s2">"bytes"</span><span class="p">,</span> <span class="s2">"sum"</span><span class="p">),</span> <span class="n">images</span><span class="o">=</span><span class="p">(</span><span class="s2">"images"</span><span class="p">,</span> <span class="s2">"sum"</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">overall</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"channel"</span><span class="p">,</span> <span class="s2">"all"</span><span class="p">)</span>
+    <span class="n">frame</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">frame</span><span class="p">,</span> <span class="n">overall</span><span class="p">],</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">reference</span> <span class="o">=</span> <span class="n">frame</span><span class="p">[</span><span class="n">frame</span><span class="p">[</span><span class="s2">"representation"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"lossless_dense_deflate"</span><span class="p">]</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span>
+        <span class="s2">"channel"</span>
+    <span class="p">)[</span><span class="s2">"bytes"</span><span class="p">]</span>
+    <span class="n">source</span> <span class="o">=</span> <span class="n">frame</span><span class="p">[</span><span class="n">frame</span><span class="p">[</span><span class="s2">"representation"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"source_tiff_lzw"</span><span class="p">]</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"channel"</span><span class="p">)[</span>
+        <span class="s2">"bytes"</span>
+    <span class="p">]</span>
+    <span class="n">frame</span><span class="p">[</span><span class="s2">"bytes_per_image"</span><span class="p">]</span> <span class="o">=</span> <span class="n">frame</span><span class="p">[</span><span class="s2">"bytes"</span><span class="p">]</span> <span class="o">/</span> <span class="n">frame</span><span class="p">[</span><span class="s2">"images"</span><span class="p">]</span>
+    <span class="n">frame</span><span class="p">[</span><span class="s2">"ratio_vs_lossless_dense"</span><span class="p">]</span> <span class="o">=</span> <span class="n">frame</span><span class="p">[</span><span class="s2">"channel"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">reference</span><span class="p">)</span> <span class="o">/</span> <span class="n">frame</span><span class="p">[</span><span class="s2">"bytes"</span><span class="p">]</span>
+    <span class="n">frame</span><span class="p">[</span><span class="s2">"ratio_vs_source_tiff"</span><span class="p">]</span> <span class="o">=</span> <span class="n">frame</span><span class="p">[</span><span class="s2">"channel"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">source</span><span class="p">)</span> <span class="o">/</span> <span class="n">frame</span><span class="p">[</span><span class="s2">"bytes"</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">frame</span></div>
+
+
+
+<div class="viewcode-block" id="storage_by_density">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.summaries.storage_by_density">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">storage_by_density</span><span class="p">(</span>
+    <span class="n">baselines</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">fidelity</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">segmentation</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+    <span class="n">segmentation_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">bins</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Storage ratio against lossless dense, by how crowded the field is.</span>
+
+<span class="sd">    Fields are put into equal-count bins by the number of nuclei found with</span>
+<span class="sd">    ``segmentation_id``. For every APR setting and bin the table gives the pooled</span>
+<span class="sd">    ratio (lossless dense bytes over APR bytes, summed over the five channels of</span>
+<span class="sd">    each field), the median field ratio and the share of fields at or above 2.</span>
+<span class="sd">    This is exploratory: the decision rests on the plate-wide ratio.</span>
+<span class="sd">    """</span>
+    <span class="n">dense</span> <span class="o">=</span> <span class="n">baselines</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"image_id"</span><span class="p">)[</span><span class="s2">"lossless_dense_bytes"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="n">apr</span> <span class="o">=</span> <span class="n">fidelity</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"apr_id"</span><span class="p">,</span> <span class="s2">"image_id"</span><span class="p">])[</span><span class="s2">"apr_bytes"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
+    <span class="n">nuclei</span> <span class="o">=</span> <span class="n">segmentation</span><span class="p">[</span><span class="n">segmentation</span><span class="p">[</span><span class="s2">"segmentation_id"</span><span class="p">]</span> <span class="o">==</span> <span class="n">segmentation_id</span><span class="p">]</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span>
+        <span class="s2">"image_id"</span>
+    <span class="p">)[</span><span class="s2">"nuclei_object_count"</span><span class="p">]</span>
+    <span class="n">apr</span><span class="p">[</span><span class="s2">"lossless_dense_bytes"</span><span class="p">]</span> <span class="o">=</span> <span class="n">apr</span><span class="p">[</span><span class="s2">"image_id"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">dense</span><span class="p">)</span>
+    <span class="n">apr</span><span class="p">[</span><span class="s2">"nuclei"</span><span class="p">]</span> <span class="o">=</span> <span class="n">apr</span><span class="p">[</span><span class="s2">"image_id"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">nuclei</span><span class="p">)</span>
+    <span class="n">apr</span> <span class="o">=</span> <span class="n">apr</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"nuclei"</span><span class="p">])</span>
+    <span class="n">apr</span><span class="p">[</span><span class="s2">"field_ratio"</span><span class="p">]</span> <span class="o">=</span> <span class="n">apr</span><span class="p">[</span><span class="s2">"lossless_dense_bytes"</span><span class="p">]</span> <span class="o">/</span> <span class="n">apr</span><span class="p">[</span><span class="s2">"apr_bytes"</span><span class="p">]</span>
+    <span class="n">first</span> <span class="o">=</span> <span class="n">apr</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="s2">"image_id"</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">first</span><span class="p">[</span><span class="s2">"bin"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">qcut</span><span class="p">(</span><span class="n">first</span><span class="p">[</span><span class="s2">"nuclei"</span><span class="p">],</span> <span class="n">q</span><span class="o">=</span><span class="n">bins</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">duplicates</span><span class="o">=</span><span class="s2">"drop"</span><span class="p">)</span>
+    <span class="n">spans</span> <span class="o">=</span> <span class="n">first</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"bin"</span><span class="p">)[</span><span class="s2">"nuclei"</span><span class="p">]</span><span class="o">.</span><span class="n">agg</span><span class="p">([</span><span class="s2">"min"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">])</span>
+    <span class="n">apr</span><span class="p">[</span><span class="s2">"bin"</span><span class="p">]</span> <span class="o">=</span> <span class="n">apr</span><span class="p">[</span><span class="s2">"image_id"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">first</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"image_id"</span><span class="p">)[</span><span class="s2">"bin"</span><span class="p">])</span>
+    <span class="n">apr</span><span class="p">[</span><span class="s2">"nuclei_range"</span><span class="p">]</span> <span class="o">=</span> <span class="n">apr</span><span class="p">[</span><span class="s2">"bin"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span>
+        <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="p">[</span><span class="s1">'min'</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">v</span><span class="p">[</span><span class="s1">'max'</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">spans</span><span class="o">.</span><span class="n">iterrows</span><span class="p">()}</span>
+    <span class="p">)</span>
+    <span class="n">table</span> <span class="o">=</span> <span class="n">apr</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"apr_id"</span><span class="p">,</span> <span class="s2">"bin"</span><span class="p">,</span> <span class="s2">"nuclei_range"</span><span class="p">])</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span>
+        <span class="n">fields</span><span class="o">=</span><span class="p">(</span><span class="s2">"image_id"</span><span class="p">,</span> <span class="s2">"size"</span><span class="p">),</span>
+        <span class="n">median_nuclei</span><span class="o">=</span><span class="p">(</span><span class="s2">"nuclei"</span><span class="p">,</span> <span class="s2">"median"</span><span class="p">),</span>
+        <span class="n">median_field_ratio</span><span class="o">=</span><span class="p">(</span><span class="s2">"field_ratio"</span><span class="p">,</span> <span class="s2">"median"</span><span class="p">),</span>
+        <span class="n">share_ratio_at_least_2</span><span class="o">=</span><span class="p">(</span><span class="s2">"field_ratio"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="nb">float</span><span class="p">((</span><span class="n">v</span> <span class="o">&gt;=</span> <span class="mf">2.0</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">())),</span>  <span class="c1"># noqa: PLR2004</span>
+        <span class="n">lossless</span><span class="o">=</span><span class="p">(</span><span class="s2">"lossless_dense_bytes"</span><span class="p">,</span> <span class="s2">"sum"</span><span class="p">),</span>
+        <span class="n">apr_total</span><span class="o">=</span><span class="p">(</span><span class="s2">"apr_bytes"</span><span class="p">,</span> <span class="s2">"sum"</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">table</span><span class="p">[</span><span class="s2">"pooled_ratio"</span><span class="p">]</span> <span class="o">=</span> <span class="n">table</span><span class="p">[</span><span class="s2">"lossless"</span><span class="p">]</span> <span class="o">/</span> <span class="n">table</span><span class="p">[</span><span class="s2">"apr_total"</span><span class="p">]</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="n">table</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"lossless"</span><span class="p">,</span> <span class="s2">"apr_total"</span><span class="p">])</span>
+        <span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
+        <span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="s2">"apr_id"</span><span class="p">,</span> <span class="s2">"bin"</span><span class="p">])</span>
+        <span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="s2">"bin"</span><span class="p">)</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="collapsed_images">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.summaries.collapsed_images">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">collapsed_images</span><span class="p">(</span>
+    <span class="n">fidelity</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">max_particle_share</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.01</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Channel images that APR reduces to almost nothing at each tolerance.</span>
+
+<span class="sd">    A tolerance is an absolute intensity step. A dim or empty channel image is</span>
+<span class="sd">    smaller than that step, so APR keeps only a few particles for the whole</span>
+<span class="sd">    image. An image is called collapsed when it keeps fewer particles than</span>
+<span class="sd">    ``max_particle_share`` of its pixels. The table gives, per setting and</span>
+<span class="sd">    channel, how many images collapse and how bright they were.</span>
+<span class="sd">    """</span>
+    <span class="n">frame</span> <span class="o">=</span> <span class="n">fidelity</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">frame</span><span class="p">[</span><span class="s2">"pixels"</span><span class="p">]</span> <span class="o">=</span> <span class="n">frame</span><span class="p">[</span><span class="s2">"raw_bytes"</span><span class="p">]</span> <span class="o">/</span> <span class="mi">2</span>  <span class="c1"># 16-bit pixels</span>
+    <span class="n">frame</span><span class="p">[</span><span class="s2">"collapsed"</span><span class="p">]</span> <span class="o">=</span> <span class="n">frame</span><span class="p">[</span><span class="s2">"particles"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">max_particle_share</span> <span class="o">*</span> <span class="n">frame</span><span class="p">[</span><span class="s2">"pixels"</span><span class="p">]</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="p">(</span><span class="n">apr_id</span><span class="p">,</span> <span class="n">channel</span><span class="p">),</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">frame</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span>  <span class="c1"># ty: ignore[not-iterable]</span>
+        <span class="p">[</span><span class="s2">"apr_id"</span><span class="p">,</span> <span class="s2">"channel"</span><span class="p">]</span>
+    <span class="p">):</span>
+        <span class="n">gone</span> <span class="o">=</span> <span class="n">group</span><span class="p">[</span><span class="n">group</span><span class="p">[</span><span class="s2">"collapsed"</span><span class="p">]]</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"apr_id"</span><span class="p">:</span> <span class="n">apr_id</span><span class="p">,</span>
+                <span class="s2">"tolerance"</span><span class="p">:</span> <span class="n">group</span><span class="p">[</span><span class="s2">"tolerance"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+                <span class="s2">"channel"</span><span class="p">:</span> <span class="n">channel</span><span class="p">,</span>
+                <span class="s2">"images"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">group</span><span class="p">),</span>
+                <span class="s2">"collapsed_images"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">gone</span><span class="p">),</span>
+                <span class="s2">"collapsed_share"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">gone</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">group</span><span class="p">),</span>
+                <span class="s2">"median_mean_intensity_collapsed"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span>
+                    <span class="n">gone</span><span class="p">[</span><span class="s2">"mean_intensity_original"</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">()</span>
+                <span class="p">)</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">gone</span><span class="p">)</span>
+                <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">),</span>
+                <span class="s2">"median_mean_intensity_others"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span>
+                    <span class="n">group</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="o">~</span><span class="n">group</span><span class="p">[</span><span class="s2">"collapsed"</span><span class="p">],</span> <span class="s2">"mean_intensity_original"</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">()</span>
+                <span class="p">),</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="s2">"tolerance"</span><span class="p">,</span> <span class="s2">"channel"</span><span class="p">])</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="count_agreement">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.summaries.count_agreement">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">count_agreement</span><span class="p">(</span><span class="n">wells</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Cell counts per well against the published counts, for all wells and by flag.</span>
+
+<span class="sd">    ``wells`` needs ``cells_cp_anywhere``, ``cells_published`` and ``flagged_fields``.</span>
+<span class="sd">    """</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">views</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"all wells"</span><span class="p">:</span> <span class="n">wells</span><span class="p">,</span>
+        <span class="s2">"no flagged fields"</span><span class="p">:</span> <span class="n">wells</span><span class="p">[</span><span class="n">wells</span><span class="p">[</span><span class="s2">"flagged_fields"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">],</span>
+        <span class="s2">"with flagged fields"</span><span class="p">:</span> <span class="n">wells</span><span class="p">[</span><span class="n">wells</span><span class="p">[</span><span class="s2">"flagged_fields"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">],</span>
+    <span class="p">}</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">subset</span> <span class="ow">in</span> <span class="n">views</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">both</span> <span class="o">=</span> <span class="n">subset</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"cells_cp_anywhere"</span><span class="p">,</span> <span class="s2">"cells_published"</span><span class="p">])</span>
+        <span class="n">view</span> <span class="o">=</span> <span class="n">both</span><span class="p">[</span><span class="n">both</span><span class="p">[</span><span class="s2">"cells_published"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">view</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">ratio</span> <span class="o">=</span> <span class="n">view</span><span class="p">[</span><span class="s2">"cells_cp_anywhere"</span><span class="p">]</span> <span class="o">/</span> <span class="n">view</span><span class="p">[</span><span class="s2">"cells_published"</span><span class="p">]</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"wells"</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span>
+                <span class="s2">"n_wells"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">view</span><span class="p">),</span>
+                <span class="s2">"pearson"</span><span class="p">:</span> <span class="n">view</span><span class="p">[</span><span class="s2">"cells_cp_anywhere"</span><span class="p">]</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">view</span><span class="p">[</span><span class="s2">"cells_published"</span><span class="p">]),</span>
+                <span class="s2">"spearman"</span><span class="p">:</span> <span class="n">view</span><span class="p">[</span><span class="s2">"cells_cp_anywhere"</span><span class="p">]</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span>
+                    <span class="n">view</span><span class="p">[</span><span class="s2">"cells_published"</span><span class="p">],</span> <span class="n">method</span><span class="o">=</span><span class="s2">"spearman"</span>
+                <span class="p">),</span>
+                <span class="s2">"median_ratio"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">ratio</span><span class="o">.</span><span class="n">median</span><span class="p">()),</span>
+                <span class="s2">"p05_ratio"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">ratio</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.05</span><span class="p">)),</span>
+                <span class="s2">"p95_ratio"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">ratio</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.95</span><span class="p">)),</span>
+                <span class="s2">"share_within_5_percent"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(((</span><span class="n">ratio</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">0.05</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span>  <span class="c1"># noqa: PLR2004</span>
+                <span class="s2">"share_within_10_percent"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(((</span><span class="n">ratio</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">0.10</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span>  <span class="c1"># noqa: PLR2004</span>
+                <span class="s2">"total_ours"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">view</span><span class="p">[</span><span class="s2">"cells_cp_anywhere"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span>
+                <span class="s2">"total_published"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">view</span><span class="p">[</span><span class="s2">"cells_published"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="fidelity_summary">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.summaries.fidelity_summary">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">fidelity_summary</span><span class="p">(</span><span class="n">fidelity</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Median and tail reconstruction error by APR setting and channel."""</span>
+    <span class="n">metrics</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="s2">"rmse"</span><span class="p">,</span>
+        <span class="s2">"max_abs_error"</span><span class="p">,</span>
+        <span class="s2">"psnr_db"</span><span class="p">,</span>
+        <span class="s2">"ssim"</span><span class="p">,</span>
+        <span class="s2">"fraction_changed"</span><span class="p">,</span>
+        <span class="s2">"ks_distance"</span><span class="p">,</span>
+    <span class="p">]</span>
+    <span class="n">grouped</span> <span class="o">=</span> <span class="n">fidelity</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"apr_id"</span><span class="p">,</span> <span class="s2">"tolerance"</span><span class="p">,</span> <span class="s2">"channel"</span><span class="p">])</span>
+    <span class="n">medians</span> <span class="o">=</span> <span class="n">grouped</span><span class="p">[</span><span class="n">metrics</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">()</span><span class="o">.</span><span class="n">add_suffix</span><span class="p">(</span><span class="s2">"_median"</span><span class="p">)</span>
+    <span class="n">worst</span> <span class="o">=</span> <span class="n">grouped</span><span class="p">[[</span><span class="s2">"rmse"</span><span class="p">,</span> <span class="s2">"ks_distance"</span><span class="p">]]</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.99</span><span class="p">)</span><span class="o">.</span><span class="n">add_suffix</span><span class="p">(</span><span class="s2">"_p99"</span><span class="p">)</span>
+    <span class="n">sizes</span> <span class="o">=</span> <span class="n">grouped</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span>
+        <span class="n">images</span><span class="o">=</span><span class="p">(</span><span class="s2">"rmse"</span><span class="p">,</span> <span class="s2">"size"</span><span class="p">),</span>
+        <span class="n">median_particles</span><span class="o">=</span><span class="p">(</span><span class="s2">"particles"</span><span class="p">,</span> <span class="s2">"median"</span><span class="p">),</span>
+        <span class="n">median_apr_bytes</span><span class="o">=</span><span class="p">(</span><span class="s2">"apr_bytes"</span><span class="p">,</span> <span class="s2">"median"</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">summary</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">sizes</span><span class="p">,</span> <span class="n">medians</span><span class="p">,</span> <span class="n">worst</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
+    <span class="n">summary</span><span class="p">[</span><span class="s2">"median_size_ratio_vs_dense"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">summary</span><span class="p">[</span><span class="s2">"median_apr_bytes"</span><span class="p">]</span> <span class="o">/</span> <span class="n">fidelity</span><span class="p">[</span><span class="s2">"raw_bytes"</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">()</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">summary</span></div>
+
+
+
+<div class="viewcode-block" id="particle_level_summary">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.summaries.particle_level_summary">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">particle_level_summary</span><span class="p">(</span>
+    <span class="n">levels</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">fidelity</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Share of particles and of represented pixels by particle side length."""</span>
+    <span class="n">grouped</span> <span class="o">=</span> <span class="n">levels</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"apr_id"</span><span class="p">,</span> <span class="s2">"side"</span><span class="p">],</span> <span class="n">as_index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span>
+        <span class="n">particles</span><span class="o">=</span><span class="p">(</span><span class="s2">"particles"</span><span class="p">,</span> <span class="s2">"sum"</span><span class="p">),</span> <span class="n">pixels</span><span class="o">=</span><span class="p">(</span><span class="s2">"pixels"</span><span class="p">,</span> <span class="s2">"sum"</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">totals</span> <span class="o">=</span> <span class="n">grouped</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"apr_id"</span><span class="p">)[[</span><span class="s2">"particles"</span><span class="p">,</span> <span class="s2">"pixels"</span><span class="p">]]</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="s2">"sum"</span><span class="p">)</span>
+    <span class="n">grouped</span><span class="p">[</span><span class="s2">"particle_share"</span><span class="p">]</span> <span class="o">=</span> <span class="n">grouped</span><span class="p">[</span><span class="s2">"particles"</span><span class="p">]</span> <span class="o">/</span> <span class="n">totals</span><span class="p">[</span><span class="s2">"particles"</span><span class="p">]</span>
+    <span class="n">grouped</span><span class="p">[</span><span class="s2">"pixel_share"</span><span class="p">]</span> <span class="o">=</span> <span class="n">grouped</span><span class="p">[</span><span class="s2">"pixels"</span><span class="p">]</span> <span class="o">/</span> <span class="n">totals</span><span class="p">[</span><span class="s2">"pixels"</span><span class="p">]</span>
+    <span class="n">sample</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">fidelity</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"apr_id"</span><span class="p">)[</span><span class="s2">"particles"</span><span class="p">]</span>  <span class="c1"># ty: ignore[no-matching-overload]</span>
+        <span class="o">.</span><span class="n">median</span><span class="p">()</span>
+        <span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s2">"median_particles_per_image"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">grouped</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">"apr_id"</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="quality_wide">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.summaries.quality_wide">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">quality_wide</span><span class="p">(</span><span class="n">quality</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">representation</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"dense"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Field-by-metric table (columns ``metric__channel``) for one representation."""</span>
+    <span class="n">subset</span> <span class="o">=</span> <span class="n">quality</span><span class="p">[</span><span class="n">quality</span><span class="p">[</span><span class="s2">"representation_id"</span><span class="p">]</span> <span class="o">==</span> <span class="n">representation</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">subset</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span> <span class="o">=</span> <span class="n">subset</span><span class="p">[</span><span class="s2">"metric"</span><span class="p">]</span> <span class="o">+</span> <span class="s2">"__"</span> <span class="o">+</span> <span class="n">subset</span><span class="p">[</span><span class="s2">"channel"</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="s2">"all"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">subset</span><span class="o">.</span><span class="n">pivot_table</span><span class="p">(</span>
+        <span class="n">index</span><span class="o">=</span><span class="s2">"image_id"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"name"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s2">"value"</span><span class="p">,</span> <span class="n">aggfunc</span><span class="o">=</span><span class="s2">"first"</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="quality_flags">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.summaries.quality_flags">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">quality_flags</span><span class="p">(</span><span class="n">quality</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">segmentation</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Flags for fields that look out of focus, saturated or nearly empty.</span>
+
+<span class="sd">    The flags are labels, not exclusions. The rules are:</span>
+<span class="sd">    ``low_focus_&lt;channel&gt;`` (robust z of the power log-log slope below -4</span>
+<span class="sd">    within the plate), ``saturated_&lt;channel&gt;`` (more than 0.1 percent of pixels</span>
+<span class="sd">    at the maximum) and ``few_objects`` (fewer than 10 nuclei).</span>
+<span class="sd">    """</span>
+    <span class="n">wide</span> <span class="o">=</span> <span class="n">quality_wide</span><span class="p">(</span><span class="n">quality</span><span class="p">,</span> <span class="s2">"dense"</span><span class="p">)</span>
+    <span class="n">rows</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">column</span> <span class="ow">in</span> <span class="n">wide</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+        <span class="n">metric</span><span class="p">,</span> <span class="n">channel</span> <span class="o">=</span> <span class="n">column</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"__"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">metric</span> <span class="o">==</span> <span class="n">QUALITY_FOCUS_METRIC</span><span class="p">:</span>
+            <span class="n">values</span> <span class="o">=</span> <span class="n">wide</span><span class="p">[</span><span class="n">column</span><span class="p">]</span>
+            <span class="n">center</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">median</span><span class="p">()</span>
+            <span class="n">scale</span> <span class="o">=</span> <span class="n">MAD_SCALE</span> <span class="o">*</span> <span class="p">(</span><span class="n">values</span> <span class="o">-</span> <span class="n">center</span><span class="p">)</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">median</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">scale</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">z</span> <span class="o">=</span> <span class="p">(</span><span class="n">values</span> <span class="o">-</span> <span class="n">center</span><span class="p">)</span> <span class="o">/</span> <span class="n">scale</span>
+                <span class="n">rows</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span>
+                    <span class="p">{</span>
+                        <span class="s2">"image_id"</span><span class="p">:</span> <span class="n">i</span><span class="p">,</span>
+                        <span class="s2">"flag"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"low_focus_</span><span class="si">{</span><span class="n">channel</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                        <span class="s2">"value"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">z</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span>
+                        <span class="s2">"rule"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"robust z &lt; </span><span class="si">{</span><span class="n">FOCUS_Z_THRESHOLD</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                    <span class="p">}</span>
+                    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">z</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">z</span> <span class="o">&lt;</span> <span class="n">FOCUS_Z_THRESHOLD</span><span class="p">]</span>
+                <span class="p">)</span>
+        <span class="k">if</span> <span class="n">metric</span> <span class="o">==</span> <span class="n">QUALITY_SATURATION_METRIC</span><span class="p">:</span>
+            <span class="n">values</span> <span class="o">=</span> <span class="n">wide</span><span class="p">[</span><span class="n">column</span><span class="p">]</span>
+            <span class="n">rows</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">"image_id"</span><span class="p">:</span> <span class="n">i</span><span class="p">,</span>
+                    <span class="s2">"flag"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"saturated_</span><span class="si">{</span><span class="n">channel</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                    <span class="s2">"value"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">values</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span>
+                    <span class="s2">"rule"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"percent maximal &gt; </span><span class="si">{</span><span class="n">SATURATION_PERCENT</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="p">}</span>
+                <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">values</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">values</span> <span class="o">&gt;</span> <span class="n">SATURATION_PERCENT</span><span class="p">]</span>
+            <span class="p">)</span>
+    <span class="n">dense</span> <span class="o">=</span> <span class="n">segmentation</span><span class="p">[</span><span class="n">segmentation</span><span class="p">[</span><span class="s2">"segmentation_id"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"seg_dense"</span><span class="p">]</span>
+    <span class="n">few</span> <span class="o">=</span> <span class="n">dense</span><span class="p">[</span><span class="n">dense</span><span class="p">[</span><span class="s2">"nuclei_object_count"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">MIN_OBJECTS</span><span class="p">]</span>
+    <span class="n">rows</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="s2">"image_id"</span><span class="p">:</span> <span class="n">r</span><span class="o">.</span><span class="n">image_id</span><span class="p">,</span>
+            <span class="s2">"flag"</span><span class="p">:</span> <span class="s2">"few_objects"</span><span class="p">,</span>
+            <span class="s2">"value"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">nuclei_object_count</span><span class="p">),</span>
+            <span class="s2">"rule"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"nuclei &lt; </span><span class="si">{</span><span class="n">MIN_OBJECTS</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">few</span><span class="o">.</span><span class="n">itertuples</span><span class="p">()</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"image_id"</span><span class="p">,</span> <span class="s2">"flag"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">,</span> <span class="s2">"rule"</span><span class="p">])</span></div>
+
+
+
+<div class="viewcode-block" id="quality_shift">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.summaries.quality_shift">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">quality_shift</span><span class="p">(</span><span class="n">quality</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""How APR reconstruction changes each whole-image quality metric.</span>
+
+<span class="sd">    Compares each representation with the dense one field by field and reports</span>
+<span class="sd">    the median relative change and the rank correlation across fields.</span>
+<span class="sd">    """</span>
+    <span class="n">dense</span> <span class="o">=</span> <span class="n">quality</span><span class="p">[</span><span class="n">quality</span><span class="p">[</span><span class="s2">"representation_id"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"dense"</span><span class="p">]</span>
+    <span class="n">key</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"image_id"</span><span class="p">,</span> <span class="s2">"source"</span><span class="p">,</span> <span class="s2">"channel"</span><span class="p">,</span> <span class="s2">"metric"</span><span class="p">]</span>
+    <span class="n">base</span> <span class="o">=</span> <span class="n">dense</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="n">key</span><span class="p">)[</span><span class="s2">"value"</span><span class="p">]</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">rep</span><span class="p">,</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">quality</span><span class="p">[</span><span class="n">quality</span><span class="p">[</span><span class="s2">"representation_id"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"dense"</span><span class="p">]</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span>
+        <span class="s2">"representation_id"</span>
+    <span class="p">):</span>
+        <span class="n">joined</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">group</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="n">key</span><span class="p">)[</span><span class="s2">"value"</span><span class="p">]</span>
+            <span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="s2">"apr"</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s2">"dense"</span><span class="p">))</span>
+            <span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+            <span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">channel</span><span class="p">,</span> <span class="n">metric</span><span class="p">),</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">joined</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span>
+            <span class="p">[</span><span class="s2">"source"</span><span class="p">,</span> <span class="s2">"channel"</span><span class="p">,</span> <span class="s2">"metric"</span><span class="p">]</span>
+        <span class="p">):</span>
+            <span class="n">denom</span> <span class="o">=</span> <span class="n">part</span><span class="p">[</span><span class="s2">"dense"</span><span class="p">]</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">lower</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">)</span>
+            <span class="n">rel</span> <span class="o">=</span> <span class="p">((</span><span class="n">part</span><span class="p">[</span><span class="s2">"apr"</span><span class="p">]</span> <span class="o">-</span> <span class="n">part</span><span class="p">[</span><span class="s2">"dense"</span><span class="p">])</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span> <span class="o">/</span> <span class="n">denom</span><span class="p">)</span><span class="o">.</span><span class="n">median</span><span class="p">()</span>
+            <span class="n">rho</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">part</span><span class="p">[</span><span class="s2">"apr"</span><span class="p">]</span><span class="o">.</span><span class="n">rank</span><span class="p">()</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">part</span><span class="p">[</span><span class="s2">"dense"</span><span class="p">]</span><span class="o">.</span><span class="n">rank</span><span class="p">())</span>
+                <span class="k">if</span> <span class="n">part</span><span class="p">[</span><span class="s2">"dense"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">1</span>
+                <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+            <span class="p">)</span>
+            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">"representation_id"</span><span class="p">:</span> <span class="n">rep</span><span class="p">,</span>
+                    <span class="s2">"source"</span><span class="p">:</span> <span class="n">source</span><span class="p">,</span>
+                    <span class="s2">"channel"</span><span class="p">:</span> <span class="n">channel</span><span class="p">,</span>
+                    <span class="s2">"metric"</span><span class="p">:</span> <span class="n">metric</span><span class="p">,</span>
+                    <span class="s2">"median_relative_change"</span><span class="p">:</span> <span class="n">rel</span><span class="p">,</span>
+                    <span class="s2">"spearman_with_dense"</span><span class="p">:</span> <span class="n">rho</span><span class="p">,</span>
+                    <span class="s2">"fields"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">part</span><span class="p">),</span>
+                <span class="p">}</span>
+            <span class="p">)</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="segmentation_summary">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.summaries.segmentation_summary">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">segmentation_summary</span><span class="p">(</span><span class="n">segmentation</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Object counts, sizes and runtime by segmentation setting."""</span>
+    <span class="n">columns</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"fields"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"image_id"</span><span class="p">,</span> <span class="s2">"nunique"</span><span class="p">),</span>
+        <span class="s2">"median_nuclei"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"nuclei_object_count"</span><span class="p">,</span> <span class="s2">"median"</span><span class="p">),</span>
+        <span class="s2">"total_nuclei"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"nuclei_object_count"</span><span class="p">,</span> <span class="s2">"sum"</span><span class="p">),</span>
+        <span class="s2">"fields_without_nuclei"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"nuclei_object_count"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="nb">int</span><span class="p">((</span><span class="n">v</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())),</span>
+        <span class="s2">"median_nucleus_area_px"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"nuclei_median_area"</span><span class="p">,</span> <span class="s2">"median"</span><span class="p">),</span>
+        <span class="s2">"median_cell_area_px"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"cells_median_area"</span><span class="p">,</span> <span class="s2">"median"</span><span class="p">),</span>
+        <span class="s2">"median_cell_coverage"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"cells_coverage_fraction"</span><span class="p">,</span> <span class="s2">"median"</span><span class="p">),</span>
+        <span class="s2">"median_border_touching_nuclei"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"nuclei_border_touching_count"</span><span class="p">,</span> <span class="s2">"median"</span><span class="p">),</span>
+        <span class="s2">"median_seconds"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"seconds"</span><span class="p">,</span> <span class="s2">"median"</span><span class="p">),</span>
+        <span class="s2">"p95_seconds"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"seconds"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">))),</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="n">segmentation</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"segmentation_id"</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="o">**</span><span class="n">columns</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="segmentation_agreement">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.summaries.segmentation_agreement">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">segmentation_agreement</span><span class="p">(</span><span class="n">objects</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Object-count agreement of independent segmentations (C) with the baseline.</span>
+
+<span class="sd">    Object identities are per image, so agreement is measured on counts and areas</span>
+<span class="sd">    of nuclei in the same fields.</span>
+<span class="sd">    """</span>
+    <span class="n">nuclei</span> <span class="o">=</span> <span class="n">objects</span><span class="p">[</span><span class="n">objects</span><span class="p">[</span><span class="s2">"compartment"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Nuclei"</span><span class="p">]</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">nuclei</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"image_id"</span><span class="p">,</span> <span class="s2">"segmentation_id"</span><span class="p">])</span>
+        <span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="p">(</span><span class="s2">"object_id"</span><span class="p">,</span> <span class="s2">"size"</span><span class="p">),</span> <span class="n">median_area</span><span class="o">=</span><span class="p">(</span><span class="s2">"area_px"</span><span class="p">,</span> <span class="s2">"median"</span><span class="p">))</span>
+        <span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
+    <span class="p">)</span>
+    <span class="n">base</span> <span class="o">=</span> <span class="n">counts</span><span class="p">[</span><span class="n">counts</span><span class="p">[</span><span class="s2">"segmentation_id"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"seg_dense"</span><span class="p">]</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"image_id"</span><span class="p">)</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">seg_id</span><span class="p">,</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">counts</span><span class="p">[</span><span class="n">counts</span><span class="p">[</span><span class="s2">"segmentation_id"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"seg_dense"</span><span class="p">]</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span>
+        <span class="s2">"segmentation_id"</span>
+    <span class="p">):</span>
+        <span class="n">part</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"image_id"</span><span class="p">)</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">rsuffix</span><span class="o">=</span><span class="s2">"_dense"</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"inner"</span><span class="p">)</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"segmentation_id"</span><span class="p">:</span> <span class="n">seg_id</span><span class="p">,</span>
+                <span class="s2">"fields"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">part</span><span class="p">),</span>
+                <span class="s2">"identical_count_fraction"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span>
+                    <span class="p">(</span><span class="n">part</span><span class="p">[</span><span class="s2">"n"</span><span class="p">]</span> <span class="o">==</span> <span class="n">part</span><span class="p">[</span><span class="s2">"n_dense"</span><span class="p">])</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+                <span class="p">),</span>
+                <span class="s2">"median_abs_count_difference"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span>
+                    <span class="p">(</span><span class="n">part</span><span class="p">[</span><span class="s2">"n"</span><span class="p">]</span> <span class="o">-</span> <span class="n">part</span><span class="p">[</span><span class="s2">"n_dense"</span><span class="p">])</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">median</span><span class="p">()</span>
+                <span class="p">),</span>
+                <span class="s2">"count_correlation"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">part</span><span class="p">[</span><span class="s2">"n"</span><span class="p">]</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">part</span><span class="p">[</span><span class="s2">"n_dense"</span><span class="p">])),</span>
+                <span class="s2">"median_area_relative_difference"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span>
+                    <span class="p">(</span>
+                        <span class="p">(</span><span class="n">part</span><span class="p">[</span><span class="s2">"median_area"</span><span class="p">]</span> <span class="o">-</span> <span class="n">part</span><span class="p">[</span><span class="s2">"median_area_dense"</span><span class="p">])</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span>
+                        <span class="o">/</span> <span class="n">part</span><span class="p">[</span><span class="s2">"median_area_dense"</span><span class="p">]</span>
+                    <span class="p">)</span><span class="o">.</span><span class="n">median</span><span class="p">()</span>
+                <span class="p">),</span>
+            <span class="p">},</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="stage_summary">
+<a class="viewcode-back" href="../../python-api.html#jump_bench.summaries.stage_summary">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">stage_summary</span><span class="p">(</span><span class="n">benchmarks</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Per-stage latency (median, p95, p99), total time, and bytes."""</span>
+    <span class="n">frame</span> <span class="o">=</span> <span class="n">benchmarks</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">grouped</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"stage"</span><span class="p">,</span> <span class="s2">"condition_id"</span><span class="p">])</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">grouped</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span>
+        <span class="n">calls</span><span class="o">=</span><span class="p">(</span><span class="s2">"wall_s"</span><span class="p">,</span> <span class="s2">"size"</span><span class="p">),</span>
+        <span class="n">total_wall_s</span><span class="o">=</span><span class="p">(</span><span class="s2">"wall_s"</span><span class="p">,</span> <span class="s2">"sum"</span><span class="p">),</span>
+        <span class="n">total_cpu_s</span><span class="o">=</span><span class="p">(</span><span class="s2">"cpu_s"</span><span class="p">,</span> <span class="s2">"sum"</span><span class="p">),</span>
+        <span class="n">median_wall_s</span><span class="o">=</span><span class="p">(</span><span class="s2">"wall_s"</span><span class="p">,</span> <span class="s2">"median"</span><span class="p">),</span>
+        <span class="n">p95_wall_s</span><span class="o">=</span><span class="p">(</span><span class="s2">"wall_s"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">))),</span>
+        <span class="n">p99_wall_s</span><span class="o">=</span><span class="p">(</span><span class="s2">"wall_s"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="mf">0.99</span><span class="p">))),</span>
+        <span class="n">bytes_in</span><span class="o">=</span><span class="p">(</span><span class="s2">"bytes_in"</span><span class="p">,</span> <span class="s2">"sum"</span><span class="p">),</span>
+        <span class="n">bytes_out</span><span class="o">=</span><span class="p">(</span><span class="s2">"bytes_out"</span><span class="p">,</span> <span class="s2">"sum"</span><span class="p">),</span>
+        <span class="n">peak_rss_mb</span><span class="o">=</span><span class="p">(</span><span class="s2">"peak_rss_mb"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">),</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
+    <span class="n">out</span><span class="p">[</span><span class="s2">"cpu_to_wall"</span><span class="p">]</span> <span class="o">=</span> <span class="n">out</span><span class="p">[</span><span class="s2">"total_cpu_s"</span><span class="p">]</span> <span class="o">/</span> <span class="n">out</span><span class="p">[</span><span class="s2">"total_wall_s"</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2024, DBMI Community.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__center">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.0.4.
+  </p>
+</div>
+      
+    </div>
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
